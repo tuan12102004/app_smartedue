@@ -1,0 +1,12 @@
+import 'package:app_smartedu_3220/core/consts/app_images.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class LogoWidget extends StatelessWidget {
+  const LogoWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(AppImages.logo, width: 180.w, height: 180.w);
+  }
+}
