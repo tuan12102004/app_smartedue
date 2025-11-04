@@ -8,12 +8,13 @@ import 'package:go_router/go_router.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 
 import 'auth_routers.dart';
+import 'customer_routers.dart';
 
 class AppRouters {
   AppRouters._();
 
   static final GoRouter routers = GoRouter(
-    initialLocation: '/auth/login',
+    initialLocation: '/home',
     // redirect: (context, state) {
     //   final String currrentPath = state.uri.path;
     //   final token = sl<SharedPrefsService>().getString(
@@ -29,7 +30,7 @@ class AppRouters {
     routes: [
       // Auth routes
       AuthRouters.routes,
-
+      CustomerRouters.routes,
       GoRoute(
         path: '/home',
         pageBuilder: (context, state) =>

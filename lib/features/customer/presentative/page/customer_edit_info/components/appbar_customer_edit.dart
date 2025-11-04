@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../common/widgets/custom_appbar.dart';
+import '../../../../../../core/consts/app_colors.dart';
+
+class AppbarCustomerEdit extends StatelessWidget implements  PreferredSizeWidget {
+  const AppbarCustomerEdit({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomAppbar(
+      leading: IconButton(
+        onPressed: () => Navigator.of(context).pop(),
+        icon: Icon(
+          Icons.arrow_back_ios_new,
+          size: 22.w,
+          color: IconColors.iconNavigationBarEnabled,
+        ),
+      ),
+      visibleBottom: false,
+      title: Text(
+        'Cập nhật thông tin',
+        style: Theme.of(context).textTheme.labelMedium!.copyWith(
+          color: TextColors.textNavigationBarDefault,
+          fontSize: 17.sp,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(56.h);
+}

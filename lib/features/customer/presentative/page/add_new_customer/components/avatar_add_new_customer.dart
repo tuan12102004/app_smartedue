@@ -1,0 +1,70 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../common/blocs/select/select_bloc.dart';
+
+class AvatarAddNewCustomer extends StatelessWidget {
+  final SelectBloc<File> bloc;
+  const AvatarAddNewCustomer({super.key, required this.bloc});
+
+  Future<void> _pickImage(BuildContext context) async {
+    final picker = ImagePicker();
+
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      bloc.add(Select(value: File(pickedFile.path)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SelectBloc<File>, SelectState<File>>(
+      bloc: bloc,
+      builder: (context, state) {
+        return Container(
+          width: 100.w,
+          height: 100.h,
+          margin: EdgeInsets.symmetric(vertical: 16.h),
+          child: Center(
+            child: Stack(
+              children: [
+                CircleAvatar(
+                  radius: 50.r,
+                  backgroundColor: Colors.grey[200],
+                  backgroundImage: state.value != null ? FileImage(state.value!) : null,
+                  child: state.value == null
+                      ? Icon(
+                    Icons.person,
+                    size: 100.w,
+                    color: Colors.grey,
+                  )
+                      : null,
+                ),
+                Positioned(
+                  bottom: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: () => _pickImage(context),
+                    child: Container(
+                      height: 24.h,
+                      width: 24.w,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20.r),
+                        color: BackgroundColors.backgroundButtonPrimary,
+                      ),
+                      child: Icon(Icons.edit,
+                          color: IconColors.iconButtonPrimary, size: 20.w),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

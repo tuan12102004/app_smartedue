@@ -4,6 +4,7 @@ import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
+import 'package:app_smartedu_3220/features/customer/presentative/page/customer_list/customer_page.dart';
 import 'package:app_smartedu_3220/features/home/presentation/pages/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,7 +36,7 @@ class _NavigationPageState extends State<NavigationPage> {
     BottomNavTab(
       title: 'Khách hàng',
       icon: Icons.supervisor_account_rounded,
-      child: Placeholder(),
+      child: CustomerPage(),
     ),
     BottomNavTab(
       title: 'Ví CTV',
