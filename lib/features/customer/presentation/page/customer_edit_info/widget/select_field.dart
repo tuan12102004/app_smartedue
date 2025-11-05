@@ -1,9 +1,8 @@
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
-import 'package:app_smartedu_3220/features/customer/presentative/page/customer_edit_info/widget/title_and_input.dart';
+import 'package:app_smartedu_3220/features/customer/presentation/page/customer_edit_info/widget/title_and_input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../../common/blocs/select/select_bloc.dart';
 import '../../../../../../common/widgets/custom_dropdown.dart';
 

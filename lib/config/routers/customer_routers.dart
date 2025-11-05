@@ -1,16 +1,8 @@
-import 'package:app_smartedu_3220/features/notification/presentation/pages/notification_list/notification.dart';
-import 'package:app_smartedu_3220/features/post/presentation/pages/post_detail/post_detail.dart';
-import 'package:app_smartedu_3220/features/post/presentation/pages/post_list/post_list.dart';
-import 'package:app_smartedu_3220/features/product/presentation/pages/product_detail/product_detail.dart';
-import 'package:app_smartedu_3220/features/product/presentation/pages/product_list/product_list.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../features/customer/presentative/page/add_new_customer/add_new_customer_page.dart';
-import '../../features/customer/presentative/page/customer_detail/customer_detail_page.dart';
-import '../../features/customer/presentative/page/customer_detail/layouts/customer_detail_mobile.dart';
-import '../../features/customer/presentative/page/customer_edit_info/customer_edit_info.dart';
-import '../../features/customer/presentative/page/customer_list/customer_page.dart';
+import '../../features/customer/presentation/page/add_new_customer/add_new_customer_page.dart';
+import '../../features/customer/presentation/page/customer_detail/customer_detail_page.dart';
+import '../../features/customer/presentation/page/customer_edit_info/customer_edit_info.dart';
 import 'app_routers.dart';
 
 class CustomerRouters {

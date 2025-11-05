@@ -27,7 +27,7 @@ class TitleAndContentPrimary extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(
             fontSize: fontSizeTitle ?? 15.sp,
             color: colorTitle ?? TextColors.textDefaultPrimary,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w400,
           ),
         ),
         SizedBox(height: 8.h),

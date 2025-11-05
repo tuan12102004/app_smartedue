@@ -1,10 +1,9 @@
+import 'package:app_smartedu_3220/common/widgets/custom_cached_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../../common/widgets/custom_adaptive_tap_effect.dart';
 import '../../../../../../common/widgets/custom_list_tile.dart';
 import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../core/consts/app_images.dart';
 
 
 
@@ -28,16 +27,22 @@ class CustomerListItem extends StatelessWidget {
         padding: EdgeInsets.only(bottom: 16.h),
         child: CustomListTile(
           horizontalTitleGap: 12.w,
-          leading: SizedBox(
-            width: 60.w,
-            height: 60.h,
-            child: Center(
-              child: CircleAvatar(
-                backgroundColor: Colors.transparent,
-                backgroundImage: AssetImage(AppImages.rectangle),
-              ),
+          leading: Container(
+            width: 60.r,
+            height: 60.r,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.grey
             ),
-          ),
+            clipBehavior: Clip.antiAlias,
+            child: CustomCachedImage(
+              imagePath: 'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
+              width: 60.r,
+              height: 60.r,
+              fit: BoxFit.contain,
+            ),
+          )
+          ,
           title: Text(
             name,
             style: Theme.of(context).textTheme.titleMedium!.copyWith(

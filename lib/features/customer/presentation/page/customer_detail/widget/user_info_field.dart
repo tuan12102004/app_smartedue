@@ -32,16 +32,16 @@ class UserInfoField extends StatelessWidget {
     Widget buildField(String lbl, String val) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 4.h,
         children: [
           Text(
             lbl,
             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               fontSize: labelFontSize ?? 15.sp,
               color: labelColor ?? TextColors.textDefaultSecondary,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
             ),
           ),
-          SizedBox(height: 4.h),
           Text(
             val,
             style: Theme.of(context).textTheme.titleLarge!.copyWith(
@@ -61,6 +61,7 @@ class UserInfoField extends StatelessWidget {
       );
     } else {
       return Row(
+        spacing: 20.w,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
@@ -69,11 +70,10 @@ class UserInfoField extends StatelessWidget {
               child: buildField(label, value),
             ),
           ),
-          SizedBox(width: 16.w),
           Expanded(
             child: Padding(
               padding: EdgeInsets.only(bottom: 16.h),
-              child: buildField(secondLabel!, secondValue!),
+              child: buildField(secondLabel ?? '', secondValue ?? '' ),
             ),
           ),
         ],

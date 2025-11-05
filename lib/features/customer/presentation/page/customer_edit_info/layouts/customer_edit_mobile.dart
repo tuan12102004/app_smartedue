@@ -12,7 +12,7 @@ import '../../../../../../common/widgets/custom_dropdown.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../components/appbar_customer_edit.dart';
 import '../components/avatar_customer_edit.dart';
-import '../components/birthday_field.dart';
+import '../../../widget/birthday_field.dart';
 import '../widget/select_field.dart';
 import '../widget/title_and_input.dart';
 

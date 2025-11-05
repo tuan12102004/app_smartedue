@@ -14,6 +14,7 @@ class CustomerMobile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppbar(
+        automaticallyImplyLeading: false,
         visibleBottom: false,
         title: Text(
           'Khách hàng',
@@ -60,14 +61,23 @@ class CustomerMobile extends StatelessWidget {
           context.push('/customer/add-new-customer');
         },
         child: Container(
-          height: 50.h,width: 50.w,
+          height: 50.h,
+          width: 50.w,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(25.r),
-            color: BackgroundColors.backgroundButtonPrimary
+            shape: BoxShape.circle,
+            color: BackgroundColors.backgroundButtonPrimary,
+            border: Border.all(
+              color: Colors.grey,
+              width: 1.5,
+            ),
           ),
-          child: Icon(Icons.add, color: IconColors.iconButtonPrimary, size: 22.w,),
+          child: Icon(
+            Icons.add,
+            color: IconColors.iconButtonPrimary,
+            size: 22.w,
+          ),
         ),
-      ),
+      )
     );
   }
 }

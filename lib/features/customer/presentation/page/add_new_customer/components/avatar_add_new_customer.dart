@@ -8,6 +8,7 @@ import '../../../../../../common/blocs/select/select_bloc.dart';
 
 class AvatarAddNewCustomer extends StatelessWidget {
   final SelectBloc<File> bloc;
+
   const AvatarAddNewCustomer({super.key, required this.bloc});
 
   Future<void> _pickImage(BuildContext context) async {
@@ -34,13 +35,11 @@ class AvatarAddNewCustomer extends StatelessWidget {
                 CircleAvatar(
                   radius: 50.r,
                   backgroundColor: Colors.grey[200],
-                  backgroundImage: state.value != null ? FileImage(state.value!) : null,
+                  backgroundImage: state.value != null
+                      ? FileImage(state.value!)
+                      : null,
                   child: state.value == null
-                      ? Icon(
-                    Icons.person,
-                    size: 100.w,
-                    color: Colors.grey,
-                  )
+                      ? Icon(Icons.person, size: 80.w, color: Colors.grey[300])
                       : null,
                 ),
                 Positioned(
@@ -55,8 +54,11 @@ class AvatarAddNewCustomer extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20.r),
                         color: BackgroundColors.backgroundButtonPrimary,
                       ),
-                      child: Icon(Icons.edit,
-                          color: IconColors.iconButtonPrimary, size: 20.w),
+                      child: Icon(
+                        Icons.edit,
+                        color: IconColors.iconButtonPrimary,
+                        size: 20.w,
+                      ),
                     ),
                   ),
                 ),

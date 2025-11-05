@@ -10,7 +10,7 @@ import '../../../../../../../common/enums/gender.dart';
 import '../../../../../../../common/widgets/custom_adaptive_button.dart';
 import '../../../../../../../common/widgets/custom_input_field.dart';
 import '../../../../../../../core/consts/app_colors.dart';
-import '../../customer_edit_info/components/birthday_field.dart';
+import '../../../widget/birthday_field.dart';
 import '../../customer_edit_info/widget/select_field.dart';
 import '../../customer_edit_info/widget/title_and_input.dart';
 import '../components/appbar_add_new_customer.dart';
@@ -109,7 +109,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.w400,
                                   ),
-                              hintText: 'giới tính',
+                              hintText: 'Giới tính',
                               onChanged: (value) {
                                 if (value != null) {
                                   context.read<SelectBloc<int>>().add(

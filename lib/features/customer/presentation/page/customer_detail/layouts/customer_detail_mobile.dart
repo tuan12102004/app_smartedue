@@ -2,7 +2,7 @@ import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../components/appbar_customer_detail.dart';
-import '../components/customer_avatar.dart';
+import '../components/customer_avatar_detail.dart';
 import '../widget/user_info_field.dart';
 
 class CustomerDetailMobile extends StatelessWidget {
@@ -17,7 +17,9 @@ class CustomerDetailMobile extends StatelessWidget {
           padding: EdgeInsets.only(left: 16.w, right: 16.w),
           child: ListView(
             children: [
-              const CustomerAvatar(),
+              CustomerAvatarDetail(
+                 image: 'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
+              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

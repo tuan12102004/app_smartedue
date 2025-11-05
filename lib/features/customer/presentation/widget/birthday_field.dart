@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../../common/widgets/custom_input_field.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../widget/title_and_input.dart';
+import '../../../../common/widgets/custom_input_field.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../page/customer_edit_info/widget/title_and_input.dart';
 
 class BirthdayField extends StatefulWidget {
   final TextEditingController controller;
@@ -31,7 +31,6 @@ class _BirthdayFieldState extends State<BirthdayField> {
       widget.controller.text = DateFormat('dd/MM/yyyy').format(picked);
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return TitleAndContentPrimary(
@@ -39,7 +38,7 @@ class _BirthdayFieldState extends State<BirthdayField> {
         input: CustomInputField(
           controller: widget.controller,
           readOnly: true,
-          hintText: 'ngày sinh',
+          hintText: 'Ngày sinh',
           hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
             color: TextColors.textDefaultTertiary,
             fontSize: 17.sp,
