@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/app_colors.dart';
 
 
-class TitleAndContentPrimary extends StatelessWidget {
+class TitleAndContentCus extends StatelessWidget {
   final String title;
   final Widget input;
   final double? fontSizeTitle;
   final Color? colorTitle;
 
-  const TitleAndContentPrimary({
+  const TitleAndContentCus({
     super.key,
     required this.title,
     required this.input,
@@ -21,6 +21,7 @@ class TitleAndContentPrimary extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8.h,
       children: [
         Text(
           title,
@@ -30,7 +31,6 @@ class TitleAndContentPrimary extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
         ),
-        SizedBox(height: 8.h),
         input,
         SizedBox(height: 16.h),
       ],

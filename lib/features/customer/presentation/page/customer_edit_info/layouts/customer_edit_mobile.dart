@@ -13,8 +13,8 @@ import '../../../../../../core/consts/app_colors.dart';
 import '../components/appbar_customer_edit.dart';
 import '../components/avatar_customer_edit.dart';
 import '../../../widget/birthday_field.dart';
-import '../widget/select_field.dart';
-import '../widget/title_and_input.dart';
+import '../../../widget/select_field.dart';
+import '../../../widget/title_and_input_cus.dart';
 
 class CustomerEditMobile extends StatefulWidget {
   final int id;
@@ -182,14 +182,14 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
         appBar: const AppbarCustomerEdit(),
         body: SafeArea(
           child: ListView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             children: [
               AvatarCustomerEdit(bloc: _avatarBloc,),
               Form(
                 key: _formKey,
                 child: Column(
                   children: [
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Họ và tên',
                       input: CustomInputField(
                         controller: _nameCon,
@@ -200,14 +200,14 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                     BlocBuilder<SelectBloc<int>, SelectState<int>>(
                       bloc: _genderBloc,
                       builder: (context, state) {
-                        return TitleAndContentPrimary(
+                        return TitleAndContentCus(
                           title: 'Giới tính',
                           input: CustomDropdown<int>(
                             value: state.value,
                             items: Gender.values.asMap().map(
                               (i, g) => MapEntry(i, g.label),
                             ),
-                            hintText: 'giới tính',
+                            hintText: 'Giới tính',
                             onChanged: (value) {
                               if (value != null) {
                                 _genderBloc.add(Select(value: value));
@@ -218,15 +218,15 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                       },
                     ),
                     BirthdayField(controller: _birthDayCon),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Email',
-                      input: CustomInputField(controller: _emailCon),
+                      input: CustomInputField(controller: _emailCon, hintText: 'Email',),
                     ),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Số điện thoại',
                       input: CustomInputField(controller: _phoneCon, hintText: 'Số điện thoại',),
                     ),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Loại khách hàng',
                       input: CustomInputField(controller: _customerTypeCon, hintText: 'Loại khách hàng',),
                     ),
@@ -260,11 +260,11 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                       items: {0: '098', 1: '110'},
                       hint: 'Mã đơn vị',
                     ),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Tên trường',
                       input: CustomInputField(controller: _schoolCon , hintText: 'Tên trường',),
                     ),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Chức vụ',
                       input: CustomInputField(controller: _positionCon, hintText: 'Chức vụ',),
                     ),
@@ -274,20 +274,20 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                       height: 0.5.h,
                     ),
                     SizedBox(height: 16.h,),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Yêu cầu khách hàng',
                       input: CustomInputField(
                         controller: _cusRequestCon,
                         maxLines: null,
-                        hintText: 'Yêu cầu',
+                        hintText: 'Yêu cầu khách hàng',
                       ),
                     ),
-                    TitleAndContentPrimary(
+                    TitleAndContentCus(
                       title: 'Ghi chú khách hàng',
                       input: CustomInputField(
                         controller: _noteCon,
                         maxLines: null,
-                        hintText: 'Ghi chú',
+                        hintText: 'Ghi chú khách hàng',
                       ),
                     ),
                     CustomAdaptiveButton(

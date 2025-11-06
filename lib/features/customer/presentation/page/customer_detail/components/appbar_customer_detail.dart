@@ -65,6 +65,5 @@ class AppbarCustomerDetail extends StatelessWidget implements PreferredSizeWidge
   }
 
   @override
-  // TODO: implement preferredSize
   Size get preferredSize => Size.fromHeight(56.h);
 }

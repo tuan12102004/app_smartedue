@@ -11,8 +11,8 @@ import '../../../../../../../common/widgets/custom_adaptive_button.dart';
 import '../../../../../../../common/widgets/custom_input_field.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../widget/birthday_field.dart';
-import '../../customer_edit_info/widget/select_field.dart';
-import '../../customer_edit_info/widget/title_and_input.dart';
+import '../../../widget/select_field.dart';
+import '../../../widget/title_and_input_cus.dart';
 import '../components/appbar_add_new_customer.dart';
 import '../components/avatar_add_new_customer.dart';
 
@@ -85,7 +85,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Họ và tên',
                         input: CustomInputField(
                           controller: _nameCon,
@@ -96,7 +96,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                       BlocBuilder<SelectBloc<int>, SelectState<int>>(
                         builder: (context, state) {
                           final selectedIndex = state.value;
-                          return TitleAndContentPrimary(
+                          return TitleAndContentCus(
                             title: 'Giới tính',
                             input: CustomDropdown<int>(
                               value: selectedIndex,
@@ -122,7 +122,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                         },
                       ),
                       BirthdayField(controller: _birthDayCon),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Email',
                         input: CustomInputField(
                           controller: _emailCon,
@@ -130,7 +130,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                           keyboardType: TextInputType.emailAddress,
                         ),
                       ),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Số điện thoại',
                         input: CustomInputField(
                           controller: _phoneCon,
@@ -138,7 +138,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                           keyboardType: TextInputType.phone,
                         ),
                       ),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Loại khách hàng',
                         input: CustomInputField(
                           controller: _customerTypeCon,
@@ -167,28 +167,28 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                           2: 'Phường 3',
                           3: 'Phường 4',
                         },
-                        hint: 'phường',
+                        hint: 'Phường',
                       ),
                       SelectField<int>(
                         title: 'Khu vực',
                         bloc: _areaBloc,
                         items: {0: 'Khu vực 1', 1: 'Khu vực 2', 2: 'Khu vực 3'},
-                        hint: 'khu vực',
+                        hint: 'Khu vực',
                       ),
                       SelectField<int>(
                         title: 'Mã đơn vị',
                         bloc: _unitBloc,
                         items: {0: 'ĐV001', 1: 'ĐV002'},
-                        hint: 'mã đơn vị',
+                        hint: 'Mã đơn vị',
                       ),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Tên trường',
                         input: CustomInputField(
                           hintText: 'Tên trường',
                           keyboardType: TextInputType.text,
                         ),
                       ),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Chức vụ',
                         input: CustomInputField(
                           hintText: 'Chức vụ',
@@ -201,7 +201,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                         height: 0.5.h,
                       ),
                       SizedBox(height: 16.h),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Yêu cầu khách hàng',
                         input: CustomInputField(
                           maxLines: null,
@@ -209,7 +209,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                           keyboardType: TextInputType.multiline,
                         ),
                       ),
-                      TitleAndContentPrimary(
+                      TitleAndContentCus(
                         title: 'Ghi chú khách hàng',
                         input: CustomInputField(
                           hintText: 'Ghi chú khách hàng',

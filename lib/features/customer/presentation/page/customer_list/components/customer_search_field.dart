@@ -15,14 +15,13 @@ class _CustomerSearchFieldState extends State<CustomerSearchField> {
   final _searchCon = TextEditingController();
 @override
   void dispose() {
-    // TODO: implement dispose
   _searchCon.dispose();
     super.dispose();
   }
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 0.h, 16.w, 15.h),
+      padding: EdgeInsets.fromLTRB(16.w, 1.h, 16.w, 15.h),
       child: CustomInputField(
         controller: _searchCon,
         fillColor: ElementColors.elementDefaultQuaternary,

@@ -5,8 +5,6 @@ import '../../../../../../common/widgets/custom_adaptive_tap_effect.dart';
 import '../../../../../../common/widgets/custom_list_tile.dart';
 import '../../../../../../core/consts/app_colors.dart';
 
-
-
 class CustomerListItem extends StatelessWidget {
   final String name;
   final String phone;
@@ -18,40 +16,37 @@ class CustomerListItem extends StatelessWidget {
     required this.phone,
     required this.onTap,
   });
-
   @override
   Widget build(BuildContext context) {
     return CustomAdaptiveTapEffect(
       onPressed: onTap,
       child: Padding(
-        padding: EdgeInsets.only(bottom: 16.h,left: 16.w),
+        padding: EdgeInsets.only(bottom: 20.h, left: 16.w),
         child: CustomListTile(
           horizontalTitleGap: 0,
           title: Row(
+            spacing: 12.w,
             children: [
               Container(
                 width: 60.r,
                 height: 60.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.grey,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Center(
                   child: CustomCachedImage(
                     imagePath:
-                    'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
+                        'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
                     width: 60.r,
                     height: 60.r,
                     fit: BoxFit.cover,
                   ),
                 ),
               ),
-
-              SizedBox(width: 12.w), // khoảng cách avatar và text
-
               // Name + Phone
               Column(
+                spacing: 8.h,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -63,7 +58,6 @@ class CustomerListItem extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  SizedBox(height: 4.h),
                   Text(
                     phone,
                     style: Theme.of(context).textTheme.titleMedium!.copyWith(
@@ -75,7 +69,7 @@ class CustomerListItem extends StatelessWidget {
               ),
             ],
           ),
-        )
+        ),
       ),
     );
   }

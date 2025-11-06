@@ -42,6 +42,7 @@ class CustomerMobile extends StatelessWidget {
         child: ListView(
           children: [
             CustomerSearchField(),
+            SizedBox(height: 16.h,),
             ...List.generate(5, (index) {
               return CustomerListItem(
                 name: 'Nguyễn Đức Long',
@@ -66,10 +67,6 @@ class CustomerMobile extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: BackgroundColors.backgroundButtonPrimary,
-            border: Border.all(
-              color: Colors.grey,
-              width: 1.5,
-            ),
           ),
           child: Icon(
             Icons.add,

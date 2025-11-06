@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../common/widgets/custom_input_field.dart';
 import '../../../../core/consts/app_colors.dart';
-import '../page/customer_edit_info/widget/title_and_input.dart';
+import 'title_and_input_cus.dart';
 
 class BirthdayField extends StatefulWidget {
   final TextEditingController controller;
@@ -33,7 +33,7 @@ class _BirthdayFieldState extends State<BirthdayField> {
   }
   @override
   Widget build(BuildContext context) {
-    return TitleAndContentPrimary(
+    return TitleAndContentCus(
       title: 'Ngày sinh',
         input: CustomInputField(
           controller: widget.controller,
@@ -41,7 +41,7 @@ class _BirthdayFieldState extends State<BirthdayField> {
           hintText: 'Ngày sinh',
           hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
             color: TextColors.textDefaultTertiary,
-            fontSize: 17.sp,
+            fontSize: 17.sp, 
             fontWeight: FontWeight.w400,
           ),
           suffixIcon: IconButton(
