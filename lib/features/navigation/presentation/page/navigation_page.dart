@@ -5,6 +5,7 @@ import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/home/presentation/pages/home.dart';
+import 'package:app_smartedu_3220/features/wallet/presentation/pages/wallet_dashboard/wallet_dashboard_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,7 +41,7 @@ class _NavigationPageState extends State<NavigationPage> {
     BottomNavTab(
       title: 'Ví CTV',
       icon: Icons.wallet_rounded,
-      child: Placeholder(),
+      child: WalletDashboardPage(),
     ),
     BottomNavTab(
       title: 'Tài khoản',

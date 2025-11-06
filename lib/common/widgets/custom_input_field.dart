@@ -43,7 +43,6 @@ class CustomInputField extends StatelessWidget {
   final Widget? suffixIcon;
   final bool obscureText;
   final String? Function(String?)? validator;
-  final void Function()? onEditingComplete;
   final bool readOnly;
   final int? maxLines;
   final EdgeInsetsGeometry? contentPadding;
@@ -51,6 +50,7 @@ class CustomInputField extends StatelessWidget {
   final Color? fillColor;
   final TextAlign textAlign;
   final void Function(String)? onChanged;
+  final void Function()? onEditingComplete;
   final Widget? counter;
   final String? counterText;
   final bool? enabled;

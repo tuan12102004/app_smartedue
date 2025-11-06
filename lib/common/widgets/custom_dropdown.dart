@@ -231,7 +231,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                 alignment: Alignment.center,
                 padding:
                     widget.paddingButton ??
-                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
                 decoration: BoxDecoration(
                   borderRadius:
                       widget.borderRadiusButton ?? BorderRadius.circular(12.r),
@@ -264,6 +264,10 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                           color: widget.value != null
                               ? null
                               : TextColors.textDefaultPrimary,
+                          fontSize: 17.sp,
+                          fontWeight: FontWeight.w500,
+                          height: (22 / 17).sp,
+                          letterSpacing: -0.43.sp,
                         ),
                       ),
                     ),

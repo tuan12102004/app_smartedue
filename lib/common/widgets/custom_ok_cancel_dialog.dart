@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -50,7 +51,7 @@ class CustomOkCancelDialog extends StatelessWidget {
             child: Text(
               cancelText ?? 'Hủy',
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                color: cancelColor ?? const Color(0xFFFBB355),
+                color: cancelColor ?? TextColors.textErrorPrimary,
               ),
             ),
           ),
@@ -70,7 +71,7 @@ class CustomOkCancelDialog extends StatelessWidget {
               confirmText ?? 'Xác nhận',
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 fontWeight: FontWeight.w700,
-                color: confirmColor ?? const Color(0xFFFBB355),
+                color: confirmColor ?? TextColors.textButtonPlain,
               ),
             ),
           ),
