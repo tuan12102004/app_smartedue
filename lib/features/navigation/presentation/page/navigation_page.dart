@@ -6,6 +6,7 @@ import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/customer/presentation/page/customer_list/customer_page.dart';
 import 'package:app_smartedu_3220/features/home/presentation/pages/home.dart';
+import 'package:app_smartedu_3220/features/order/presentation/pages/order/layouts/order_mobile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,7 +32,7 @@ class _NavigationPageState extends State<NavigationPage> {
     BottomNavTab(
       title: 'Đơn hàng',
       icon: Icons.library_add_check_rounded,
-      child: Placeholder(),
+      child: OrderMobile(),
     ),
     BottomNavTab(
       title: 'Khách hàng',

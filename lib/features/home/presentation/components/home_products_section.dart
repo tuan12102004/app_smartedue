@@ -48,6 +48,7 @@ class HomeProductsSection extends StatelessWidget {
                 'Nền tảng quản lý & phân phối nội dung học tập số cho trường học, trung tâm đào tạo và doanh nghiệp.',
             onPressed: () {},
             width: ScreenUtil().screenWidth * 0.65,
+            isPick: false,
           ),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
@@ -61,6 +62,7 @@ class HomeProductsSection extends StatelessWidget {
                 context.push('/home/product-detail', extra: {'id': 1});
               },
               width: ScreenUtil().screenWidth * 0.65,
+              isPick: false,
             ),
             separatorBuilder: (context, index) => SizedBox(width: 20.w),
             itemCount: 3,

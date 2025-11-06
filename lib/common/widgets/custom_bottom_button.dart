@@ -18,12 +18,12 @@ class CustomBottomButton extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: backgroundColor ?? Colors.white,
-        border: Border(
-          top: BorderSide(
-            width: 1.h,
-            color: borderColor ?? Colors.grey,
-          ),
-        ),
+        // border: Border(
+        //   top: BorderSide(
+        //     width: 1.h,
+        //     color: borderColor ?? Colors.grey,
+        //   ),
+        // ),
       ),
       child: SafeArea(
         minimum: EdgeInsets.all(16.w),

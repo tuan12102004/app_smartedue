@@ -22,7 +22,7 @@ class HomeStatisticsSection extends StatelessWidget {
         ),
 
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 12.w,
           children: [
             StatisticCard(title: '99 Khách', subTitle: 'Do tôi phụ trách'),
             StatisticCard(title: '30.000 Đơn hàng', subTitle: 'Thành công'),
@@ -30,7 +30,7 @@ class HomeStatisticsSection extends StatelessWidget {
         ),
 
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 12.w,
           children: [
             StatisticCard(
               title: '999.000.000.000đ',

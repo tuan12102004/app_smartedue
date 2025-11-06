@@ -12,12 +12,14 @@ class ProductCard extends StatelessWidget {
     required this.description,
     required this.onPressed,
     required this.width,
+    required this.isPick,
   });
   final String urlImg;
   final String title;
   final String description;
   final void Function() onPressed;
   final double width;
+  final bool isPick;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +70,7 @@ class ProductCard extends StatelessWidget {
                 CustomAdaptiveButton(
                   width: double.infinity,
                   onPressed: onPressed,
-                  text: 'Xem chi tiết',
+                  text: isPick ? 'Thêm sản phẩm' : 'Xem chi tiết',
                   textColor: TextColors.textButtonPrimary,
                   padding: EdgeInsets.symmetric(vertical: 10.h),
                   radius: 40.r,

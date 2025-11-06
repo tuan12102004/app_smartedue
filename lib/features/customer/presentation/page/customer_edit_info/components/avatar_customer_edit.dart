@@ -6,9 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../core/consts/app_images.dart';
 import '../../../../../../common/blocs/select/select_bloc.dart';
-import '../../customer_detail/components/customer_avatar_detail.dart';
 
 class AvatarCustomerEdit extends StatelessWidget {
   final SelectBloc<File> bloc;

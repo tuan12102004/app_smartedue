@@ -32,6 +32,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
     gh.factory<_i705.DialogObserverBloc>(() => _i705.DialogObserverBloc());
+    gh.factory<_i561.PermissionBloc>(() => _i561.PermissionBloc());
     gh.factory<_i326.SelectBloc<dynamic>>(() => _i326.SelectBloc<dynamic>());
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => registerModule.prefs,
@@ -40,7 +41,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i326.SelectBloc<bool>>(() => registerModule.selectBoolBloc);
     gh.factory<_i326.SelectBloc<DateTime>>(() => registerModule.selectDateBloc);
     gh.factory<_i326.SelectBloc<int>>(() => registerModule.selectIntBloc);
-    gh.factory<_i561.PermissionBloc>(() => _i561.PermissionBloc());
+    gh.factory<_i326.SelectBloc<Set<int>>>(() => registerModule.selectSetBloc);
     gh.lazySingleton<_i568.DioClient>(() => registerModule.dioClient);
     gh.lazySingleton<_i64.SharedPrefsService>(
       () => registerModule.sharedPrefsService(gh<_i460.SharedPreferences>()),

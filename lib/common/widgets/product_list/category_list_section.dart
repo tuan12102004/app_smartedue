@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:app_smartedu_3220/common/widgets/prototype_height.dart';
-import 'package:app_smartedu_3220/features/product/presentation/pages/product_list/components/category_item.dart';
+import 'package:app_smartedu_3220/common/widgets/product_list/category_item.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategoryListSection extends StatelessWidget {

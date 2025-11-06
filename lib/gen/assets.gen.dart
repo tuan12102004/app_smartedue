@@ -59,8 +59,14 @@ class $AssetsVectorsGen {
   /// File path: assets/vectors/calendar.svg
   String get calendar => 'assets/vectors/calendar.svg';
 
+  /// File path: assets/vectors/logo.svg
+  String get logo => 'assets/vectors/logo.svg';
+
+  /// File path: assets/vectors/subtract.svg
+  String get subtract => 'assets/vectors/subtract.svg';
+
   /// List of all assets
-  List<String> get values => [calendar];
+  List<String> get values => [calendar, logo, subtract];
 }
 
 class Assets {
