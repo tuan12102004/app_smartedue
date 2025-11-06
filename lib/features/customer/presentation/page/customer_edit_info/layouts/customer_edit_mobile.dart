@@ -301,7 +301,6 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                         }
                       },
                     ),
-                    SizedBox(height: 16.h,)
                   ],
                 ),
               ),

@@ -80,7 +80,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
             children: [
               AvatarAddNewCustomer(bloc: _avatarBloc),
               Padding(
-                padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                padding: EdgeInsets.only(left: 16.w, right: 16.w,bottom: 16.h),
                 child: Form(
                   key: _formKey,
                   child: Column(
