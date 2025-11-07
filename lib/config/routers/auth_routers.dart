@@ -32,7 +32,11 @@ class AuthRouters {
         pageBuilder: (context, state) {
           final extraData = state.extra as Map<String, dynamic>;
           return buildPageWithSlideTransition(
-            OtpPage(email: extraData['email'], type: extraData['type']),
+            OtpPage(
+              email: extraData['email'],
+              type: extraData['type'],
+              onCompleted: extraData['onCompleted'],
+            ),
             state,
           );
         },

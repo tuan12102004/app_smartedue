@@ -2,12 +2,14 @@ import 'package:app_smartedu_3220/common/enums/shared_prefs_key.dart';
 import 'package:app_smartedu_3220/config/routers/home_routers.dart';
 import 'package:app_smartedu_3220/config/routers/wallet_routers.dart';
 import 'package:app_smartedu_3220/config/routers/order_routers.dart';
+import 'package:app_smartedu_3220/config/routers/account_routers.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
 import 'package:app_smartedu_3220/features/navigation/presentation/page/navigation_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+
 
 import 'auth_routers.dart';
 import 'customer_routers.dart';
@@ -43,6 +45,7 @@ class AppRouters {
 
       WalletRouters.routes,
       OrderRouters.routes,
+      AccountRouters.routes,
     ],
   );
 }

@@ -15,10 +15,13 @@ class SmartEduApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp.router(
+          // theme: ThemeData(
+          //   platform: TargetPlatform.iOS,
+          // ),
+          theme: AppThemes.lightTheme,
           routerConfig: AppRouters.routers,
           debugShowCheckedModeBanner: false,
           title: 'Mariana App',
-          theme: AppThemes.lightTheme,
           locale: const Locale('vi'),
           builder: (context, widget) => ResponsiveBreakpoints.builder(
             child: widget!,

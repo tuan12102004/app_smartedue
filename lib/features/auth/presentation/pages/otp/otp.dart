@@ -4,16 +4,17 @@ import 'package:app_smartedu_3220/features/auth/presentation/pages/otp/layouts/o
 import 'package:flutter/material.dart';
 
 class OtpPage extends StatelessWidget {
-  const OtpPage({super.key, required this.email, required this.type});
+  const OtpPage({super.key, required this.email, required this.type, this.onCompleted});
   final String email;
   final String type;
+  final void Function(String)? onCompleted;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: OtpMobile(email: email, type: type,),
+          mobile: OtpMobile(email: email, type: type, onCompleted: onCompleted,),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

@@ -2,6 +2,7 @@ import 'package:app_smartedu_3220/common/enums/order_status.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_button.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/order/presentation/widgets/card_border.dart';
 import 'package:app_smartedu_3220/features/order/presentation/widgets/icon_info_row.dart';
 import 'package:app_smartedu_3220/features/order/presentation/widgets/status_badge.dart';
@@ -75,12 +76,8 @@ class OrderItemCard extends StatelessWidget {
               ),
             ),
             CustomAdaptiveTapEffect(
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: orderId)).then((_) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('Đã sao chép')));
-                });
+              onPressed: () {
+                onCopy(context, content: orderId);
               },
               child: Icon(
                 Icons.content_copy_rounded,

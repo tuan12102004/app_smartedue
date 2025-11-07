@@ -7,12 +7,17 @@ import 'package:app_smartedu_3220/features/auth/presentation/widgets/logo_widget
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 
 class OtpMobile extends StatefulWidget {
-  const OtpMobile({super.key, required this.email, required this.type});
+  const OtpMobile({
+    super.key,
+    required this.email,
+    required this.type,
+    this.onCompleted,
+  });
   final String email;
   final String type;
+  final void Function(String)? onCompleted;
 
   @override
   State<OtpMobile> createState() => _OtpMobileState();
@@ -40,7 +45,7 @@ class _OtpMobileState extends State<OtpMobile> {
             child: Column(
               spacing: 20.h,
               children: [
-                widget.type.contains('register')
+                widget.type.contains('authen')
                     ? LogoWidget()
                     : SvgPicture.asset(
                         AppVectors.calendar,
@@ -74,11 +79,12 @@ class _OtpMobileState extends State<OtpMobile> {
                       ],
                     ),
                     CustomOtpcodeField(
-                      onCompleted: (val) {
-                        if (!widget.type.contains('register')) {
-                          context.push('/auth/reset-password');
-                        }
-                      },
+                      // onCompleted: (val) {
+                      //   if (!widget.type.contains('register')) {
+                      //     context.push('/auth/reset-password');
+                      //   }
+                      // },
+                      onCompleted: widget.onCompleted,
                     ),
                     CustomAdaptiveButton(
                       width: double.infinity,

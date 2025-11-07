@@ -24,7 +24,7 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
   late final SelectBloc<bool> _enableActionBloc;
 
   // * Fake data, please delete it when you have real data.
-  final double money = 900_000_000;
+  final double money = 900000000;
 
   @override
   void initState() {
@@ -68,9 +68,7 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       WithdrawableBalanceCard(balance: money),
-
                       SizedBox(height: 16.h),
-
                       WithdrawAmountCard(
                         controller: _moneyController,
                         focusNode: _moneyNode,

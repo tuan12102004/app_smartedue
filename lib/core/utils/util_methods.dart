@@ -2,10 +2,14 @@ import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_b
 import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_cancel_dialog.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_dialog.dart';
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:toastification/toastification.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../di/service_locator.dart';
 
@@ -58,14 +62,17 @@ String getDisplayText(BuildContext context, String? text, {String? fallback}) {
 // }
 
 // Copy
-// Future<void> onCopy(BuildContext context, {required String content}) async {
-//   await Clipboard.setData(ClipboardData(text: content));
-//   if (context.mounted) {
-//     if (context.mounted) {
-//       showAppToast(context, des: 'Sao chép thành công');
-//     }
-//   }
-// }
+Future<void> onCopy(BuildContext context, {required String content}) async {
+  await Clipboard.setData(ClipboardData(text: content));
+  if (context.mounted) {
+    if (context.mounted) {
+      showAppToast(context, des: 'Sao chép thành công');
+      // ScaffoldMessenger.of(
+      //   context,
+      // ).showSnackBar(SnackBar(content: Text('Sao chép thành công')));
+    }
+  }
+}
 
 // Vibrate
 // Future<void> onVibrate() async {
@@ -108,8 +115,16 @@ String getDisplayText(BuildContext context, String? text, {String? fallback}) {
 // }
 
 // Show model bottom sheet
-void openModelBottomSheet(BuildContext context, Widget child) {
-  showModalBottomSheet(context: context, builder: (_) => child);
+void openModelBottomSheet(
+  BuildContext context,
+  bool showDragHandle,
+  Widget child,
+) {
+  showModalBottomSheet(
+    context: context,
+    showDragHandle: showDragHandle,
+    builder: (_) => child,
+  );
 }
 
 // Pick date
@@ -308,49 +323,67 @@ Future<void> showDevelopingDialog(
 }
 
 // Show app toast
-// void showAppToast(
-//   BuildContext context, {
-//   String title = 'Thông báo',
-//   String des = 'Thông báo',
-//   ToastificationType type = ToastificationType.success,
-// }) {
-//   toastification.show(
-//     context: context,
-//     type: type,
-//     style: ToastificationStyle.minimal,
-//     title: Text(title),
-//     description: Text(des),
-//     alignment: Alignment.topLeft,
-//     autoCloseDuration: const Duration(seconds: 2),
-//     borderRadius: BorderRadius.circular(12.r),
-//     showProgressBar: true,
-//     dragToClose: true,
-//   );
-// }
+void showAppToast(
+  BuildContext context, {
+  String title = 'Thông báo',
+  String des = 'Thông báo',
+  ToastificationType type = ToastificationType.success,
+}) {
+  toastification.show(
+    context: context,
+    type: type,
+    style: ToastificationStyle.minimal,
+    title: Text(title),
+    description: Text(des),
+    alignment: Alignment.topLeft,
+    autoCloseDuration: const Duration(seconds: 2),
+    borderRadius: BorderRadius.circular(12.r),
+    showProgressBar: true,
+    dragToClose: true,
+  );
+}
 
 // Logout
-// void onLogout(BuildContext context) async {
-//   await showAppDialog(
-//     context,
-//     title: 'Đăng xuất',
-//     content: 'Bạn muốn đăng xuất',
-//     onConfirm: () async {
-//       // final languageCode = sl<SharedPrefsService>().getString(SharedPrefsKey.lang);
-//       // sl<SharedPrefsService>().clearLocalData();
-//       await resetDi();
-//       if (context.mounted) {
-//         // Resave language code
-//         // sl<SharedPrefsService>().saveString(
-//         //   SharedPrefsKey.lang,
-//         //   languageCode ?? 'vi',
-//         // );
-//         // sl<LanguageBloc>().add(
-//         //   SelectLanguage(locale: Locale(languageCode ?? 'vi')),
-//         // );
+void onLogout(BuildContext context) async {
+  await showAppDialog(
+    context,
+    title: 'Đăng xuất',
+    content: 'Bạn muốn đăng xuất',
+    cancelColor: TextColors.textBrandSecondary,
+    confirmColor: TextColors.textBrandPrimary,
+    onConfirm: () async {
+      // final languageCode = sl<SharedPrefsService>().getString(SharedPrefsKey.lang);
+      // sl<SharedPrefsService>().clearLocalData();
+      await resetDi();
+      if (context.mounted) {
+        // Resave language code
+        // sl<SharedPrefsService>().saveString(
+        //   SharedPrefsKey.lang,
+        //   languageCode ?? 'vi',
+        // );
+        // sl<LanguageBloc>().add(
+        //   SelectLanguage(locale: Locale(languageCode ?? 'vi')),
+        // );
 
-//         // Navigate to the login page
-//         context.go('/auth/login');
-//       }
-//     },
-//   );
-// }
+        // Navigate to the login page
+        context.go('/auth/login');
+      }
+    },
+  );
+}
+
+Future<void> openLink({
+  required BuildContext context,
+  required String link,
+}) async {
+  try {
+    await launchUrl(Uri.parse(link));
+  } catch (e) {
+    if (!context.mounted) return;
+    showAppToast(
+      context,
+      title: 'Mở link thất bại',
+      type: ToastificationType.error,
+    );
+  }
+}

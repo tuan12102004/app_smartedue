@@ -10,6 +10,7 @@ import 'package:app_smartedu_3220/common/widgets/product_detail/product_name_pri
 import 'package:app_smartedu_3220/common/widgets/product_detail/product_radio_selector.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/new_order/components/order_product_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -121,13 +122,7 @@ class _NewOrderStep2MobileState extends State<NewOrderStep2Mobile> {
                     productVariant: 'Biến thể 1',
                     productPrice: '20.600.000đ',
                     tapEdit: () {
-                      showModalBottomSheet<void>(
-                        context: context,
-                        showDragHandle: true,
-                        builder: (BuildContext context) {
-                          return _buildBottomSheet();
-                        },
-                      );
+                      openModelBottomSheet(context, true, _buildBottomSheet());
                     },
                   ),
                   separatorBuilder: (context, index) => SizedBox(height: 20.h),

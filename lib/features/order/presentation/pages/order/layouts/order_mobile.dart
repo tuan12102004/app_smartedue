@@ -6,6 +6,7 @@ import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_input_field.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/order/components/list_order.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,13 +49,7 @@ class _OrderMobileState extends State<OrderMobile> {
               padding: EdgeInsets.only(right: 16.w),
               child: CustomAdaptiveTapEffect(
                 onPressed: () {
-                  showModalBottomSheet<void>(
-                    context: context,
-                    showDragHandle: true,
-                    builder: (BuildContext context) {
-                      return _buildBottomSheet();
-                    },
-                  );
+                  openModelBottomSheet(context, true, _buildBottomSheet());
                 },
                 child: Icon(
                   Icons.filter_list_rounded,

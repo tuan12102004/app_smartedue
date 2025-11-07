@@ -42,6 +42,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i326.SelectBloc<DateTime>>(() => registerModule.selectDateBloc);
     gh.factory<_i326.SelectBloc<int>>(() => registerModule.selectIntBloc);
     gh.factory<_i326.SelectBloc<Set<int>>>(() => registerModule.selectSetBloc);
+    gh.factory<_i326.SelectBloc<String>>(() => registerModule.selectStringBloc);
     gh.lazySingleton<_i568.DioClient>(() => registerModule.dioClient);
     gh.lazySingleton<_i64.SharedPrefsService>(
       () => registerModule.sharedPrefsService(gh<_i460.SharedPreferences>()),

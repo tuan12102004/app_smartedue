@@ -81,6 +81,9 @@ class _ForgotPassMobileState extends State<ForgotPassMobile> {
                       extra: {
                         'email': _emailCon.text.trim(),
                         'type': 'forgot_pass',
+                        'onCompleted': (_) {
+                          context.push('/auth/reset-password');
+                        },
                       },
                     );
                   }

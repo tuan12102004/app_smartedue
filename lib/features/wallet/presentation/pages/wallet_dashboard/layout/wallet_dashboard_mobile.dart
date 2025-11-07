@@ -79,8 +79,8 @@ class _WalletDashboardMobileState extends State<WalletDashboardMobile> {
               Column(
                 children: [
                   WalletBalanceInfo(
-                    availableBalance: 900_000_000,
-                    pendingCommission: 50_000_000,
+                    availableBalance: 900000000,
+                    pendingCommission: 50000000,
                   ),
 
                   SizedBox(height: 16.h),

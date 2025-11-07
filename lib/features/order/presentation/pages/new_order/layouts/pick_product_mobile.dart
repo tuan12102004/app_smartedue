@@ -12,6 +12,7 @@ import 'package:app_smartedu_3220/common/widgets/product_list/category_list_sect
 import 'package:app_smartedu_3220/common/widgets/product_list/product_list_section.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -91,13 +92,7 @@ class _PickProductMobileState extends State<PickProductMobile> {
                 ProductListSection(
                   isPick: true,
                   onPressed: () {
-                    showModalBottomSheet<void>(
-                      context: context,
-                      showDragHandle: true,
-                      builder: (BuildContext context) {
-                        return _buildBottomSheet();
-                      },
-                    );
+                    openModelBottomSheet(context, true, _buildBottomSheet());
                   },
                 ),
               ],

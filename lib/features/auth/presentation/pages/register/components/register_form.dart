@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:toastification/toastification.dart';
 
 class RegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -155,7 +156,18 @@ class RegisterForm extends StatelessWidget {
                 FocusScope.of(context).unfocus();
                 context.push(
                   '/auth/otp',
-                  extra: {'email': emailCon.text.trim(), 'type': 'register'},
+                  extra: {
+                    'email': emailCon.text.trim(),
+                    'type': 'authen',
+                    'onCompleted': (_) {
+                      showAppToast(
+                        context,
+                        des: 'Đăng ký thành công',
+                        type: ToastificationType.success,
+                      );
+                      context.go('/home');
+                    },
+                  },
                 );
               }
             },
