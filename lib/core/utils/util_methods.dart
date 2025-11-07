@@ -3,6 +3,7 @@ import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_cancel_dialog.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_dialog.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
+import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -249,7 +250,7 @@ void showAppLoading(BuildContext context, {double? size}) async {
     barrierLabel: "loading",
     barrierColor: Colors.black87,
     pageBuilder: (context, _, __) => LoadingAnimationWidget.dotsTriangle(
-      color: const Color(0xFFFBB355),
+      color: ColorRamp.danube500,
       size: size ?? 50.sp,
     ),
   ).then((_) => sl<DialogObserverBloc>().add(const CloseTheDialog()));
@@ -352,19 +353,9 @@ void onLogout(BuildContext context) async {
     cancelColor: TextColors.textBrandSecondary,
     confirmColor: TextColors.textBrandPrimary,
     onConfirm: () async {
-      // final languageCode = sl<SharedPrefsService>().getString(SharedPrefsKey.lang);
-      // sl<SharedPrefsService>().clearLocalData();
+      sl<SharedPrefsService>().clearLocalData();
       await resetDi();
       if (context.mounted) {
-        // Resave language code
-        // sl<SharedPrefsService>().saveString(
-        //   SharedPrefsKey.lang,
-        //   languageCode ?? 'vi',
-        // );
-        // sl<LanguageBloc>().add(
-        //   SelectLanguage(locale: Locale(languageCode ?? 'vi')),
-        // );
-
         // Navigate to the login page
         context.go('/auth/login');
       }

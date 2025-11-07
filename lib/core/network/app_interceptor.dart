@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app_smartedu_3220/common/enums/shared_prefs_key.dart';
+import 'package:app_smartedu_3220/core/consts/api_urls.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
 import 'package:dio/dio.dart';
@@ -9,7 +10,7 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 
 class AppInterceptor extends Interceptor {
   final Set<String> _noAuthUrls = {
-    // ApiUrls.login,
+    ApiUrls.login,
     // ApiUrls.sendOtp,
     // ApiUrls.verifyOtp,
     // ApiUrls.signUp,

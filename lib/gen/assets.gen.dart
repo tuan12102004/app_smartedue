@@ -63,22 +63,42 @@ class $AssetsVectorsGen {
   /// File path: assets/vectors/calendar.svg
   String get calendar => 'assets/vectors/calendar.svg';
 
+  /// File path: assets/vectors/commission.svg
+  String get commission => 'assets/vectors/commission.svg';
+
   /// File path: assets/vectors/logo.svg
   String get logo => 'assets/vectors/logo.svg';
 
   /// File path: assets/vectors/subtract.svg
   String get subtract => 'assets/vectors/subtract.svg';
 
+  /// File path: assets/vectors/wallet.svg
+  String get wallet => 'assets/vectors/wallet.svg';
+
+  /// File path: assets/vectors/withdraw.svg
+  String get withdraw => 'assets/vectors/withdraw.svg';
+
   /// List of all assets
-  List<String> get values => [calendar, logo, subtract];
+  List<String> get values => [
+    calendar,
+    commission,
+    logo,
+    subtract,
+    wallet,
+    withdraw,
+  ];
 }
 
 class Assets {
   const Assets._();
 
+  static const String aEnv = '.env';
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsVectorsGen vectors = $AssetsVectorsGen();
+
+  /// List of all assets
+  static List<String> get values => [aEnv];
 }
 
 class AssetGenImage {

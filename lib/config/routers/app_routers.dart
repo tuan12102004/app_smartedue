@@ -10,7 +10,6 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 
-
 import 'auth_routers.dart';
 import 'customer_routers.dart';
 
@@ -18,19 +17,19 @@ class AppRouters {
   AppRouters._();
 
   static final GoRouter routers = GoRouter(
-    initialLocation: '/home',
-    // redirect: (context, state) {
-    //   final String currrentPath = state.uri.path;
-    //   final token = sl<SharedPrefsService>().getString(
-    //     SharedPrefsKey.accessToken,
-    //   );
-    //   if (token == null || JwtDecoder.isExpired(token)) {
-    //     return currrentPath.contains('/auth') ? null : '/auth/login';
-    //   } else if (currrentPath.contains('/auth')) {
-    //     return '/';
-    //   }
-    //   return null;
-    // },
+    initialLocation: '/auth/login',
+    redirect: (context, state) {
+      final String currrentPath = state.uri.path;
+      final token = sl<SharedPrefsService>().getString(
+        SharedPrefsKey.accessToken,
+      );
+      if (token == null || JwtDecoder.isExpired(token)) {
+        return currrentPath.contains('/auth') ? null : '/auth/login';
+      } else if (currrentPath.contains('/auth')) {
+        return '/home';
+      }
+      return null;
+    },
     routes: [
       // Auth routes
       AuthRouters.routes,

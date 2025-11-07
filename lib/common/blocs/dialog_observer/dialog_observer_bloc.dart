@@ -6,7 +6,7 @@ part 'dialog_observer_event.dart';
 part 'dialog_observer_state.dart';
 part 'dialog_observer_bloc.freezed.dart';
 
-@injectable
+@lazySingleton
 class DialogObserverBloc
     extends Bloc<DialogObserverEvent, DialogObserverState> {
   DialogObserverBloc() : super(_DialogObserverState()) {
