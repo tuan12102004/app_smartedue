@@ -14,6 +14,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.value,
     required this.onChanged,
     required this.hintText,
+    this.hintStyle, // ✅ thêm
     this.paddingDropdownItems,
     this.paddingButton,
     this.backgroundColorButton,
@@ -27,15 +28,16 @@ class CustomDropdown<T> extends StatefulWidget {
     this.prefixIcon,
     this.trailingWidgets = const [],
   }) : assert(
-         value == null || items.containsKey(value),
-         'Items are not contains value !',
-       );
+  value == null || items.containsKey(value),
+  'Items are not contains value !',
+  );
 
   final Map<T, String> items;
   final List<Widget> trailingWidgets;
   final T? value;
   final void Function(T?) onChanged;
   final String hintText;
+  final TextStyle? hintStyle; // ✅ thêm
   final EdgeInsetsGeometry? paddingDropdownItems;
   final EdgeInsetsGeometry? paddingButton;
   final Color? backgroundColorButton;
@@ -63,7 +65,6 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
     super.dispose();
   }
 
-  // Toggle dropdown
   void _toggleDropdown(BuildContext context) {
     if (_overlayEntry == null) {
       _showDropdown(context);
@@ -72,14 +73,12 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
     }
   }
 
-  // Display dropdown
   void _showDropdown(BuildContext context) {
     final RenderBox renderBox = context.findRenderObject() as RenderBox;
     final Size size = renderBox.size;
 
-    final List<MapEntry<T, String>> convertItems = widget.items.entries
-        .map((el) => MapEntry(el.key, el.value))
-        .toList();
+    final List<MapEntry<T, String>> convertItems =
+    widget.items.entries.map((el) => MapEntry(el.key, el.value)).toList();
 
     _overlayEntry = OverlayEntry(
       builder: (_) => GestureDetector(
@@ -97,8 +96,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                   duration: const Duration(milliseconds: 400),
                   height: widget.maxHeightDropdown,
                   decoration: BoxDecoration(
-                    borderRadius:
-                        widget.borderRadiusButton ??
+                    borderRadius: widget.borderRadiusButton ??
                         BorderRadius.circular(12.r),
                     border: Border.all(
                       width: 1.w,
@@ -109,8 +107,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                     ],
                   ),
                   child: ClipRRect(
-                    borderRadius:
-                        widget.borderRadiusButton ??
+                    borderRadius: widget.borderRadiusButton ??
                         BorderRadius.circular(12.r),
                     child: Scrollbar(
                       child: ListView.separated(
@@ -129,8 +126,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                                 ? ColorRamp.danube500
                                 : ColorRamp.danube50,
                             borderRadius: BorderRadius.zero,
-                            padding:
-                                widget.paddingDropdownItems ??
+                            padding: widget.paddingDropdownItems ??
                                 EdgeInsets.symmetric(
                                   horizontal: 16.w,
                                   vertical: 11.h,
@@ -161,18 +157,16 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                                         .textTheme
                                         .bodyMedium!
                                         .copyWith(
-                                          color: isSelected
-                                              ? IconColors.iconButtonPrimary
-                                              : IconColors.iconBrandPrimary,
-                                        ),
+                                      color: isSelected
+                                          ? IconColors.iconButtonPrimary
+                                          : IconColors.iconBrandPrimary,
+                                    ),
                                   ),
                                 ),
-
-                                // Trailing
                                 if (widget.trailingWidgets.isNotEmpty &&
                                     widget.trailingWidgets.elementAtOrNull(
-                                          index,
-                                        ) !=
+                                      index,
+                                    ) !=
                                         null)
                                   widget.trailingWidgets[index],
                               ],
@@ -197,21 +191,19 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
     }
   }
 
-  // This function is used to remove dopdown
   void _removeDropdown(BuildContext context) {
     _overlayEntry?.remove();
     _overlayEntry = null;
     context.read<SelectBloc<bool>>().add(const Select(value: false));
   }
 
-  // Get value or hint text
   String _getHintOrValue() {
     return widget.value != null
         ? widget.items.entries
-                  .where((el) => el.key == widget.value)
-                  .firstOrNull
-                  ?.value ??
-              widget.hintText
+        .where((el) => el.key == widget.value)
+        .firstOrNull
+        ?.value ??
+        widget.hintText
         : widget.hintText;
   }
 
@@ -221,7 +213,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
       link: _layerLink,
       child: BlocProvider(
         create: (context) =>
-            sl<SelectBloc<bool>>()..add(const Select(value: false)),
+        sl<SelectBloc<bool>>()..add(const Select(value: false)),
         child: BlocBuilder<SelectBloc<bool>, SelectState<bool>>(
           builder: (context, state) {
             return GestureDetector(
@@ -229,46 +221,60 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 400),
                 alignment: Alignment.center,
-                padding:
-                    widget.paddingButton ??
-                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+// <<<<<<< Hieu
+//                 padding:
+//                     widget.paddingButton ??
+//                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+// =======
+                padding: widget.paddingButton ??
+                    EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+// >>>>>>> quan
                 decoration: BoxDecoration(
                   borderRadius:
-                      widget.borderRadiusButton ?? BorderRadius.circular(12.r),
+                  widget.borderRadiusButton ?? BorderRadius.circular(12.r),
                   color: widget.backgroundColorButton ?? Colors.white,
-                  border:
-                      widget.borderButton ??
+                  border: widget.borderButton ??
                       Border.all(
                         width: 0.5.w,
                         color: state.value == true
                             ? ColorRamp.danube500
-                            : Color(0x56545456),
+                            : const Color(0x56545456),
                       ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Visibility(
-                      visible: widget.prefixIcon != null,
-                      child: widget.prefixIcon == null
-                          ? const SizedBox.shrink()
-                          : Padding(
-                              padding: EdgeInsets.only(right: 4.w),
-                              child: widget.prefixIcon,
-                            ),
-                    ),
+                    if (widget.prefixIcon != null)
+                      Padding(
+                        padding: EdgeInsets.only(right: 4.w),
+                        child: widget.prefixIcon!,
+                      ),
                     Expanded(
                       child: Text(
                         _getHintOrValue(),
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          color: widget.value != null
-                              ? null
-                              : TextColors.textDefaultPrimary,
-                          fontSize: 17.sp,
-                          fontWeight: FontWeight.w500,
-                          height: (22 / 17).sp,
-                          letterSpacing: -0.43.sp,
-                        ),
+// <<<<<<< Hieu
+//                         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+//                           color: widget.value != null
+//                               ? null
+//                               : TextColors.textDefaultPrimary,
+//                           fontSize: 17.sp,
+//                           fontWeight: FontWeight.w500,
+//                           height: (22 / 17).sp,
+//                           letterSpacing: -0.43.sp,
+//                         ),
+// =======
+                        style: widget.value != null
+                            ? Theme.of(context).textTheme.bodyLarge
+                            : (widget.hintStyle ??
+                            Theme.of(context)
+                                .textTheme
+                                .bodyMedium!
+                                .copyWith(
+                              color: TextColors.textDefaultTertiary,
+                              fontSize: 17.sp,
+                              fontWeight: FontWeight.w400,
+                            )),
+// >>>>>>> quan
                       ),
                     ),
                     SizedBox(width: 4.w),

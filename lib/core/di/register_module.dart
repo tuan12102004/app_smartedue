@@ -24,4 +24,7 @@ abstract class RegisterModule {
 
   @factoryMethod
   SelectBloc<int> get selectIntBloc => SelectBloc<int>();
+
+  @factoryMethod
+  SelectBloc<Set<int>> get selectSetBloc => SelectBloc<Set<int>>();
 }

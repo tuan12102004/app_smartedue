@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 class CustomAdaptiveTapEffect extends StatelessWidget {
   const CustomAdaptiveTapEffect({
     super.key,
-    required this.child,
     required this.onPressed,
+    required this.child,
     this.alignment = Alignment.center,
     this.onLongPress,
   });

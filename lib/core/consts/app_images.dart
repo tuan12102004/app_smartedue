@@ -4,4 +4,5 @@ class AppImages {
   static const String _basePath = "assets/images";
 
   static const String logo = "$_basePath/logo.png";
+  static const String placeholderImg = "$_basePath/placeholder_img.png";
 }

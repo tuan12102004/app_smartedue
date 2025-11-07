@@ -1,10 +1,15 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:app_smartedu_3220/common/components/product_card.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class ProductListSection extends StatelessWidget {
-  const ProductListSection({super.key});
+  const ProductListSection({
+    super.key,
+    required this.isPick,
+    required this.onPressed,
+  });
+  final bool isPick;
+  final void Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +25,9 @@ class ProductListSection extends StatelessWidget {
             title: 'EduConnect Pro',
             description:
                 'Nền tảng quản lý & phân phối nội dung học tập số cho trường học, trung tâm đào tạo và doanh nghiệp.',
-            onPressed: () {context.push('/home/product-detail', extra: {'id': 1});},
+            onPressed: onPressed,
             width: double.infinity,
+            isPick: isPick,
           ),
         ),
       ),

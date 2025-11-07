@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,14 +17,14 @@ class CustomAdaptiveCheckbox extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       visualDensity: VisualDensity.compact,
-      activeColor: const Color(0x4C3C3C43),
+      activeColor: SpecialColors.specialCheckBoxDefault,
       fillColor: WidgetStateColor.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return const Color(0x4C3C3C43);
+          return SpecialColors.specialCheckBoxDefault;
         }
         return Colors.transparent;
       }),
-      side: BorderSide(color: const Color(0x4C3C3C43), width: 2.w),
+      side: BorderSide(color: SpecialColors.specialCheckBoxDefault, width: 2.w),
     );
   }
 }

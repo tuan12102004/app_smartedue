@@ -1,10 +1,11 @@
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/widgets/appbar_with_search.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
-import 'package:app_smartedu_3220/features/product/presentation/pages/product_list/components/category_list_section.dart';
-import 'package:app_smartedu_3220/features/product/presentation/pages/product_list/components/product_list_section.dart';
+import 'package:app_smartedu_3220/common/widgets/product_list/category_list_section.dart';
+import 'package:app_smartedu_3220/common/widgets/product_list/product_list_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ProductListMobile extends StatefulWidget {
   const ProductListMobile({super.key});
@@ -41,7 +42,12 @@ class _ProductListMobileState extends State<ProductListMobile> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CategoryListSection(),
-                ProductListSection(),
+                ProductListSection(
+                  isPick: false,
+                  onPressed: () {
+                    context.push('/home/product-detail', extra: {'id': 1});
+                  },
+                ),
               ],
             ),
           ),
