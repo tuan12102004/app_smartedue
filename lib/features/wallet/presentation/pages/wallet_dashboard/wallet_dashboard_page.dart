@@ -1,0 +1,19 @@
+import 'package:app_smartedu_3220/common/widgets/unfocus_widget.dart';
+import 'package:app_smartedu_3220/core/layouts/responsive_layout.dart';
+import 'package:app_smartedu_3220/features/wallet/presentation/pages/wallet_dashboard/layout/wallet_dashboard_mobile.dart';
+import 'package:flutter/material.dart';
+
+class WalletDashboardPage extends StatelessWidget {
+  const WalletDashboardPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return UnfocusWidget(
+      child: ResponsiveLayout(
+        mobile: WalletDashboardMobile(),
+        tablet: const Placeholder(),
+        desktop: const Placeholder(),
+      ),
+    );
+  }
+}

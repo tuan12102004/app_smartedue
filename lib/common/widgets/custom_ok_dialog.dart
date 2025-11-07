@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -45,7 +46,7 @@ class CustomOkDialog extends StatelessWidget {
               confirmText ?? 'Xác nhận',
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 fontWeight: FontWeight.w600,
-                color: confirmColor ?? const Color(0xFFFBB355),
+                color: confirmColor ?? TextColors.textButtonPlain,
               ),
             ),
           ),

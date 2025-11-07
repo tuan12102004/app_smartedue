@@ -64,6 +64,10 @@ class CustomAdaptiveButton extends StatelessWidget {
                   text ?? '',
                   style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     color: textColor ?? const Color(0x4C3C3C43),
+                    fontSize: 17.sp,
+                    fontWeight: FontWeight.w400,
+                    height: (22 / 17).sp,
+                    letterSpacing: -0.43.sp,
                   ),
                 ),
             ],
@@ -99,6 +103,10 @@ class CustomAdaptiveButton extends StatelessWidget {
                 text ?? '',
                 style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: textColor ?? const Color(0x4C3C3C43),
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w400,
+                  height: (22 / 17).sp,
+                  letterSpacing: -0.43.sp,
                 ),
               ),
           ],

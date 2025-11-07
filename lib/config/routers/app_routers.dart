@@ -1,5 +1,6 @@
 import 'package:app_smartedu_3220/common/enums/shared_prefs_key.dart';
 import 'package:app_smartedu_3220/config/routers/home_routers.dart';
+import 'package:app_smartedu_3220/config/routers/wallet_routers.dart';
 import 'package:app_smartedu_3220/config/routers/order_routers.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
@@ -39,6 +40,8 @@ class AppRouters {
       ),
 
       HomeRouters.routes,
+
+      WalletRouters.routes,
       OrderRouters.routes,
     ],
   );

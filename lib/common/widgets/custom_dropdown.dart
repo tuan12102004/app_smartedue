@@ -221,8 +221,14 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 400),
                 alignment: Alignment.center,
+// <<<<<<< Hieu
+//                 padding:
+//                     widget.paddingButton ??
+//                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
+// =======
                 padding: widget.paddingButton ??
                     EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+// >>>>>>> quan
                 decoration: BoxDecoration(
                   borderRadius:
                   widget.borderRadiusButton ?? BorderRadius.circular(12.r),
@@ -246,6 +252,17 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                     Expanded(
                       child: Text(
                         _getHintOrValue(),
+// <<<<<<< Hieu
+//                         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+//                           color: widget.value != null
+//                               ? null
+//                               : TextColors.textDefaultPrimary,
+//                           fontSize: 17.sp,
+//                           fontWeight: FontWeight.w500,
+//                           height: (22 / 17).sp,
+//                           letterSpacing: -0.43.sp,
+//                         ),
+// =======
                         style: widget.value != null
                             ? Theme.of(context).textTheme.bodyLarge
                             : (widget.hintStyle ??
@@ -257,6 +274,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                               fontSize: 17.sp,
                               fontWeight: FontWeight.w400,
                             )),
+// >>>>>>> quan
                       ),
                     ),
                     SizedBox(width: 4.w),
