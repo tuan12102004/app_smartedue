@@ -1,80 +1,227 @@
+import 'dart:async';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
+import 'package:app_smartedu_3220/core/di/service_locator.dart';
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
+import 'package:app_smartedu_3220/features/customer/domain/usecase/search_and_get_all_customer_usecase.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../../common/widgets/custom_adaptive_tap_effect.dart';
-import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../common/blocs/paginator/paginator_bloc.dart';
 import '../components/customer_list_item.dart';
 import '../components/customer_search_field.dart';
 
-
-class CustomerMobile extends StatelessWidget {
+class CustomerMobile extends StatefulWidget {
   const CustomerMobile({super.key});
+
+  @override
+  State<CustomerMobile> createState() => _CustomerMobileState();
+}
+
+class _CustomerMobileState extends State<CustomerMobile> {
+  late final PaginatorBloc<CustomerEntity, SearchAndGetAllCustomerParams>
+  _customerBloc;
+  late final TextEditingController _searchCon;
+  late final ScrollController _scrollCon;
+
+  final int _limit = 10;
+  String? _keyword;
+
+  @override
+  void initState() {
+    super.initState();
+    _customerBloc =
+        PaginatorBloc<CustomerEntity, SearchAndGetAllCustomerParams>();
+    _customerBloc.add(
+      LoadInitial(
+        usecase: sl<SearchAndGetAllCustomerUsecase>(),
+        limit: _limit,
+        param: _buildParams(),
+      ),
+    );
+    _searchCon = TextEditingController();
+    _scrollCon = ScrollController()
+      ..addListener(() {
+        if (_scrollCon.position.pixels == _scrollCon.position.maxScrollExtent) {
+          _loadMore();
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _customerBloc.close();
+    _searchCon.dispose();
+    _scrollCon.dispose();
+    super.dispose();
+  }
+
+  SearchAndGetAllCustomerParams _buildParams({String? keyword}) {
+    return SearchAndGetAllCustomerParams(
+      keyword: keyword ?? _keyword,
+      status: 3,
+    );
+  }
+
+  void _loadMore() {
+    _customerBloc.add(
+      LoadMore(
+        usecase: sl<SearchAndGetAllCustomerUsecase>(),
+        limit: _limit,
+        param: _buildParams(),
+      ),
+    );
+  }
+  void _onSearchChanged(String value) {
+    final keyword = value.trim().isEmpty ? null : value.trim();
+    _keyword = keyword;
+    _customerBloc.add(
+      LoadInitial(
+        usecase: sl<SearchAndGetAllCustomerUsecase>(),
+        limit: _limit,
+        param: _buildParams(keyword: keyword),
+      ),
+    );
+  }
+  Future<void> _onRefresh() async {
+    _customerBloc.add(
+      LoadInitial(
+        usecase: sl<SearchAndGetAllCustomerUsecase>(),
+        limit: _limit,
+        param: _buildParams(),
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppbar(
-        automaticallyImplyLeading: false,
-        visibleBottom: false,
-        title: Text(
-          'Khách hàng',
-          style: Theme.of(context).textTheme.titleMedium!.copyWith(
-            fontSize: 17.sp,
-            fontWeight: FontWeight.w600,
-            color: TextColors.textNavigationBarDefault,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: CustomAdaptiveTapEffect(
-              onPressed: () {},
-              child: Icon(
-                Icons.search,
-                color: IconColors.iconNavigationBarEnabled,
-                size: 22.w,
-              ),
-            ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: ListView(
-          children: [
-            CustomerSearchField(),
-            SizedBox(height: 16.h,),
-            ...List.generate(5, (index) {
-              return CustomerListItem(
-                name: 'Nguyễn Đức Long',
-                phone: '0986789778',
-                onTap: () {
-                  context.push('/customer/customer-detail',extra: {
-                    'id' : 1,
-                  });
-                },
+    return BlocProvider.value(
+      value: _customerBloc,
+      child:
+          BlocBuilder<
+            PaginatorBloc<CustomerEntity, SearchAndGetAllCustomerParams>,
+            PaginatorState<CustomerEntity>
+          >(
+            builder: (context, state) {
+              final customers = state.items;
+              return Scaffold(
+                appBar: CustomAppbar(
+                  automaticallyImplyLeading: false,
+                  visibleBottom: false,
+                  title: Text(
+                    'Khách hàng',
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w600,
+                      color: TextColors.textNavigationBarDefault,
+                    ),
+                  ),
+                ),
+                body: SafeArea(
+                  child: Column(
+                    spacing: 8.h,
+                    children: [
+                      CustomerSearchField(
+                        controller: _searchCon,
+                        onChanged: _onSearchChanged,
+                      ),
+                      Expanded(
+                        child: Builder(
+                          builder: (_) {
+                            if (state.isLoading && customers.isEmpty) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+                            if (!state.isLoading &&
+                                customers.isEmpty &&
+                                _keyword != null &&
+                                _keyword!.isNotEmpty) {
+                              return const Center(
+                                child: Text(
+                                  'Không tìm thấy khách hàng nào phù hợp',
+                                ),
+                              );
+                            }
+                            // Khi không có dữ liệu (chưa có KH nào)
+                            if (!state.isLoading && customers.isEmpty) {
+                              return const Center(
+                                child: Text('Không có khách hàng'),
+                              );
+                            }
+                            // Khi có dữ liệu
+                            return RefreshIndicator(
+                              onRefresh: _onRefresh,
+                              child: ListView.separated(
+                                controller: _scrollCon,
+                                itemCount:
+                                    customers.length +
+                                    (state.isLoadMore ? 1 : 0),
+                                separatorBuilder: (_, __) => SizedBox.shrink(),
+                                itemBuilder: (_, i) {
+                                  if (i == customers.length &&
+                                      state.isLoadMore) {
+                                    return const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 12,
+                                      ),
+                                      child: Center(
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  final customer = customers[i];
+                                  return CustomerListItem(
+                                    image: customer.avatar ?? 'Chưa có ảnh',
+                                    name: customer.fullname ?? 'Chưa có tên',
+                                    phone: customer.phone ?? 'Chưa có SĐT',
+                                      onTap: () async {
+                                        final result = await context.push(
+                                          '/customer/customer-detail',
+                                          extra: {'detail': customer},
+                                        );
+                                        if (result == true) {
+                                          await _onRefresh();
+                                        }
+                                      }
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                floatingActionButton: GestureDetector(
+                  onTap: () async {
+                    final result = await context.push(
+                      '/customer/add-new-customer',
+                    );
+                    if (result == true) {
+                      await _onRefresh();
+                    }
+                  },
+                  child: Container(
+                    height: 50.h,
+                    width: 50.w,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: BackgroundColors.backgroundButtonPrimary,
+                    ),
+                    child: Icon(
+                      Icons.add,
+                      color: IconColors.iconButtonPrimary,
+                      size: 22.w,
+                    ),
+                  ),
+                ),
               );
-            },),
-          ],
-        ),
-      ),
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          context.push('/customer/add-new-customer');
-        },
-        child: Container(
-          height: 50.h,
-          width: 50.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: BackgroundColors.backgroundButtonPrimary,
+            },
           ),
-          child: Icon(
-            Icons.add,
-            color: IconColors.iconButtonPrimary,
-            size: 22.w,
-          ),
-        ),
-      )
     );
   }
 }

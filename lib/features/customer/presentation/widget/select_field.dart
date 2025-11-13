@@ -9,15 +9,21 @@ import '../../../../common/widgets/custom_dropdown.dart';
 class SelectField<T> extends StatelessWidget {
   final String title;
   final SelectBloc<T> bloc;
-  final Map<T, String> items;
+  final Map<T, String>? items;
   final String hint;
+  final T? value;
+  final bool maxHeightDropdownSize;
+  final void Function(T value)? onChanged;
 
   const SelectField({
     super.key,
     required this.title,
     required this.bloc,
-    required this.items,
+    this.items,
     required this.hint,
+    this.value,
+    this.onChanged,
+    this.maxHeightDropdownSize = true
   });
 
   @override
@@ -25,19 +31,31 @@ class SelectField<T> extends StatelessWidget {
     return BlocBuilder<SelectBloc<T>, SelectState<T>>(
       bloc: bloc,
       builder: (context, state) {
+        final dropdownItems = items ?? {};
+        final currentValue = value != null && dropdownItems.containsKey(value)
+            ? value
+            : dropdownItems.containsKey(state.value)
+            ? state.value
+            : null;
         return TitleAndContentCus(
           title: title,
           input: CustomDropdown<T>(
-            value: state.value,
-            items: items,
+            value: currentValue,
+            paddingButton: EdgeInsets.only(top: 11.h, bottom: 11.h, left: 16.w, right: 16.w),
+            items: dropdownItems,
+            maxHeightDropdown: maxHeightDropdownSize ? 270 : 135,
+            shadowColor: BackgroundColors.backgroundDefaultPrimary,
             hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
               color: TextColors.textDefaultTertiary,
               fontSize: 17.sp,
-              fontWeight: FontWeight.w400
+              fontWeight: FontWeight.w400,
             ),
             hintText: hint,
             onChanged: (value) {
-              if (value != null) bloc.add(Select(value: value));
+              if (value != null) {
+                bloc.add(Select(value: value));
+                if (onChanged != null) onChanged!(value);
+              }
             },
           ),
         );

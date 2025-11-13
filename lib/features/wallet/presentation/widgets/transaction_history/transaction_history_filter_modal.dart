@@ -76,4 +76,3 @@ class TransactionHistoryFilterModal extends StatelessWidget {
   }
 }
 
-class DateFormat {}

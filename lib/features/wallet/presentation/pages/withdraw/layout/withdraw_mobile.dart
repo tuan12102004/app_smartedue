@@ -95,7 +95,7 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
                   print(result);
 
                   // * My code logic: You type money -> press button
-                  // * -> call this function -> use result to call bloc event
+                  // * -> call this function -> use result to call blocs event
                   // * -> listener while listen bloc state
                   // * -> showToast if success -> then pop screen
 

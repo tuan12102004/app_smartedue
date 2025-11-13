@@ -344,6 +344,29 @@ void showAppToast(
   );
 }
 
+// Show app error toast (always throw error for testing)
+void showAppErrorToast(
+  BuildContext context, {
+  String title = 'Lỗi',
+  String des = 'Đã xảy ra lỗi!',
+  ToastificationType type = ToastificationType.error,
+}) {
+  // Hiển thị toast như bình thường
+  toastification.show(
+    context: context,
+    type: ToastificationType.error,
+    style: ToastificationStyle.minimal,
+    title: Text(title),
+    description: Text(des),
+    alignment: Alignment.topLeft,
+    autoCloseDuration: const Duration(seconds: 2),
+    borderRadius: BorderRadius.circular(12.r),
+    showProgressBar: true,
+    dragToClose: true,
+    icon: const Icon(Icons.close, color: Colors.red),
+  );
+}
+
 // Logout
 void onLogout(BuildContext context) async {
   await showAppDialog(

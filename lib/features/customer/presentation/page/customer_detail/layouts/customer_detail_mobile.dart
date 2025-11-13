@@ -1,73 +1,193 @@
+import 'package:app_smartedu_3220/common/extensions/cus_extention.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../components/appbar_customer_detail.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../../../common/extensions/cus_type_extension.dart';
+import '../../../../../../common/widgets/custom_adaptive_tap_effect.dart';
+import '../../../../../../common/widgets/custom_appbar.dart';
+import '../../../../../../core/di/service_locator.dart';
+import '../../../bloc/customer_bloc.dart';
 import '../components/customer_avatar_detail.dart';
+import '../components/customer_detail_shimmer.dart';
 import '../widget/user_info_field.dart';
 
-class CustomerDetailMobile extends StatelessWidget {
-  const CustomerDetailMobile({super.key});
+class CustomerDetailMobile extends StatefulWidget {
+  final int customerId;
+
+  const CustomerDetailMobile({super.key, required this.customerId});
+
+  @override
+  State<CustomerDetailMobile> createState() => _CustomerDetailMobileState();
+}
+
+class _CustomerDetailMobileState extends State<CustomerDetailMobile> {
+  late final CustomerBloc _customerBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _customerBloc = sl<CustomerBloc>();
+    _customerBloc.add(GetDetailCustomer(id: widget.customerId));
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppbarCustomerDetail(),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.only(left: 16.w, right: 16.w),
-          child: ListView(
-            children: [
-              CustomerAvatarDetail(
-                 image: 'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UserInfoField(label: 'Họ và tên', value: 'Nguyễn Thanh Thành'),
-                  UserInfoField(
-                    label: 'Giới tính',
-                    value: 'Nam',
-                    isTwoColumn: true,
-                    secondLabel: 'Ngày sinh',
-                    secondValue: '19/03/2004',
+    return BlocProvider(
+      create: (context) => _customerBloc,
+      child: Scaffold(
+        appBar: CustomAppbar(
+          leading: IconButton(
+            onPressed: () => context.pop(),
+            icon: Icon(
+              Icons.arrow_back_ios_new,
+              size: 22.w,
+              color: IconColors.iconNavigationBarEnabled,
+            ),
+          ),
+          actions: [
+            BlocBuilder<CustomerBloc, CustomerState>(
+              bloc: _customerBloc,
+              builder: (context, state) {
+                final detail = state.detailCustomer;
+                return Padding(
+                  padding: EdgeInsets.only(right: 16.w),
+                  child: CustomAdaptiveTapEffect(
+                    onPressed: () async {
+                      final result = await context.push<String>(
+                        '/customer/customer-edit',
+                        extra: detail,
+                      );
+                      if (result == 'update-success') {
+                        _customerBloc.add(
+                          GetDetailCustomer(id: widget.customerId),
+                        );
+                      }
+                    },
+                    child: Icon(
+                      Icons.edit,
+                      color: IconColors.iconNavigationBarEnabled,
+                      size: 22.w,
+                    ),
                   ),
-                  UserInfoField(label: 'Email', value: 'abc@email.com'),
-                  UserInfoField(label: 'Số điện thoại', value: '098787783'),
-                  UserInfoField(label: 'Loại khách hàng', value: 'VIP'),
-                  Divider(
-                    thickness: 0.5,
-                    color: BorderColors.borderSeparatorNonOpaque,
-                    height: 0.5.h,
-                  ),
-                  SizedBox(height: 16.h,),
-                  UserInfoField(label: 'Thành phố', value: 'Hồ Chí Minh'),
-                  UserInfoField(
-                    label: 'Phường',
-                    value: '8',
-                    isTwoColumn: true,
-                    secondLabel: 'Khu vực',
-                    secondValue: 'Tân Định',
-                  ),
-                  UserInfoField(label: 'Mã đơn vị', value: '098'),
-                  UserInfoField(label: 'Tên trường', value: 'Hiệu trưởng'),
-                  Divider(
-                    thickness: 0.5,
-                    color: BorderColors.borderSeparatorNonOpaque,
-                    height: 0.5.h,
-                  ),
-                  SizedBox(height: 16.h,),
-                  UserInfoField(
-                    label: 'Yêu cầu khách hàng',
-                    value:
-                    'Quan tâm tới EduPro, đặc biệt các tính năng liên quan điểm số và liên hệ phụ huynh.',
-                  ),
-                  UserInfoField(
-                    label: 'Ghi chú khách hàng',
-                    value: 'Yêu cầu demo sớm nhất có thể',
-                  ),
-                ],
-              )
-            ],
+                );
+              },
+            ),
+          ],
+
+          visibleBottom: false,
+          title: Text(
+            'Khách hàng',
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
+              color: TextColors.textNavigationBarDefault,
+              fontSize: 17.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        body: SafeArea(
+          child: BlocBuilder<CustomerBloc, CustomerState>(
+            bloc: _customerBloc, // Sử dụng bloc từ sl<>
+            builder: (context, state) {
+              if (state.isLoading) {
+                return CustomerDetailShimmer();
+              }
+              final detail = state.detailCustomer;
+              if (detail == null) {
+                return const Center(
+                  child: Text('Không tìm thấy thông tin khách hàng'),
+                );
+              }
+              final customerTypeEnum = CustomerTypeX.fromValue(
+                detail.customerType,
+              );
+              final genderEnum = GenderX.fromValue(detail.gender);
+              final customerTypeChangeEnum = detail.customerTypeChange != null
+                  ? CustomerTypeX.fromValue(detail.customerTypeChange!)
+                  : null;
+
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: ListView(
+                  children: [
+                    CustomerAvatarDetail(
+                      image: detail.avatar ?? 'https://via.placeholder.com/150',
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        UserInfoField(
+                          label: 'Họ và tên',
+                          value: detail.fullname ?? 'Chưa có tên',
+                        ),
+                        UserInfoField(
+                          label: 'Giới tính',
+                          value: genderEnum?.label ?? 'Không xác định',
+                          isTwoColumn: true,
+                          secondLabel: 'Ngày sinh',
+                          secondValue: detail.birthday ?? 'Không rõ',
+                        ),
+                        UserInfoField(
+                          label: 'Email',
+                          value: detail.email ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Số điện thoại',
+                          value: detail.phone ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Loại khách hàng',
+                          value:
+                              customerTypeEnum?.label ??
+                              customerTypeChangeEnum?.label ??
+                              'không có',
+                        ),
+                        Divider(
+                          thickness: 0.5,
+                          color: BorderColors.borderSeparatorNonOpaque,
+                          height: 0.5.h,
+                        ),
+                        SizedBox(height: 16.h),
+                        UserInfoField(
+                          label: 'Thành phố',
+                          value: detail.province ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Phường',
+                          value: detail.ward ?? 'Không có',
+                          isTwoColumn: true,
+                          secondLabel: 'Khu vực',
+                          secondValue: detail.area ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Mã đơn vị',
+                          value: detail.unitCode ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Tên trường',
+                          value: detail.school ?? 'Không có',
+                        ),
+                        Divider(
+                          thickness: 0.5,
+                          color: BorderColors.borderSeparatorNonOpaque,
+                          height: 0.5.h,
+                        ),
+                        SizedBox(height: 16.h),
+                        UserInfoField(
+                          label: 'Yêu cầu khách hàng',
+                          value: detail.customerRequirements ?? 'Không có',
+                        ),
+                        UserInfoField(
+                          label: 'Ghi chú khách hàng',
+                          value: detail.notes ?? 'Không có',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
