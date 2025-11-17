@@ -1,10 +1,8 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:toastification/toastification.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
@@ -59,7 +57,7 @@ class AvatarCustomerEdit extends StatelessWidget {
       //  Cập nhật bloc avatar
       bloc.add(Select(value: tempFile));
 
-    } catch (e, st) {
+    } catch (e) {
       showAppToast(context,
           des: 'Không thể xử lý ảnh, thử lại',
           type: ToastificationType.error);
