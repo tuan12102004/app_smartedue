@@ -210,7 +210,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
     required String unitCode,
     required String customerRequirements,
     File? avatar, // nullable
-    String? oldAvatarUrl, // link avatar cũ
   }) async {
     try {
       final formData = FormData.fromMap({
@@ -231,27 +230,25 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         'unit_code': unitCode,
         'customer_requirements': customerRequirements,
       });
-
-      await _appendAvatarToFormData(
-        formData: formData,
-        newAvatar: avatar,
-        oldAvatarUrl: oldAvatarUrl,
-      );
+      // Nếu có avatar mới, thêm vào formData
+      if (avatar != null && avatar.existsSync() && avatar.lengthSync() > 0) {
+        formData.files.add(
+          MapEntry('avatar', await MultipartFile.fromFile(avatar.path)),
+        );
+      }
 
       final res = await dioClient.request(
         ApiUrls.updateProfileCustomer,
         DioMethod.post,
         data: formData,
       );
-      if (res.statusCode != 200) {
-        throw ServerException(err: '', type: ServerExceptionType.systemError);
-      }
+
       if (res.statusCode == 200) return true;
-      return false;
+      throw ServerException(err: 'Cập nhật thất bại', type: ServerExceptionType.systemError);
     } on ServerException {
       rethrow;
     } catch (e) {
-      throw ServerException(err: e.toString());
+      throw ServerException(err: e.toString(), type: ServerExceptionType.systemError);
     }
   }
 
@@ -259,6 +256,9 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
   Future<EmailPhoneModel> checkEmailPhone(
     String? email,
     String? phone,
+
+
+
     String type,
   ) async {
     try {
@@ -281,20 +281,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       rethrow;
     } catch (e) {
       throw ServerException(err: e.toString());
-    }
-  }
-
-  Future<void> _appendAvatarToFormData({
-    required FormData formData,
-    required File? newAvatar,
-    required String? oldAvatarUrl,
-  }) async {
-    if (newAvatar != null) {
-      formData.files.add(
-        MapEntry('avatar', await MultipartFile.fromFile(newAvatar.path)),
-      );
-    } else if (oldAvatarUrl != null && oldAvatarUrl.isNotEmpty) {
-      formData.fields.add(MapEntry('avatar', oldAvatarUrl));
     }
   }
 }

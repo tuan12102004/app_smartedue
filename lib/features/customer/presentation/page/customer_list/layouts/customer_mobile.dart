@@ -126,74 +126,60 @@ class _CustomerMobileState extends State<CustomerMobile> {
                         onChanged: _onSearchChanged,
                       ),
                       Expanded(
-                        child: Builder(
-                          builder: (_) {
-                            if (state.isLoading && customers.isEmpty) {
-                              return const Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            }
-                            if (!state.isLoading &&
-                                customers.isEmpty &&
-                                _keyword != null &&
-                                _keyword!.isNotEmpty) {
-                              return const Center(
-                                child: Text(
-                                  'Không tìm thấy khách hàng nào phù hợp',
+                        child: RefreshIndicator(
+                          onRefresh: _onRefresh,
+                          child: customers.isEmpty
+                              ? ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              SizedBox(
+                                height: 300,
+                                child: Center(
+                                  child: state.isLoading
+                                      ? const CircularProgressIndicator()
+                                      : Text(
+                                    _keyword != null && _keyword!.isNotEmpty
+                                        ? 'Không tìm thấy khách hàng nào phù hợp'
+                                        : 'Không có khách hàng',
+                                  ),
                                 ),
-                              );
-                            }
-                            // Khi không có dữ liệu (chưa có KH nào)
-                            if (!state.isLoading && customers.isEmpty) {
-                              return const Center(
-                                child: Text('Không có khách hàng'),
-                              );
-                            }
-                            // Khi có dữ liệu
-                            return RefreshIndicator(
-                              onRefresh: _onRefresh,
-                              child: ListView.separated(
-                                controller: _scrollCon,
-                                physics: const AlwaysScrollableScrollPhysics(),
-                                itemCount:
-                                    customers.length +
-                                    (state.isLoadMore ? 1 : 0),
-                                separatorBuilder: (_, __) => SizedBox.shrink(),
-                                itemBuilder: (_, i) {
-                                  if (i == customers.length &&
-                                      state.isLoadMore) {
-                                    return const Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 12,
-                                      ),
-                                      child: Center(
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                  final customer = customers[i];
-                                  return CustomerListItem(
-                                    image: customer.avatar ?? 'Chưa có ảnh',
-                                    name: customer.fullname ?? 'Chưa có tên',
-                                    phone: customer.phone ?? 'Chưa có SĐT',
-                                      onTap: () async {
-                                        final result = await context.push(
-                                          '/customer/customer-detail',
-                                          extra: {'detail': customer},
-                                        );
-                                        if (result == true) {
-                                          await _onRefresh();
-                                        }
-                                      }
+                              )
+                            ],
+                          )
+                              : ListView.separated(
+                            controller: _scrollCon,
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount: customers.length + (state.isLoadMore ? 1 : 0),
+                            separatorBuilder: (_, __) => const SizedBox.shrink(),
+                            itemBuilder: (_, i) {
+                              if (i == customers.length && state.isLoadMore) {
+                                return const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 12),
+                                  child: Center(
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  ),
+                                );
+                              }
+
+                              final customer = customers[i];
+                              return CustomerListItem(
+                                image: customer.avatar ?? 'Chưa có ảnh',
+                                name: customer.fullname ?? 'Chưa có tên',
+                                phone: customer.phone ?? 'Chưa có SĐT',
+                                onTap: () async {
+                                  final result = await context.push(
+                                    '/customer/customer-detail',
+                                    extra: {'detail': customer},
                                   );
+                                  if (result == true) {
+                                    await _onRefresh();
+                                  }
                                 },
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
-                      ),
+                      )
                     ],
                   ),
                 ),

@@ -42,7 +42,7 @@ class _CustomerDetailMobileState extends State<CustomerDetailMobile> {
       child: Scaffold(
         appBar: CustomAppbar(
           leading: IconButton(
-            onPressed: () => context.pop(),
+            onPressed: () => context.pop(true),
             icon: Icon(
               Icons.arrow_back_ios_new,
               size: 22.w,

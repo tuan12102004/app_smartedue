@@ -80,7 +80,9 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
 
     _customerBloc = sl<CustomerBloc>();
     _oldAvatarUrl = customer.avatar;
-    _avatarBloc.add(Select(value: null));
+    if (_oldAvatarUrl == null || _oldAvatarUrl!.isEmpty) {
+      _avatarBloc.add(Select(value: null));
+    }
 
     // Khởi tạo các TextEditingController
     _nameCon.text = customer.fullname ?? '';
@@ -342,7 +344,7 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                           for (final type in CustomerType.values)
                             type.value: type.label,
                         },
-                        value: _customerTypeBloc.state.value,
+                        value: _customerTypeBloc.state.value ?? widget.customer.customerType,
                         hint: 'Loại khách hàng',
                         onChanged: (val) {
                           setState(() {
@@ -593,13 +595,18 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
         return;
       }
     }
-    // 4️⃣ Nếu update profile thành công → show success dialog
     if (state.updateCustomerSuccess && context.mounted) {
       showAppToast(
         context,
         des: 'Sửa thành công',
         type: ToastificationType.success,
       );
+
+      Future.delayed(const Duration(milliseconds: 2100), () {
+        if (context.mounted) {
+          context.pop('update-success');
+        }
+      });
     }
   }
 

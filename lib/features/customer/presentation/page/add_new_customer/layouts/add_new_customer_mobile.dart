@@ -46,7 +46,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   final SelectBloc<int> _genderBloc = SelectBloc<int>();
   final SelectBloc<int?> _cityBloc = SelectBloc<int?>();
   late final PaginatorBloc<SchoolEntity, NoParam> _schoolPaginatorBloc =
-  PaginatorBloc<SchoolEntity, NoParam>();
+      PaginatorBloc<SchoolEntity, NoParam>();
   final SelectBloc<int?> _wardBloc = SelectBloc<int?>();
   final SelectBloc<int?> _areaBloc = SelectBloc<int?>();
   final SelectBloc<int?> _schoolBloc = SelectBloc<int?>();
@@ -113,6 +113,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     // đợi load xong mới cho tiếp
     await _areaPaginatorBloc.stream.firstWhere((s) => !s.isLoadMore);
   }
+
   Future<void> _loadMoreSchool() async {
     if (_schoolPaginatorBloc.state.isLastPage ||
         _schoolPaginatorBloc.state.isLoadMore) {
@@ -393,22 +394,23 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       builder: (context, state) {
         return TitleAndContentCus(
           title: 'Khu Vực',
-          input:ScrollDropdown<AreaEntity>(
+          input: ScrollDropdown<AreaEntity>(
             bloc: _areaBloc,
             paginatorBloc: _areaPaginatorBloc,
             loadMoreCallback: _loadMoreArea,
             idBuilder: (a) => a.id,
             labelBuilder: (a) => a.name ?? 'không có',
             hintText: 'Khu vực',
-          )
+          ),
         );
       },
     );
   }
+
   Widget _buildSchoolDropdown() {
     return BlocBuilder<
-        PaginatorBloc<SchoolEntity, NoParam>,
-        PaginatorState<SchoolEntity>
+      PaginatorBloc<SchoolEntity, NoParam>,
+      PaginatorState<SchoolEntity>
     >(
       bloc: _schoolPaginatorBloc,
       builder: (context, state) {
@@ -496,13 +498,12 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       if (!status.emailExists &&
           !status.phoneExists &&
           !state.addCustomerSuccess) {
-        final birthday = DateFormat('yyyy-MM-dd')
-            .format(DateFormat('dd/MM/yyyy')
-            .parse(_birthDayCon.text.trim()));
+        final birthday = DateFormat(
+          'yyyy-MM-dd',
+        ).format(DateFormat('dd/MM/yyyy').parse(_birthDayCon.text.trim()));
 
         final genderValue = _genderBloc.state.value! + 1;
-        final cleanedPhone =
-        _phoneCon.text.replaceAll(RegExp(r'\D'), '');
+        final cleanedPhone = _phoneCon.text.replaceAll(RegExp(r'\D'), '');
 
         _customerBloc.add(
           AddNewCustomer(
@@ -534,8 +535,11 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         des: 'Thêm khách hàng thành công',
         type: ToastificationType.success,
       );
-
-      _customerBloc.add(ResetAddCustomerStatus()); // RESET nè
+      Future.delayed(const Duration(milliseconds: 2100), () {
+        if (context.mounted) {
+          context.pop(true);
+        }
+      });
     }
   }
 
@@ -552,7 +556,11 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
 
     for (final entry in requiredBlocs.entries) {
       if (entry.value == null) {
-        showAppToast(context, des: 'Vui lòng chọn ${entry.key}', type: ToastificationType.error);
+        showAppToast(
+          context,
+          des: 'Vui lòng chọn ${entry.key}',
+          type: ToastificationType.error,
+        );
         return false;
       }
     }

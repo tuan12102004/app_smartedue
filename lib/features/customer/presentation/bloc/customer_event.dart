@@ -58,6 +58,5 @@ class CustomerEvent with _$CustomerEvent {
 }) = CheckEmailPhone ;
 
   const factory CustomerEvent.resetEmailPhoneStatus() = ResetEmailPhoneStatus;
-  const factory CustomerEvent.resetAddCustomerStatus() = ResetAddCustomerStatus;
 }
 

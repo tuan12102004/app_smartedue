@@ -57,22 +57,9 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     on<UpdateProfileCustomer>(_onUpdateProfileCustomer);
     on<ResetSearch>(_onResetSearch);
     on<CheckEmailPhone>(_onCheckEmailPhone);
-    on<ResetAddCustomerStatus>(_onResetAddCustomerStatus);
     on<ResetEmailPhoneStatus>((event, emit) {
       emit(state.copyWith(emailPhoneStatus: null));
     });
-  }
-  void _onResetAddCustomerStatus(
-      ResetAddCustomerStatus event,
-      Emitter<CustomerState> emit,
-      ) {
-    emit(
-      state.copyWith(
-        addCustomerSuccess: false,
-        updateCustomerSuccess: false,
-        failure: null,
-      ),
-    );
   }
   void _onFetchSchools(FetchSchools event, Emitter<CustomerState> emit) async {
     try {
