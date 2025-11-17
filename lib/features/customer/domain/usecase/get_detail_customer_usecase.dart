@@ -6,23 +6,14 @@ import 'package:injectable/injectable.dart';
 import '../entites/customer_entity.dart';
 import '../reps/customer_repository.dart';
 
-class GetDetailCustomerParam {
-  final int id;
-
-  GetDetailCustomerParam({required this.id});
-}
-
 @injectable
-class GetDetailCustomerUsecase
-    implements Usecase<CustomerEntity, GetDetailCustomerParam> {
+class GetDetailCustomerUsecase implements Usecase<CustomerEntity, int> {
   final CustomerRepository customerRepository;
 
   GetDetailCustomerUsecase({required this.customerRepository});
 
   @override
-  Future<Either<Failure, CustomerEntity>> call(
-    GetDetailCustomerParam param,
-  ) async {
-    return customerRepository.getDetailCustomer(id: param.id);
+  Future<Either<Failure, CustomerEntity>> call(int id) async {
+    return customerRepository.getDetailCustomer(id: id);
   }
 }

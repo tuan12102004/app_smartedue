@@ -4,7 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../../../common/widgets/custom_appbar.dart';
 import '../../../../../../core/consts/app_colors.dart';
 
-class AppbarCustomerEdit extends StatelessWidget implements  PreferredSizeWidget {
+class AppbarCustomerEdit extends StatelessWidget
+    implements PreferredSizeWidget {
   const AppbarCustomerEdit({super.key});
 
   @override

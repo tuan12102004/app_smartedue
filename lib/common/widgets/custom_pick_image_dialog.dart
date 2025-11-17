@@ -8,9 +8,14 @@ class CustomPickImageDialog extends StatelessWidget {
     super.key,
     required this.onPickFromLibrary,
     required this.onTakenFromCamera,
+    this.pickTextColor,
+    this.cameraTextColor,
   });
+
   final VoidCallback onPickFromLibrary;
   final VoidCallback onTakenFromCamera;
+  final Color? pickTextColor;
+  final Color? cameraTextColor;
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +31,14 @@ class CustomPickImageDialog extends StatelessWidget {
               width: double.infinity,
               onPressed: onPickFromLibrary,
               text: 'Chọn ảnh từ thư viện',
+              textColor: pickTextColor, // thêm đây
             ),
 
             CustomAdaptiveButton(
               width: double.infinity,
               backgroundColor: Colors.white,
               borderColor: const Color(0xFFFBB355),
-              textColor: const Color(0x4C3C3C43),
+              textColor: cameraTextColor ?? const Color(0x4C3C3C43),
               onPressed: onTakenFromCamera,
               text: 'Chụp ảnh',
             ),

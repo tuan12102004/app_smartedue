@@ -142,7 +142,11 @@ class CustomerRepositoryIml implements CustomerRepository {
     required String type,
   }) async {
     try {
-      final result = await customerRemoteDatasource.checkEmailPhone(email, phone, type);
+      final result = await customerRemoteDatasource.checkEmailPhone(
+        email,
+        phone,
+        type,
+      );
       return Right(result.toEntity); // nếu datasource trả EmailPhoneModel
     } catch (e) {
       return Left(Failure(err: '$e'));

@@ -25,6 +25,8 @@ class AvatarAddNewCustomer extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (_) => CustomPickImageDialog(
+         pickTextColor: Colors.white,
+        cameraTextColor : TextColors.textDefaultPrimary,
         onPickFromLibrary: () async {
           Navigator.pop(context); // đóng dialog
           await _pickImage(context, ImageSource.gallery);

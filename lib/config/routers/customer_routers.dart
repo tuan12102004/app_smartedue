@@ -1,4 +1,3 @@
-import 'package:app_smartedu_3220/features/customer/data/models/customer_model/customer_model.dart';
 import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

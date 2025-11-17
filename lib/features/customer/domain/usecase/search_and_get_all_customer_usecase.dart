@@ -28,6 +28,5 @@ class SearchAndGetAllCustomerUsecase
 class SearchAndGetAllCustomerParams {
   final int status;
   final String? keyword;
-
   SearchAndGetAllCustomerParams({required this.status, required this.keyword});
 }

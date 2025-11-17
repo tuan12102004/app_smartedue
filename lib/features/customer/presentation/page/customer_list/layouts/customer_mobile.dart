@@ -154,6 +154,7 @@ class _CustomerMobileState extends State<CustomerMobile> {
                               onRefresh: _onRefresh,
                               child: ListView.separated(
                                 controller: _scrollCon,
+                                physics: const AlwaysScrollableScrollPhysics(),
                                 itemCount:
                                     customers.length +
                                     (state.isLoadMore ? 1 : 0),

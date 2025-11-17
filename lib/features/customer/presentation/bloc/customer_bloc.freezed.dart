@@ -55,7 +55,7 @@ extension CustomerEventPatterns on CustomerEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchSchools value)?  fetchSchools,TResult Function( FetchProvinces value)?  fetchProvinces,TResult Function( FetchWards value)?  fetchWards,TResult Function( FetchAreas value)?  fetchAreas,TResult Function( AddNewCustomer value)?  addNewCustomer,TResult Function( UpdateProfileCustomer value)?  updateProfileCustomer,TResult Function( GetDetailCustomer value)?  getDetailCustomer,TResult Function( ResetSearch value)?  resetSearch,TResult Function( CheckEmailPhone value)?  checkEmailPhone,TResult Function( ResetEmailPhoneStatus value)?  resetEmailPhoneStatus,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchSchools value)?  fetchSchools,TResult Function( FetchProvinces value)?  fetchProvinces,TResult Function( FetchWards value)?  fetchWards,TResult Function( FetchAreas value)?  fetchAreas,TResult Function( AddNewCustomer value)?  addNewCustomer,TResult Function( UpdateProfileCustomer value)?  updateProfileCustomer,TResult Function( GetDetailCustomer value)?  getDetailCustomer,TResult Function( ResetSearch value)?  resetSearch,TResult Function( CheckEmailPhone value)?  checkEmailPhone,TResult Function( ResetEmailPhoneStatus value)?  resetEmailPhoneStatus,TResult Function( ResetAddCustomerStatus value)?  resetAddCustomerStatus,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
@@ -68,7 +68,8 @@ return updateProfileCustomer(_that);case GetDetailCustomer() when getDetailCusto
 return getDetailCustomer(_that);case ResetSearch() when resetSearch != null:
 return resetSearch(_that);case CheckEmailPhone() when checkEmailPhone != null:
 return checkEmailPhone(_that);case ResetEmailPhoneStatus() when resetEmailPhoneStatus != null:
-return resetEmailPhoneStatus(_that);case _:
+return resetEmailPhoneStatus(_that);case ResetAddCustomerStatus() when resetAddCustomerStatus != null:
+return resetAddCustomerStatus(_that);case _:
   return orElse();
 
 }
@@ -86,7 +87,7 @@ return resetEmailPhoneStatus(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchSchools value)  fetchSchools,required TResult Function( FetchProvinces value)  fetchProvinces,required TResult Function( FetchWards value)  fetchWards,required TResult Function( FetchAreas value)  fetchAreas,required TResult Function( AddNewCustomer value)  addNewCustomer,required TResult Function( UpdateProfileCustomer value)  updateProfileCustomer,required TResult Function( GetDetailCustomer value)  getDetailCustomer,required TResult Function( ResetSearch value)  resetSearch,required TResult Function( CheckEmailPhone value)  checkEmailPhone,required TResult Function( ResetEmailPhoneStatus value)  resetEmailPhoneStatus,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchSchools value)  fetchSchools,required TResult Function( FetchProvinces value)  fetchProvinces,required TResult Function( FetchWards value)  fetchWards,required TResult Function( FetchAreas value)  fetchAreas,required TResult Function( AddNewCustomer value)  addNewCustomer,required TResult Function( UpdateProfileCustomer value)  updateProfileCustomer,required TResult Function( GetDetailCustomer value)  getDetailCustomer,required TResult Function( ResetSearch value)  resetSearch,required TResult Function( CheckEmailPhone value)  checkEmailPhone,required TResult Function( ResetEmailPhoneStatus value)  resetEmailPhoneStatus,required TResult Function( ResetAddCustomerStatus value)  resetAddCustomerStatus,}){
 final _that = this;
 switch (_that) {
 case FetchSchools():
@@ -99,7 +100,8 @@ return updateProfileCustomer(_that);case GetDetailCustomer():
 return getDetailCustomer(_that);case ResetSearch():
 return resetSearch(_that);case CheckEmailPhone():
 return checkEmailPhone(_that);case ResetEmailPhoneStatus():
-return resetEmailPhoneStatus(_that);case _:
+return resetEmailPhoneStatus(_that);case ResetAddCustomerStatus():
+return resetAddCustomerStatus(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -116,7 +118,7 @@ return resetEmailPhoneStatus(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchSchools value)?  fetchSchools,TResult? Function( FetchProvinces value)?  fetchProvinces,TResult? Function( FetchWards value)?  fetchWards,TResult? Function( FetchAreas value)?  fetchAreas,TResult? Function( AddNewCustomer value)?  addNewCustomer,TResult? Function( UpdateProfileCustomer value)?  updateProfileCustomer,TResult? Function( GetDetailCustomer value)?  getDetailCustomer,TResult? Function( ResetSearch value)?  resetSearch,TResult? Function( CheckEmailPhone value)?  checkEmailPhone,TResult? Function( ResetEmailPhoneStatus value)?  resetEmailPhoneStatus,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchSchools value)?  fetchSchools,TResult? Function( FetchProvinces value)?  fetchProvinces,TResult? Function( FetchWards value)?  fetchWards,TResult? Function( FetchAreas value)?  fetchAreas,TResult? Function( AddNewCustomer value)?  addNewCustomer,TResult? Function( UpdateProfileCustomer value)?  updateProfileCustomer,TResult? Function( GetDetailCustomer value)?  getDetailCustomer,TResult? Function( ResetSearch value)?  resetSearch,TResult? Function( CheckEmailPhone value)?  checkEmailPhone,TResult? Function( ResetEmailPhoneStatus value)?  resetEmailPhoneStatus,TResult? Function( ResetAddCustomerStatus value)?  resetAddCustomerStatus,}){
 final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
@@ -129,7 +131,8 @@ return updateProfileCustomer(_that);case GetDetailCustomer() when getDetailCusto
 return getDetailCustomer(_that);case ResetSearch() when resetSearch != null:
 return resetSearch(_that);case CheckEmailPhone() when checkEmailPhone != null:
 return checkEmailPhone(_that);case ResetEmailPhoneStatus() when resetEmailPhoneStatus != null:
-return resetEmailPhoneStatus(_that);case _:
+return resetEmailPhoneStatus(_that);case ResetAddCustomerStatus() when resetAddCustomerStatus != null:
+return resetAddCustomerStatus(_that);case _:
   return null;
 
 }
@@ -146,7 +149,7 @@ return resetEmailPhoneStatus(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int limit,  int page)?  fetchSchools,TResult Function()?  fetchProvinces,TResult Function( int provinceId)?  fetchWards,TResult Function( int limit,  int page)?  fetchAreas,TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)?  addNewCustomer,TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult Function( int id)?  getDetailCustomer,TResult Function()?  resetSearch,TResult Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult Function()?  resetEmailPhoneStatus,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int limit,  int page)?  fetchSchools,TResult Function()?  fetchProvinces,TResult Function( int provinceId)?  fetchWards,TResult Function( int limit,  int page)?  fetchAreas,TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)?  addNewCustomer,TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult Function( int id)?  getDetailCustomer,TResult Function()?  resetSearch,TResult Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult Function()?  resetEmailPhoneStatus,TResult Function()?  resetAddCustomerStatus,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
 return fetchSchools(_that.limit,_that.page);case FetchProvinces() when fetchProvinces != null:
@@ -158,7 +161,8 @@ return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender
 return getDetailCustomer(_that.id);case ResetSearch() when resetSearch != null:
 return resetSearch();case CheckEmailPhone() when checkEmailPhone != null:
 return checkEmailPhone(_that.email,_that.phone,_that.type);case ResetEmailPhoneStatus() when resetEmailPhoneStatus != null:
-return resetEmailPhoneStatus();case _:
+return resetEmailPhoneStatus();case ResetAddCustomerStatus() when resetAddCustomerStatus != null:
+return resetAddCustomerStatus();case _:
   return orElse();
 
 }
@@ -176,7 +180,7 @@ return resetEmailPhoneStatus();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int limit,  int page)  fetchSchools,required TResult Function()  fetchProvinces,required TResult Function( int provinceId)  fetchWards,required TResult Function( int limit,  int page)  fetchAreas,required TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)  addNewCustomer,required TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)  updateProfileCustomer,required TResult Function( int id)  getDetailCustomer,required TResult Function()  resetSearch,required TResult Function( String? email,  String? phone,  String type)  checkEmailPhone,required TResult Function()  resetEmailPhoneStatus,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int limit,  int page)  fetchSchools,required TResult Function()  fetchProvinces,required TResult Function( int provinceId)  fetchWards,required TResult Function( int limit,  int page)  fetchAreas,required TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)  addNewCustomer,required TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)  updateProfileCustomer,required TResult Function( int id)  getDetailCustomer,required TResult Function()  resetSearch,required TResult Function( String? email,  String? phone,  String type)  checkEmailPhone,required TResult Function()  resetEmailPhoneStatus,required TResult Function()  resetAddCustomerStatus,}) {final _that = this;
 switch (_that) {
 case FetchSchools():
 return fetchSchools(_that.limit,_that.page);case FetchProvinces():
@@ -188,7 +192,8 @@ return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender
 return getDetailCustomer(_that.id);case ResetSearch():
 return resetSearch();case CheckEmailPhone():
 return checkEmailPhone(_that.email,_that.phone,_that.type);case ResetEmailPhoneStatus():
-return resetEmailPhoneStatus();case _:
+return resetEmailPhoneStatus();case ResetAddCustomerStatus():
+return resetAddCustomerStatus();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,7 +210,7 @@ return resetEmailPhoneStatus();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int limit,  int page)?  fetchSchools,TResult? Function()?  fetchProvinces,TResult? Function( int provinceId)?  fetchWards,TResult? Function( int limit,  int page)?  fetchAreas,TResult? Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)?  addNewCustomer,TResult? Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult? Function( int id)?  getDetailCustomer,TResult? Function()?  resetSearch,TResult? Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult? Function()?  resetEmailPhoneStatus,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int limit,  int page)?  fetchSchools,TResult? Function()?  fetchProvinces,TResult? Function( int provinceId)?  fetchWards,TResult? Function( int limit,  int page)?  fetchAreas,TResult? Function( String fullname,  String birthday,  int gender,  String phone,  String email,  String customerType,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File avatar)?  addNewCustomer,TResult? Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  String customerType,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult? Function( int id)?  getDetailCustomer,TResult? Function()?  resetSearch,TResult? Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult? Function()?  resetEmailPhoneStatus,TResult? Function()?  resetAddCustomerStatus,}) {final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
 return fetchSchools(_that.limit,_that.page);case FetchProvinces() when fetchProvinces != null:
@@ -217,7 +222,8 @@ return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender
 return getDetailCustomer(_that.id);case ResetSearch() when resetSearch != null:
 return resetSearch();case CheckEmailPhone() when checkEmailPhone != null:
 return checkEmailPhone(_that.email,_that.phone,_that.type);case ResetEmailPhoneStatus() when resetEmailPhoneStatus != null:
-return resetEmailPhoneStatus();case _:
+return resetEmailPhoneStatus();case ResetAddCustomerStatus() when resetAddCustomerStatus != null:
+return resetAddCustomerStatus();case _:
   return null;
 
 }
@@ -845,6 +851,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'CustomerEvent.resetEmailPhoneStatus()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ResetAddCustomerStatus implements CustomerEvent {
+  const ResetAddCustomerStatus();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResetAddCustomerStatus);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'CustomerEvent.resetAddCustomerStatus()';
 }
 
 

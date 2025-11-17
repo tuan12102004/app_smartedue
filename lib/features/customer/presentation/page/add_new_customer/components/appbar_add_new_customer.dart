@@ -12,7 +12,7 @@ class AppbarAddNewCustomer extends StatelessWidget implements PreferredSizeWidge
     return CustomAppbar(
       leading: IconButton(
         onPressed: () {
-          context.pop();
+          context.pop(true);
         },
         icon: Icon(
           Icons.arrow_back_ios_new,

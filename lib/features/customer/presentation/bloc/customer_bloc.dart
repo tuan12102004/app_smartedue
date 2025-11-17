@@ -57,11 +57,23 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     on<UpdateProfileCustomer>(_onUpdateProfileCustomer);
     on<ResetSearch>(_onResetSearch);
     on<CheckEmailPhone>(_onCheckEmailPhone);
+    on<ResetAddCustomerStatus>(_onResetAddCustomerStatus);
     on<ResetEmailPhoneStatus>((event, emit) {
       emit(state.copyWith(emailPhoneStatus: null));
     });
   }
-
+  void _onResetAddCustomerStatus(
+      ResetAddCustomerStatus event,
+      Emitter<CustomerState> emit,
+      ) {
+    emit(
+      state.copyWith(
+        addCustomerSuccess: false,
+        updateCustomerSuccess: false,
+        failure: null,
+      ),
+    );
+  }
   void _onFetchSchools(FetchSchools event, Emitter<CustomerState> emit) async {
     try {
       final result = await getAllSchoolUsecase.call(
@@ -120,10 +132,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     }
   }
 
-  void _onAddNewCustomer(
-    AddNewCustomer event,
-    Emitter<CustomerState> emit,
-  ) async {
+  void _onAddNewCustomer(AddNewCustomer event, Emitter<CustomerState> emit,) async {
     emit(state.copyWith(isLoading: true, failure: null));
     try {
       final result = await addNewCustomerUsecase.call(
@@ -186,10 +195,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     }
   }
 
-  void _onUpdateProfileCustomer(
-    UpdateProfileCustomer event,
-    Emitter<CustomerState> emit,
-  ) async {
+  void _onUpdateProfileCustomer(UpdateProfileCustomer event, Emitter<CustomerState> emit,) async {
     emit(state.copyWith(isLoading: true, failure: null));
     final result = await updateProfileCustomerUsecase.call(
       UpdateProfileCustomerParams(
@@ -212,14 +218,46 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
         avatar: event.avatar,
       ),
     );
-    result.fold(
-      (failure) {
-        emit(state.copyWith(isLoading: false, failure: failure));
-      },
-      (success) {
-        emit(state.copyWith(isLoading: false, updateCustomerSuccess: success, emailPhoneStatus: null));
-      },
-    );
+    try {
+      result.fold(
+        (failure) {
+          emit(
+            state.copyWith(
+              isLoading: false,
+              addCustomerSuccess: false,
+              updateCustomerSuccess: false,
+            ),
+          );
+        },
+        (success) {
+          emit(
+            state.copyWith(
+              isLoading: false, // loading tắt
+              addCustomerSuccess: false , // trigger listener
+              updateCustomerSuccess: true, // trigger listener
+            ),
+          );
+        },
+      );
+    } catch (e) {
+      if (e is ServerException) {
+        emit(
+          state.copyWith(
+            failure: Failure(err: e.err),
+            isLoading: false,
+            updateCustomerSuccess: false,
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            failure: Failure(err: e.toString()),
+            isLoading: false,
+            updateCustomerSuccess: false,
+          ),
+        );
+      }
+    }
   }
 
   void _onGetDetailCustomer(
@@ -228,9 +266,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
   ) async {
     emit(state.copyWith(isLoading: true));
     try {
-      final result = await getDetailCustomerUsecase.call(
-        GetDetailCustomerParam(id: event.id),
-      );
+      final result = await getDetailCustomerUsecase.call(event.id);
       result.fold(
         (failure) => emit(state.copyWith(failure: failure, isLoading: false)),
         (detailCustomer) => emit(
@@ -250,6 +286,9 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     CheckEmailPhone event,
     Emitter<CustomerState> emit,
   ) async {
+    emit(
+      state.copyWith(addCustomerSuccess: false, updateCustomerSuccess: false),
+    );
     final result = await checkEmailPhoneUseCase.call(
       CheckEmailPhoneParams(
         email: event.email,
@@ -263,9 +302,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
         emit(state.copyWith(failure: failure));
       },
       (emailPhoneStatus) {
-        emit(state.copyWith(
-            emailPhoneStatus: emailPhoneStatus,
-        ));
+        emit(state.copyWith(emailPhoneStatus: emailPhoneStatus));
       },
     );
   }

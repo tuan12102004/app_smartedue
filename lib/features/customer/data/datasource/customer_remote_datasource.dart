@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:app_smartedu_3220/features/customer/data/models/email_phone_model/email_phone_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:injectable/injectable.dart';
 import 'package:app_smartedu_3220/common/enums/dio_method.dart';
 import 'package:app_smartedu_3220/common/models/api_res_model/api_res_model.dart';
@@ -115,9 +114,9 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         DioMethod.post,
         data: formData,
       );
-
-      final data = res.data['data'];
-      debugPrint('✅ Khách hàng mới tạo thành công: $data');
+      if (res.statusCode != 200) {
+        throw ServerException(err: '', type: ServerExceptionType.systemError);
+      }
       return true;
     } on ServerException {
       rethrow;
@@ -128,6 +127,7 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       );
     }
   }
+
   @override
   Future<CustomerModel> getDetailCustomer({required int id}) async {
     try {
@@ -135,7 +135,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         '${ApiUrls.getDetailCustomer}/$id',
         DioMethod.get,
       );
-      print('🟢 API response data: ${res.data}');
       if (res.statusCode != 200) {
         throw ServerException(err: '', type: ServerExceptionType.systemError);
       }
@@ -143,7 +142,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         res.data,
         (rawJson) => CustomerModel.fromJson(rawJson as Map<String, dynamic>),
       );
-      print('🟢 Parsed CustomerModel: ${dataParSer.data}');
       return dataParSer.data!;
     } on ServerException {
       rethrow;
@@ -248,8 +246,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       if (res.statusCode != 200) {
         throw ServerException(err: '', type: ServerExceptionType.systemError);
       }
-      print('🟢 API response data: ${res.data}');
-
       if (res.statusCode == 200) return true;
       return false;
     } on ServerException {
@@ -274,17 +270,12 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
 
       if (res.statusCode != 200) {
         throw ServerException(
-          err: 'haha',
+          err: '',
           type: ServerExceptionType.systemError,
         );
       }
 
       final result = EmailPhoneModel.fromJson(res.data['data']);
-      // In ra để debug
-      print('CheckEmailPhone API result: ${res.data['data']}');
-      print(
-        'Email exists: ${result.emailExists}, Phone exists: ${result.phoneExists}',
-      );
       return result;
     } on ServerException {
       rethrow;

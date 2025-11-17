@@ -12,7 +12,7 @@ abstract interface class CustomerRepository {
     required int limit,
     required int status,
     required String? query,
-});
+  });
 
   Future<Either<Failure, bool>> addNewCustomer({
     required String fullname,
@@ -54,9 +54,9 @@ abstract interface class CustomerRepository {
 
   Future<Either<Failure, CustomerEntity>> getDetailCustomer({required int id});
 
-  Future<Either<Failure,EmailPhoneStatusEntity>> checkEmailPhone({
-  required String? email,
-  required String? phone,
-  required String type,
+  Future<Either<Failure, EmailPhoneStatusEntity>> checkEmailPhone({
+    required String? email,
+    required String? phone,
+    required String type,
   });
 }
