@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../../../../common/widgets/custom_appbar.dart';
 import '../../../../../../core/consts/app_colors.dart';
 
-class AppbarCustomerEdit extends StatelessWidget implements  PreferredSizeWidget {
+class AppbarCustomerEdit extends StatelessWidget
+    implements PreferredSizeWidget {
   const AppbarCustomerEdit({super.key});
 
   @override
   Widget build(BuildContext context) {
     return CustomAppbar(
       leading: IconButton(
-        onPressed: () => Navigator.of(context).pop(),
+        onPressed: () => context.pop('update-success'),
         icon: Icon(
           Icons.arrow_back_ios_new,
           size: 22.w,

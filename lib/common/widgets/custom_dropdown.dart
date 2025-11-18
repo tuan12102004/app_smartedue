@@ -14,7 +14,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.value,
     required this.onChanged,
     required this.hintText,
-    this.hintStyle, // ✅ thêm
+    this.hintStyle,
     this.paddingDropdownItems,
     this.paddingButton,
     this.backgroundColorButton,
@@ -37,7 +37,7 @@ class CustomDropdown<T> extends StatefulWidget {
   final T? value;
   final void Function(T?) onChanged;
   final String hintText;
-  final TextStyle? hintStyle; // ✅ thêm
+  final TextStyle? hintStyle;
   final EdgeInsetsGeometry? paddingDropdownItems;
   final EdgeInsetsGeometry? paddingButton;
   final Color? backgroundColorButton;
@@ -285,7 +285,7 @@ class _CustomizeDropdownState<T> extends State<CustomDropdown<T>> {
                       size: 22.sp,
                       color: state.value == true
                           ? IconColors.iconBrandPrimary
-                          : IconColors.iconDefaultPrimary,
+                          : IconColors.iconDefaultSecondary,
                     ),
                   ],
                 ),

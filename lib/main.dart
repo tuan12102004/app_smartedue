@@ -29,8 +29,8 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
-
   FlutterNativeSplash.remove();
+  await dotenv.load(fileName: ".env");
   runApp(
     DevicePreview(enabled: false, builder: (context) => const SmartEduApp()),
   );

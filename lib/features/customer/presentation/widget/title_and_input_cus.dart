@@ -21,7 +21,7 @@ class TitleAndContentCus extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8.h,
+      spacing: 4.h,
       children: [
         Text(
           title,

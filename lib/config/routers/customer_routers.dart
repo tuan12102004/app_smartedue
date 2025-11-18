@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/customer/presentation/page/add_new_customer/add_new_customer_page.dart';
@@ -21,9 +22,10 @@ class CustomerRouters {
       GoRoute(
         path: 'customer-detail',
         pageBuilder: (context, state) {
-          final extraData = state.extra as Map<String, dynamic>;
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final detail = extra['detail'];
           return buildPageWithSlideTransition(
-            CustomerDetailPage(id: extraData['id']),
+            CustomerDetailPage(detail: detail),
             state,
           );
         },
@@ -31,24 +33,9 @@ class CustomerRouters {
       GoRoute(
         path: 'customer-edit',
         pageBuilder: (context, state) {
-          final extraData = state.extra as Map<String, dynamic>;
           return buildPageWithSlideTransition(
             CustomerEditInfoPage(
-              id: extraData['id'],
-              phone: extraData['phone'],
-              name: extraData['name'],
-              email: extraData['email'],
-              gender: extraData['gender'],
-              birthday: extraData['birthday'],
-              customerType: extraData['customerType'],
-              city: extraData['city'],
-              ward: extraData['ward'],
-              area: extraData['area'],
-              unit: extraData['unit'],
-              school: extraData['school'],
-              position: extraData['position'],
-              request: extraData['request'],
-              note: extraData['note'],
+              customer: state.extra as CustomerEntity,
             ),
             state,
           );

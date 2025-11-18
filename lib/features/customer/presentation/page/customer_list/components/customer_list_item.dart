@@ -8,6 +8,7 @@ import '../../../../../../core/consts/app_colors.dart';
 class CustomerListItem extends StatelessWidget {
   final String name;
   final String phone;
+  final String image;
   final VoidCallback onTap;
 
   const CustomerListItem({
@@ -15,7 +16,9 @@ class CustomerListItem extends StatelessWidget {
     required this.name,
     required this.phone,
     required this.onTap,
+    required this.image,
   });
+
   @override
   Widget build(BuildContext context) {
     return CustomAdaptiveTapEffect(
@@ -30,14 +33,11 @@ class CustomerListItem extends StatelessWidget {
               Container(
                 width: 60.r,
                 height: 60.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(shape: BoxShape.circle),
                 clipBehavior: Clip.antiAlias,
                 child: Center(
                   child: CustomCachedImage(
-                    imagePath:
-                        'https://cafebiz.cafebizcdn.vn/162123310254002176/2023/10/25/395077889-7098397910172002-7185806433740806974-n-4208-1698218520400-169821852049895214161.jpg',
+                    imagePath: image,
                     width: 60.r,
                     height: 60.r,
                     fit: BoxFit.cover,
