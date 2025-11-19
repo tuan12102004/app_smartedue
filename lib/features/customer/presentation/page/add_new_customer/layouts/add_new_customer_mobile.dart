@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:app_smartedu_3220/common/extensions/cus_gender_extention.dart';
 import 'package:app_smartedu_3220/common/extensions/cus_type_extension.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/features/school/domain/entities/school_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +35,8 @@ import '../components/avatar_add_new_customer.dart';
 import '../../../widget/scroll_dropdown.dart';
 
 class AddNewCustomerModel extends StatefulWidget {
-  const AddNewCustomerModel({super.key});
+  const AddNewCustomerModel({super.key, required this.isOrder});
+  final bool isOrder;
 
   @override
   State<AddNewCustomerModel> createState() => _AddNewCustomerModelState();
@@ -45,8 +47,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   late final CustomerBloc _customerBloc = sl<CustomerBloc>();
   final SelectBloc<int> _genderBloc = SelectBloc<int>();
   final SelectBloc<int?> _cityBloc = SelectBloc<int?>();
-  late final PaginatorBloc<SchoolEntity, NoParam> _schoolPaginatorBloc =
-      PaginatorBloc<SchoolEntity, NoParam>();
+  late final PaginatorBloc<SchoolEntity, NoParam> _schoolPaginatorBloc;
   final SelectBloc<int?> _wardBloc = SelectBloc<int?>();
   final SelectBloc<int?> _areaBloc = SelectBloc<int?>();
   final SelectBloc<int?> _schoolBloc = SelectBloc<int?>();
@@ -79,13 +80,14 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
 
   void _loadInitialData() {
     _customerBloc.add(FetchProvinces());
-    _schoolPaginatorBloc.add(
-      LoadInitial(
-        usecase: sl<GetAllSchoolUsecase>(),
-        limit: _limit,
-        param: NoParam(),
-      ),
-    );
+    _schoolPaginatorBloc = sl<PaginatorBloc<SchoolEntity, NoParam>>()
+      ..add(
+        LoadInitial(
+          usecase: sl<GetAllSchoolUsecase>(),
+          limit: _limit,
+          param: NoParam(),
+        ),
+      );
     // Area: load trang đầu
     _areaPaginatorBloc.add(
       LoadInitial(
@@ -176,111 +178,167 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         BlocProvider.value(value: _schoolBloc),
       ],
       child: Scaffold(
-        appBar: const AppbarAddNewCustomer(),
+        appBar: widget.isOrder
+            ? CustomAppbar(
+                title: Text(
+                  'Đơn hàng mới',
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                visibleBottom: false,
+              )
+            : const AppbarAddNewCustomer(),
         body: BlocListener<CustomerBloc, CustomerState>(
           listener: _customerListener,
           child: SafeArea(
-            child: ListView(
+            child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              children: [
-                AvatarAddNewCustomer(bloc: _avatarBloc),
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      _buildInputField(
-                        'Họ và tên',
-                        _nameCon,
-                        hintTextStyle,
-                        TextInputType.name,
+              child: Column(
+                spacing: 20.h,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Visibility(
+                    visible: widget.isOrder,
+                    child: Row(
+                      spacing: 20.w,
+                      children: [
+                        Expanded(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: BackgroundColors.backgroundBrandPrimary,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(8.r),
+                              ),
+                            ),
+                            child: SizedBox(height: 6.h),
+                          ),
+                        ),
+                        Expanded(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: BackgroundColors.backgroundBrandTertiary,
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(8.r),
+                              ),
+                            ),
+                            child: SizedBox(height: 6.h),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: widget.isOrder,
+                    child: Text(
+                      "Thông tin khách hàng",
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                        fontSize: 15.sp,
+                        color: TextColors.textDefaultPrimary,
+                        fontWeight: FontWeight.w600,
                       ),
-                      _buildGenderDropdown(hintTextStyle),
-                      BirthdayField(controller: _birthDayCon),
-                      _buildInputField(
-                        'Email',
-                        _emailCon,
-                        hintTextStyle,
-                        TextInputType.emailAddress,
-                        validator: (v) {
-                          final regex = RegExp(r'^[\w.+-]+@gmail\.com$');
-                          return (v != null && regex.hasMatch(v))
-                              ? null
-                              : 'Email phải có định dạng hợp lệ';
-                        },
-                      ),
-                      TitleAndContentCus(
-                        title: 'Số điện thoại',
-                        input: CustomInputField(
-                          controller: _phoneCon,
-                          hintStyle: hintTextStyle,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [FormatterService.phoneFormatter],
-                          hintText: 'Số điện thoại',
-                          validator: (val) {
-                            if (val != null && val.length < 12) {
-                              return 'Số điện thoại phải có 10 số';
-                            }
-                            return null;
+                    ),
+                  ),
+                  Center(child: AvatarAddNewCustomer(bloc: _avatarBloc)),
+                  Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        _buildInputField(
+                          'Họ và tên',
+                          _nameCon,
+                          hintTextStyle,
+                          TextInputType.name,
+                        ),
+                        _buildGenderDropdown(hintTextStyle),
+                        BirthdayField(controller: _birthDayCon),
+                        _buildInputField(
+                          'Email',
+                          _emailCon,
+                          hintTextStyle,
+                          TextInputType.emailAddress,
+                          validator: (v) {
+                            final regex = RegExp(r'^[\w.+-]+@gmail\.com$');
+                            return (v != null && regex.hasMatch(v))
+                                ? null
+                                : 'Email phải có định dạng hợp lệ';
                           },
                         ),
-                      ),
-                      SelectField<String?>(
-                        title: 'Loại khách hàng',
-                        items: {
-                          for (final type in CustomerType.values)
-                            type.value: type.label,
-                        },
-                        hint: 'Loại khách hàng',
-                        bloc: _customerTypeBloc,
-                        onChanged: (_) {},
-                      ),
-                      Divider(
-                        thickness: 0.5,
-                        color: BorderColors.borderSeparatorNonOpaque,
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildProvinceDropdown(),
-                      _buildWardDropdown(),
-                      _buildAreaDropdown(),
-                      _buildInputField(
-                        'Mã đơn vị',
-                        _unitCodeCon,
-                        hintTextStyle,
-                        TextInputType.text,
-                      ),
-                      _buildSchoolDropdown(),
-                      _buildInputField(
-                        'Chức vụ',
-                        _positionCon,
-                        hintTextStyle,
-                        TextInputType.text,
-                      ),
-                      Divider(
-                        thickness: 0.5,
-                        color: BorderColors.borderSeparatorNonOpaque,
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildMultilineField(
-                        'Yêu cầu khách hàng',
-                        _cusRequestCon,
-                        hintTextStyle,
-                      ),
-                      _buildMultilineField(
-                        'Ghi chú khách hàng',
-                        _noteCon,
-                        hintTextStyle,
-                      ),
-                      CustomAdaptiveButton(
-                        text: 'Lưu',
-                        textColor: TextColors.textButtonPrimary,
-                        width: 361.w,
-                        height: 50.h,
-                        onPressed: _onSavePressed,
-                      ),
-                    ],
+                        TitleAndContentCus(
+                          title: 'Số điện thoại',
+                          input: CustomInputField(
+                            controller: _phoneCon,
+                            hintStyle: hintTextStyle,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [FormatterService.phoneFormatter],
+                            hintText: 'Số điện thoại',
+                            validator: (val) {
+                              if (val != null && val.length < 12) {
+                                return 'Số điện thoại phải có 10 số';
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                        SelectField<String?>(
+                          title: 'Loại khách hàng',
+                          items: {
+                            for (final type in CustomerType.values)
+                              type.value: type.label,
+                          },
+                          hint: 'Loại khách hàng',
+                          bloc: _customerTypeBloc,
+                          onChanged: (_) {},
+                        ),
+                        Divider(
+                          thickness: 0.5,
+                          color: BorderColors.borderSeparatorNonOpaque,
+                        ),
+                        SizedBox(height: 16.h),
+                        _buildProvinceDropdown(),
+                        _buildWardDropdown(),
+                        _buildAreaDropdown(),
+                        _buildInputField(
+                          'Mã đơn vị',
+                          _unitCodeCon,
+                          hintTextStyle,
+                          TextInputType.text,
+                        ),
+                        _buildSchoolDropdown(),
+                        _buildInputField(
+                          'Chức vụ',
+                          _positionCon,
+                          hintTextStyle,
+                          TextInputType.text,
+                        ),
+                        Divider(
+                          thickness: 0.5,
+                          color: BorderColors.borderSeparatorNonOpaque,
+                        ),
+                        SizedBox(height: 16.h),
+                        _buildMultilineField(
+                          'Yêu cầu khách hàng',
+                          _cusRequestCon,
+                          hintTextStyle,
+                        ),
+                        _buildMultilineField(
+                          'Ghi chú khách hàng',
+                          _noteCon,
+                          hintTextStyle,
+                        ),
+                        CustomAdaptiveButton(
+                          text: 'Lưu',
+                          textColor: TextColors.textButtonPrimary,
+                          width: 361.w,
+                          height: 50.h,
+                          onPressed: _onSavePressed,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -535,11 +593,14 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         des: 'Thêm khách hàng thành công',
         type: ToastificationType.success,
       );
-      Future.delayed(const Duration(milliseconds: 2100), () {
-        if (context.mounted) {
-          context.pop(true);
-        }
-      });
+      if (widget.isOrder) {
+        context.push(
+          "/order/new-order-step2",
+          extra: {'idCustomer': state.idCustomer},
+        );
+      } else {
+        context.pop(true);
+      }
     }
   }
 

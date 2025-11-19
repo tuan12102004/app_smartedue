@@ -8,24 +8,25 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class DioClient {
   final Dio _dio;
   DioClient()
-    : _dio = Dio(
-          BaseOptions(
-            baseUrl: dotenv.get('API_DOMAIN_URL'),
-            headers: {"X-TOKEN-ACCESS": dotenv.get('API_KEY')},
-            responseType: ResponseType.json,
-            sendTimeout: const Duration(seconds: 8),
-            receiveTimeout: const Duration(seconds: 10),
-          ),
-        )
-        ..interceptors.addAll([
-          LogInterceptor(
-            request: true,
-            requestBody: true,
-            requestHeader: true,
-            logPrint: print,
-          ),
-          AppInterceptor(),
-        ]);
+    : _dio =
+          Dio(
+              BaseOptions(
+                baseUrl: dotenv.get('API_DOMAIN_URL'),
+                headers: {"X-TOKEN-ACCESS": dotenv.get('API_KEY')},
+                responseType: ResponseType.json,
+                sendTimeout: const Duration(seconds: 8),
+                receiveTimeout: const Duration(seconds: 30),
+              ),
+            )
+            ..interceptors.addAll([
+              LogInterceptor(
+                request: true,
+                requestBody: true,
+                requestHeader: true,
+                logPrint: print,
+              ),
+              AppInterceptor(),
+            ]);
 
   // Request
   Future<Response> request(
@@ -102,7 +103,7 @@ class DioClient {
         return errMessages["gender"].first;
       } else if (errMessages.containsKey("name")) {
         return errMessages["name"].first;
-      } 
+      }
     }
     return validateMessages.containsKey("message")
         ? validateMessages["message"]

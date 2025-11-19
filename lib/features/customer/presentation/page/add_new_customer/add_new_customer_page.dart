@@ -5,14 +5,15 @@ import 'package:flutter/material.dart';
 import 'layouts/add_new_customer_mobile.dart';
 
 class AddNewCustomerPage extends StatelessWidget {
-  const AddNewCustomerPage({super.key});
+  const AddNewCustomerPage({super.key, this.isOrder = false});
+  final bool isOrder;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: AddNewCustomerModel(),
+          mobile: AddNewCustomerModel(isOrder: isOrder),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

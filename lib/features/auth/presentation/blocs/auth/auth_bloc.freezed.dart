@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthState implements DiagnosticableTreeMixin {
 
- bool get isLoading; String? get accessToken; Failure? get failure;
+ bool get isLoading; bool get emailExist; bool get phoneExist; String? get accessToken; String? get resultSignUp; String? get resultForgotPass; Failure? get failure;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,21 +26,21 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('failure', failure));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,accessToken,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,accessToken,resultSignUp,resultForgotPass,failure);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthState(isLoading: $isLoading, accessToken: $accessToken, failure: $failure)';
+  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, String? accessToken, Failure? failure
+ bool isLoading, bool emailExist, bool phoneExist, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
 });
 
 
@@ -68,10 +68,14 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? accessToken = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,emailExist: null == emailExist ? _self.emailExist : emailExist // ignore: cast_nullable_to_non_nullable
+as bool,phoneExist: null == phoneExist ? _self.phoneExist : phoneExist // ignore: cast_nullable_to_non_nullable
 as bool,accessToken: freezed == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
+as String?,resultSignUp: freezed == resultSignUp ? _self.resultSignUp : resultSignUp // ignore: cast_nullable_to_non_nullable
+as String?,resultForgotPass: freezed == resultForgotPass ? _self.resultForgotPass : resultForgotPass // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
@@ -155,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  String? accessToken,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading,_that.accessToken,_that.failure);case _:
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
   return orElse();
 
 }
@@ -176,10 +180,10 @@ return $default(_that.isLoading,_that.accessToken,_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  String? accessToken,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.isLoading,_that.accessToken,_that.failure);}
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -193,10 +197,10 @@ return $default(_that.isLoading,_that.accessToken,_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  String? accessToken,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  bool emailExist,  bool phoneExist,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading,_that.accessToken,_that.failure);case _:
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
   return null;
 
 }
@@ -208,11 +212,15 @@ return $default(_that.isLoading,_that.accessToken,_that.failure);case _:
 
 
 class _AuthState with DiagnosticableTreeMixin implements AuthState {
-  const _AuthState({this.isLoading = false, this.accessToken, this.failure});
+  const _AuthState({this.isLoading = false, this.emailExist = false, this.phoneExist = false, this.accessToken, this.resultSignUp, this.resultForgotPass, this.failure});
   
 
 @override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool emailExist;
+@override@JsonKey() final  bool phoneExist;
 @override final  String? accessToken;
+@override final  String? resultSignUp;
+@override final  String? resultForgotPass;
 @override final  Failure? failure;
 
 /// Create a copy of AuthState
@@ -226,21 +234,21 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('failure', failure));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,accessToken,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,accessToken,resultSignUp,resultForgotPass,failure);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthState(isLoading: $isLoading, accessToken: $accessToken, failure: $failure)';
+  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
 }
 
 
@@ -251,7 +259,7 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, String? accessToken, Failure? failure
+ bool isLoading, bool emailExist, bool phoneExist, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
 });
 
 
@@ -268,10 +276,14 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? accessToken = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
   return _then(_AuthState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,emailExist: null == emailExist ? _self.emailExist : emailExist // ignore: cast_nullable_to_non_nullable
+as bool,phoneExist: null == phoneExist ? _self.phoneExist : phoneExist // ignore: cast_nullable_to_non_nullable
 as bool,accessToken: freezed == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
+as String?,resultSignUp: freezed == resultSignUp ? _self.resultSignUp : resultSignUp // ignore: cast_nullable_to_non_nullable
+as String?,resultForgotPass: freezed == resultForgotPass ? _self.resultForgotPass : resultForgotPass // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
@@ -283,68 +295,36 @@ as Failure?,
 /// @nodoc
 mixin _$AuthEvent implements DiagnosticableTreeMixin {
 
- String get phone; String get password;
-/// Create a copy of AuthEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$AuthEventCopyWith<AuthEvent> get copyWith => _$AuthEventCopyWithImpl<AuthEvent>(this as AuthEvent, _$identity);
+
 
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthEvent'))
-    ..add(DiagnosticsProperty('phone', phone))..add(DiagnosticsProperty('password', password));
+    ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.password, password) || other.password == password));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phone,password);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthEvent(phone: $phone, password: $password)';
+  return 'AuthEvent()';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $AuthEventCopyWith<$Res>  {
-  factory $AuthEventCopyWith(AuthEvent value, $Res Function(AuthEvent) _then) = _$AuthEventCopyWithImpl;
-@useResult
-$Res call({
- String phone, String password
-});
-
-
-
-
-}
-/// @nodoc
-class _$AuthEventCopyWithImpl<$Res>
-    implements $AuthEventCopyWith<$Res> {
-  _$AuthEventCopyWithImpl(this._self, this._then);
-
-  final AuthEvent _self;
-  final $Res Function(AuthEvent) _then;
-
-/// Create a copy of AuthEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? password = null,}) {
-  return _then(_self.copyWith(
-phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
+class $AuthEventCopyWith<$Res>  {
+$AuthEventCopyWith(AuthEvent _, $Res Function(AuthEvent) __);
 }
 
 
@@ -362,11 +342,14 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Login value)?  login,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Login value)?  login,TResult Function( CheckEmailPhoneExist value)?  checkEmailPhoneExist,TResult Function( SignUp value)?  signUp,TResult Function( ForgotPass value)?  forgotPass,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case Login() when login != null:
-return login(_that);case _:
+return login(_that);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
+return checkEmailPhoneExist(_that);case SignUp() when signUp != null:
+return signUp(_that);case ForgotPass() when forgotPass != null:
+return forgotPass(_that);case _:
   return orElse();
 
 }
@@ -384,11 +367,14 @@ return login(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Login value)  login,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Login value)  login,required TResult Function( CheckEmailPhoneExist value)  checkEmailPhoneExist,required TResult Function( SignUp value)  signUp,required TResult Function( ForgotPass value)  forgotPass,}){
 final _that = this;
 switch (_that) {
 case Login():
-return login(_that);}
+return login(_that);case CheckEmailPhoneExist():
+return checkEmailPhoneExist(_that);case SignUp():
+return signUp(_that);case ForgotPass():
+return forgotPass(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -402,11 +388,14 @@ return login(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Login value)?  login,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Login value)?  login,TResult? Function( CheckEmailPhoneExist value)?  checkEmailPhoneExist,TResult? Function( SignUp value)?  signUp,TResult? Function( ForgotPass value)?  forgotPass,}){
 final _that = this;
 switch (_that) {
 case Login() when login != null:
-return login(_that);case _:
+return login(_that);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
+return checkEmailPhoneExist(_that);case SignUp() when signUp != null:
+return signUp(_that);case ForgotPass() when forgotPass != null:
+return forgotPass(_that);case _:
   return null;
 
 }
@@ -423,10 +412,13 @@ return login(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String phone,  String password)?  login,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String phone,  String password)?  login,TResult Function( String phone,  String email)?  checkEmailPhoneExist,TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)?  signUp,TResult Function( String email,  String password,  String passwordConfirm)?  forgotPass,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Login() when login != null:
-return login(_that.phone,_that.password);case _:
+return login(_that.phone,_that.password);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
+return checkEmailPhoneExist(_that.phone,_that.email);case SignUp() when signUp != null:
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass() when forgotPass != null:
+return forgotPass(_that.email,_that.password,_that.passwordConfirm);case _:
   return orElse();
 
 }
@@ -444,10 +436,13 @@ return login(_that.phone,_that.password);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String phone,  String password)  login,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String phone,  String password)  login,required TResult Function( String phone,  String email)  checkEmailPhoneExist,required TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)  signUp,required TResult Function( String email,  String password,  String passwordConfirm)  forgotPass,}) {final _that = this;
 switch (_that) {
 case Login():
-return login(_that.phone,_that.password);}
+return login(_that.phone,_that.password);case CheckEmailPhoneExist():
+return checkEmailPhoneExist(_that.phone,_that.email);case SignUp():
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass():
+return forgotPass(_that.email,_that.password,_that.passwordConfirm);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -461,10 +456,13 @@ return login(_that.phone,_that.password);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String phone,  String password)?  login,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String phone,  String password)?  login,TResult? Function( String phone,  String email)?  checkEmailPhoneExist,TResult? Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)?  signUp,TResult? Function( String email,  String password,  String passwordConfirm)?  forgotPass,}) {final _that = this;
 switch (_that) {
 case Login() when login != null:
-return login(_that.phone,_that.password);case _:
+return login(_that.phone,_that.password);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
+return checkEmailPhoneExist(_that.phone,_that.email);case SignUp() when signUp != null:
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass() when forgotPass != null:
+return forgotPass(_that.email,_that.password,_that.passwordConfirm);case _:
   return null;
 
 }
@@ -479,12 +477,12 @@ class Login with DiagnosticableTreeMixin implements AuthEvent {
   const Login({required this.phone, required this.password});
   
 
-@override final  String phone;
-@override final  String password;
+ final  String phone;
+ final  String password;
 
 /// Create a copy of AuthEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
+@JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $LoginCopyWith<Login> get copyWith => _$LoginCopyWithImpl<Login>(this, _$identity);
 
@@ -516,7 +514,7 @@ String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
 /// @nodoc
 abstract mixin class $LoginCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
   factory $LoginCopyWith(Login value, $Res Function(Login) _then) = _$LoginCopyWithImpl;
-@override @useResult
+@useResult
 $Res call({
  String phone, String password
 });
@@ -535,10 +533,244 @@ class _$LoginCopyWithImpl<$Res>
 
 /// Create a copy of AuthEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? password = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? password = null,}) {
   return _then(Login(
 phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CheckEmailPhoneExist with DiagnosticableTreeMixin implements AuthEvent {
+  const CheckEmailPhoneExist({required this.phone, required this.email});
+  
+
+ final  String phone;
+ final  String email;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CheckEmailPhoneExistCopyWith<CheckEmailPhoneExist> get copyWith => _$CheckEmailPhoneExistCopyWithImpl<CheckEmailPhoneExist>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthEvent.checkEmailPhoneExist'))
+    ..add(DiagnosticsProperty('phone', phone))..add(DiagnosticsProperty('email', email));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckEmailPhoneExist&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,phone,email);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthEvent.checkEmailPhoneExist(phone: $phone, email: $email)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CheckEmailPhoneExistCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $CheckEmailPhoneExistCopyWith(CheckEmailPhoneExist value, $Res Function(CheckEmailPhoneExist) _then) = _$CheckEmailPhoneExistCopyWithImpl;
+@useResult
+$Res call({
+ String phone, String email
+});
+
+
+
+
+}
+/// @nodoc
+class _$CheckEmailPhoneExistCopyWithImpl<$Res>
+    implements $CheckEmailPhoneExistCopyWith<$Res> {
+  _$CheckEmailPhoneExistCopyWithImpl(this._self, this._then);
+
+  final CheckEmailPhoneExist _self;
+  final $Res Function(CheckEmailPhoneExist) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? email = null,}) {
+  return _then(CheckEmailPhoneExist(
+phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SignUp with DiagnosticableTreeMixin implements AuthEvent {
+  const SignUp({required this.email, required this.password, required this.passwordConfirm, required this.fullname, required this.phone, required this.birthday, required this.gender});
+  
+
+ final  String email;
+ final  String password;
+ final  String passwordConfirm;
+ final  String fullname;
+ final  String phone;
+ final  String birthday;
+ final  int gender;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SignUpCopyWith<SignUp> get copyWith => _$SignUpCopyWithImpl<SignUp>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthEvent.signUp'))
+    ..add(DiagnosticsProperty('email', email))..add(DiagnosticsProperty('password', password))..add(DiagnosticsProperty('passwordConfirm', passwordConfirm))..add(DiagnosticsProperty('fullname', fullname))..add(DiagnosticsProperty('phone', phone))..add(DiagnosticsProperty('birthday', birthday))..add(DiagnosticsProperty('gender', gender));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUp&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.passwordConfirm, passwordConfirm) || other.passwordConfirm == passwordConfirm)&&(identical(other.fullname, fullname) || other.fullname == fullname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.birthday, birthday) || other.birthday == birthday)&&(identical(other.gender, gender) || other.gender == gender));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,email,password,passwordConfirm,fullname,phone,birthday,gender);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthEvent.signUp(email: $email, password: $password, passwordConfirm: $passwordConfirm, fullname: $fullname, phone: $phone, birthday: $birthday, gender: $gender)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SignUpCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $SignUpCopyWith(SignUp value, $Res Function(SignUp) _then) = _$SignUpCopyWithImpl;
+@useResult
+$Res call({
+ String email, String password, String passwordConfirm, String fullname, String phone, String birthday, int gender
+});
+
+
+
+
+}
+/// @nodoc
+class _$SignUpCopyWithImpl<$Res>
+    implements $SignUpCopyWith<$Res> {
+  _$SignUpCopyWithImpl(this._self, this._then);
+
+  final SignUp _self;
+  final $Res Function(SignUp) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,Object? passwordConfirm = null,Object? fullname = null,Object? phone = null,Object? birthday = null,Object? gender = null,}) {
+  return _then(SignUp(
+email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
+as String,passwordConfirm: null == passwordConfirm ? _self.passwordConfirm : passwordConfirm // ignore: cast_nullable_to_non_nullable
+as String,fullname: null == fullname ? _self.fullname : fullname // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,birthday: null == birthday ? _self.birthday : birthday // ignore: cast_nullable_to_non_nullable
+as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ForgotPass with DiagnosticableTreeMixin implements AuthEvent {
+  const ForgotPass({required this.email, required this.password, required this.passwordConfirm});
+  
+
+ final  String email;
+ final  String password;
+ final  String passwordConfirm;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ForgotPassCopyWith<ForgotPass> get copyWith => _$ForgotPassCopyWithImpl<ForgotPass>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthEvent.forgotPass'))
+    ..add(DiagnosticsProperty('email', email))..add(DiagnosticsProperty('password', password))..add(DiagnosticsProperty('passwordConfirm', passwordConfirm));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForgotPass&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.passwordConfirm, passwordConfirm) || other.passwordConfirm == passwordConfirm));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,email,password,passwordConfirm);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthEvent.forgotPass(email: $email, password: $password, passwordConfirm: $passwordConfirm)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ForgotPassCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $ForgotPassCopyWith(ForgotPass value, $Res Function(ForgotPass) _then) = _$ForgotPassCopyWithImpl;
+@useResult
+$Res call({
+ String email, String password, String passwordConfirm
+});
+
+
+
+
+}
+/// @nodoc
+class _$ForgotPassCopyWithImpl<$Res>
+    implements $ForgotPassCopyWith<$Res> {
+  _$ForgotPassCopyWithImpl(this._self, this._then);
+
+  final ForgotPass _self;
+  final $Res Function(ForgotPass) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,Object? passwordConfirm = null,}) {
+  return _then(ForgotPass(
+email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
+as String,passwordConfirm: null == passwordConfirm ? _self.passwordConfirm : passwordConfirm // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

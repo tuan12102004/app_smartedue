@@ -47,6 +47,7 @@ class WithdrawInputField extends StatelessWidget {
       inputFormatters: [FormatterService.moneyFormatter],
       onChanged: onChanged,
       onEditingComplete: onEditingComplete,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) => withdrawValidator(value, currentBalance),
       decoration: InputDecoration(
         isDense: true,

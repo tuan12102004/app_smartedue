@@ -1,13 +1,11 @@
+import 'package:app_smartedu_3220/common/models/param/paginator_param.dart';
+import 'package:app_smartedu_3220/core/errors/failure.dart';
+import 'package:app_smartedu_3220/core/usecase/usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../../core/errors/failure.dart';
-import '../../../core/param/paginator_param.dart';
-import '../../../core/usecase/usecase.dart';
-
 part 'paginator_event.dart';
 part 'paginator_state.dart';
 part 'paginator_bloc.freezed.dart';
-
 
 class PaginatorBloc<T, Param>
     extends Bloc<PaginatorEvent<T, Param>, PaginatorState<T>> {
@@ -20,20 +18,20 @@ class PaginatorBloc<T, Param>
 
   // Load initial
   void _onLoadInitial(
-      LoadInitial<T, Param> event,
-      Emitter<PaginatorState<T>> emit,
-      ) async {
-    emit(state.copyWith(
-      isLoading: true,
-      failure: null,
-      isLastPage: false,
-      isLoadMore: false,
-      isLoaded: false,
-      items: [],
-    ));
-
+    LoadInitial<T, Param> event,
+    Emitter<PaginatorState<T>> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        isLoading: true,
+        failure: null,
+        isLastPage: false,
+        isLoadMore: false,
+        isLoaded: false,
+        items: [],
+      ),
+    );
     _currentPage = 1;
-
     final res = await event.usecase.call(
       PaginatorParam<Param>(
         limit: event.limit,
@@ -41,62 +39,72 @@ class PaginatorBloc<T, Param>
         param: event.param,
       ),
     );
-
     res.fold(
-          (failure) => emit(
+      (failure) => emit(
         state.copyWith(
           isLoading: false,
           failure: failure,
-          items: [],
+          items: state.items,
           isLastPage: true,
         ),
       ),
-          (data) => emit(
-        state.copyWith(
-          isLoading: false,
-          items: data,
-          isLastPage: data.length < event.limit,
-          isLoaded: true,
-        ),
-      ),
+      (data) {
+        emit(
+          state.copyWith(
+            isLoading: false,
+            items: data,
+            isLastPage: data.length < event.limit,
+            isLoaded: true,
+          ),
+        );
+      },
     );
   }
 
   // Load more
   void _onLoadMore(
-      LoadMore<T, Param> event,
-      Emitter<PaginatorState<T>> emit,
-      ) async {
-    if (state.isLastPage || state.isLoading || state.isLoadMore) return;
-
-    emit(state.copyWith(isLoadMore: true));
-
-    final nextPage = _currentPage + 1;
-
+    LoadMore<T, Param> event,
+    Emitter<PaginatorState<T>> emit,
+  ) async {
+    if (state.isLastPage || state.isLoading || state.isLoadMore) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        isLoading: state.isLoading,
+        failure: state.failure,
+        isLastPage: state.isLastPage,
+        isLoadMore: true,
+        items: state.items,
+        isLoaded: false,
+      ),
+    );
+    _currentPage++;
     final res = await event.usecase.call(
       PaginatorParam<Param>(
         limit: event.limit,
-        page: nextPage,
+        page: _currentPage,
         param: event.param,
       ),
     );
-
     res.fold(
-          (failure) {
-        emit(state.copyWith(
+      (failure) => emit(
+        state.copyWith(
           isLoadMore: false,
           failure: failure,
           isLastPage: true,
-        ));
-      },
-          (data) {
-        _currentPage = nextPage; // tăng page chỉ khi thành công
-        emit(state.copyWith(
-          isLoadMore: false,
-          items: List<T>.from([...state.items, ...data]),
-          isLastPage: data.length < event.limit,
-          isLoaded: true,
-        ));
+          items: state.items,
+        ),
+      ),
+      (data) {
+        emit(
+          state.copyWith(
+            isLoadMore: false,
+            items: List<T>.from([...state.items, ...data]),
+            isLastPage: data.length < event.limit,
+            isLoaded: true,
+          ),
+        );
       },
     );
   }

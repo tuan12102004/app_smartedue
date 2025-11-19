@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeAppBar extends StatelessWidget {
-  const HomeAppBar({super.key, required this.userName, this.onNotificationTap});
+  const HomeAppBar({
+    super.key,
+    required this.userName,
+    this.onNotificationTap,
+    required this.countUnreadNoti,
+  });
   final String userName;
   final VoidCallback? onNotificationTap;
+  final int countUnreadNoti;
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +54,25 @@ class HomeAppBar extends StatelessWidget {
                   color: IconColors.iconButtonSecondary,
                 ),
               ),
-              Positioned(
-                right: 0,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 1.h),
-                  decoration: BoxDecoration(
-                    color: BackgroundColors.backgroundBadgeDefault,
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: Text(
-                    '5+',
-                    style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: TextColors.textBadgeDefault,
+              Visibility(
+                visible: countUnreadNoti > 0,
+                child: Positioned(
+                  right: 0,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 2.w,
+                      vertical: 1.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: BackgroundColors.backgroundBadgeDefault,
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Text(
+                      countUnreadNoti > 5 ? '5+' : countUnreadNoti.toString(),
+                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: TextColors.textBadgeDefault,
+                      ),
                     ),
                   ),
                 ),

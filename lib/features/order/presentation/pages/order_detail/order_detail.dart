@@ -4,14 +4,15 @@ import 'package:app_smartedu_3220/features/order/presentation/pages/order_detail
 import 'package:flutter/material.dart';
 
 class OrderDetailPage extends StatelessWidget {
-  const OrderDetailPage({super.key});
+  const OrderDetailPage({super.key, required this.id});
+  final int id;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: OrderDetailMobile(),
+          mobile: OrderDetailMobile(id: id),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

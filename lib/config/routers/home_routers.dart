@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/features/notification/presentation/pages/notification_detail/notification_detail.dart';
 import 'package:app_smartedu_3220/features/notification/presentation/pages/notification_list/notification.dart';
 import 'package:app_smartedu_3220/features/post/presentation/pages/post_detail/post_detail.dart';
 import 'package:app_smartedu_3220/features/post/presentation/pages/post_list/post_list.dart';
@@ -50,6 +51,16 @@ class HomeRouters {
         path: 'notification',
         pageBuilder: (context, state) =>
             buildPageWithSlideTransition(const NotificationPage(), state),
+      ),
+      GoRoute(
+        path: 'notification-detail',
+        pageBuilder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return buildPageWithSlideTransition(
+            NotificationDetailPage(id: extraData['id']),
+            state,
+          );
+        },
       ),
     ],
   );

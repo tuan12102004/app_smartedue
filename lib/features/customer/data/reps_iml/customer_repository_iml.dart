@@ -9,14 +9,14 @@ import 'package:dartz/dartz.dart';
 import '../../domain/reps/customer_repository.dart';
 import '../datasource/customer_remote_datasource.dart';
 
-@LazySingleton(as: CustomerRepository)
+@Injectable(as: CustomerRepository)
 class CustomerRepositoryIml implements CustomerRepository {
   final CustomerRemoteDatasource customerRemoteDatasource;
 
   CustomerRepositoryIml({required this.customerRemoteDatasource});
 
   @override
-  Future<Either<Failure, bool>> addNewCustomer({
+  Future<Either<Failure, int>> addNewCustomer({
     required String fullname,
     required String birthday,
     required int gender,

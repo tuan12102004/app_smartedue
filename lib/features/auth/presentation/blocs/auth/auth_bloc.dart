@@ -2,7 +2,10 @@ import 'package:app_smartedu_3220/common/enums/shared_prefs_key.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/errors/failure.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
+import 'package:app_smartedu_3220/features/auth/domain/usecase/check_email_phone_exist_usecase.dart';
+import 'package:app_smartedu_3220/features/auth/domain/usecase/forgot_pass_usecase.dart';
 import 'package:app_smartedu_3220/features/auth/domain/usecase/login_usecase.dart';
+import 'package:app_smartedu_3220/features/auth/domain/usecase/sign_up_usecase.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -15,11 +18,20 @@ part 'auth_bloc.freezed.dart';
 @injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final LoginUsecase loginUsecase;
+  final CheckEmailPhoneExistUsecase checkEmailPhoneExistUsecase;
+  final SignUpUsecase signUpUsecase;
+  final ForgotPassUsecase forgotPassUsecase;
 
   AuthBloc({
     required this.loginUsecase,
+    required this.checkEmailPhoneExistUsecase,
+    required this.signUpUsecase,
+    required this.forgotPassUsecase,
   }) : super(_AuthState()) {
     on<Login>(_onLogin);
+    on<CheckEmailPhoneExist>(_onCheckEmailPhoneExist);
+    on<SignUp>(_onSignUp);
+    on<ForgotPass>(_onForgotPass);
   }
 
   void _onLogin(Login event, Emitter<AuthState> emit) async {
@@ -44,6 +56,70 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ),
         );
       },
+    );
+  }
+
+  void _onCheckEmailPhoneExist(
+    CheckEmailPhoneExist event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true));
+
+    final result = await checkEmailPhoneExistUsecase(
+      CheckEmailPhoneParams(phone: event.phone, email: event.email),
+    );
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      (result) {
+        emit(
+          state.copyWith(
+            isLoading: false,
+            emailExist: result.emailExists,
+            phoneExist: result.phoneExists,
+            failure: null,
+          ),
+        );
+      },
+    );
+  }
+
+  void _onSignUp(SignUp event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(isLoading: true));
+
+    final result = await signUpUsecase(
+      SignUpParam(
+        email: event.email,
+        password: event.password,
+        passwordConfirm: event.passwordConfirm,
+        fullname: event.fullname,
+        phone: event.phone,
+        birthday: event.birthday,
+        gender: event.gender,
+      ),
+    );
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      (result) => emit(state.copyWith(isLoading: false, resultSignUp: result)),
+    );
+  }
+
+  void _onForgotPass(ForgotPass event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(isLoading: true));
+
+    final result = await forgotPassUsecase(
+      ForgotPassParam(
+        email: event.email,
+        password: event.password,
+        passwordConfirm: event.passwordConfirm,
+      ),
+    );
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      (result) =>
+          emit(state.copyWith(isLoading: false, resultForgotPass: result)),
     );
   }
 }

@@ -1,7 +1,3 @@
-// * PLEASE FIX IT WHEN HAVE REAL DATA:
-
-// * List<Map<String, dynamic>> transactions => <YOUR REAL ENTITY> transactions
-
 class HistoryTransactionEntity {
   final DateTime? date;
   final List<Map<String, dynamic>>? transactions;

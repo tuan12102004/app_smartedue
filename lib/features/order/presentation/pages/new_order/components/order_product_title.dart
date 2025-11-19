@@ -1,6 +1,7 @@
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_cached_image.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -13,12 +14,14 @@ class OrderProductTitle extends StatelessWidget {
     required this.productVariant,
     required this.productPrice,
     required this.tapEdit,
+    this.onDelete,
   });
   final String urlImg;
   final String productName;
   final String productVariant;
   final String productPrice;
   final void Function() tapEdit;
+  final void Function()? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,11 @@ class OrderProductTitle extends StatelessWidget {
         children: [
           CustomSlidableAction(
             flex: 1,
-            onPressed: (context) {},
+            onPressed: (context) {
+              if (onDelete != null) {
+                onDelete!();
+              }
+            },
             backgroundColor: BackgroundColors.backgroundErrorTertiary,
             // padding: EdgeInsets.zero,
             borderRadius: BorderRadius.circular(6.r),
@@ -49,7 +56,10 @@ class OrderProductTitle extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.r),
               child: AspectRatio(
                 aspectRatio: 1,
-                child: CustomCachedImage(imagePath: urlImg, fit: BoxFit.cover),
+                child: CustomCachedImage(
+                  imagePath: getNetworkImage(endPoint: urlImg),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
@@ -96,12 +106,17 @@ class OrderProductTitle extends StatelessWidget {
                 Row(
                   spacing: 10.w,
                   children: [
-                    Text(
-                      productVariant,
-                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        fontSize: 17.sp,
-                        fontWeight: FontWeight.w400,
-                        color: TextColors.textDefaultSecondary,
+                    Expanded(
+                      child: Text(
+                        productVariant,
+                        style: Theme.of(context).textTheme.titleMedium!
+                            .copyWith(
+                              fontSize: 17.sp,
+                              fontWeight: FontWeight.w400,
+                              color: TextColors.textDefaultSecondary,
+                            ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     CustomAdaptiveTapEffect(

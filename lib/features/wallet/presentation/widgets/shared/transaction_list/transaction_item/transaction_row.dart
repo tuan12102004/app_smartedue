@@ -31,10 +31,10 @@ class TransactionRow extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerRight,
             child: TransactionLargeLabel(
-              label: '${withdraw ? '+' : '-'}${money.toThousand()} VND',
+              label: '${withdraw ? '-' : '+'}${money.toThousand()} VND',
               color: withdraw
-                  ? TextColors.textSuccessPrimary
-                  : TextColors.textErrorPrimary,
+                  ? TextColors.textErrorPrimary
+                  : TextColors.textSuccessPrimary,
               fontWeight: FontWeight.w600,
             ),
           ),

@@ -19,7 +19,7 @@ abstract interface class CustomerRemoteDatasource {
     required String? query,
   });
 
-  Future<bool> addNewCustomer({
+  Future<int> addNewCustomer({
     required String fullname,
     required String birthday,
     required int gender,
@@ -66,14 +66,14 @@ abstract interface class CustomerRemoteDatasource {
   );
 }
 
-@LazySingleton(as: CustomerRemoteDatasource)
+@Injectable(as: CustomerRemoteDatasource)
 class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
   final DioClient dioClient;
 
   CustomerRemoteDatasourceIml({required this.dioClient});
 
   @override
-  Future<bool> addNewCustomer({
+  Future<int> addNewCustomer({
     required String fullname,
     required String birthday,
     required int gender,
@@ -117,7 +117,13 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       if (res.statusCode != 200) {
         throw ServerException(err: '', type: ServerExceptionType.systemError);
       }
-      return true;
+
+      final dataParser = ApiResModel<int>.fromJson(
+        res.data,
+        (rawJson) => (rawJson as Map<String, dynamic>)['id'],
+      );
+
+      return dataParser.data ?? 0;
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -244,11 +250,17 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       );
 
       if (res.statusCode == 200) return true;
-      throw ServerException(err: 'Cập nhật thất bại', type: ServerExceptionType.systemError);
+      throw ServerException(
+        err: 'Cập nhật thất bại',
+        type: ServerExceptionType.systemError,
+      );
     } on ServerException {
       rethrow;
     } catch (e) {
-      throw ServerException(err: e.toString(), type: ServerExceptionType.systemError);
+      throw ServerException(
+        err: e.toString(),
+        type: ServerExceptionType.systemError,
+      );
     }
   }
 
@@ -256,8 +268,6 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
   Future<EmailPhoneModel> checkEmailPhone(
     String? email,
     String? phone,
-
-
 
     String type,
   ) async {
@@ -269,10 +279,7 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       );
 
       if (res.statusCode != 200) {
-        throw ServerException(
-          err: '',
-          type: ServerExceptionType.systemError,
-        );
+        throw ServerException(err: '', type: ServerExceptionType.systemError);
       }
 
       final result = EmailPhoneModel.fromJson(res.data['data']);

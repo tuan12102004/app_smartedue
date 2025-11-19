@@ -4,14 +4,15 @@ import 'package:app_smartedu_3220/features/order/presentation/pages/new_order/la
 import 'package:flutter/material.dart';
 
 class NewOrderStep2Page extends StatelessWidget {
-  const NewOrderStep2Page({super.key});
+  const NewOrderStep2Page({super.key, required this.idCustomer});
+  final int idCustomer;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: NewOrderStep2Mobile(),
+          mobile: NewOrderStep2Mobile(idCustomer: idCustomer),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

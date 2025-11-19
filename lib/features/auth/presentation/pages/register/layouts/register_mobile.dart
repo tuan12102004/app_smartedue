@@ -1,6 +1,7 @@
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
+import 'package:app_smartedu_3220/features/auth/presentation/blocs/auth/auth_bloc.dart';
 import 'package:app_smartedu_3220/features/auth/presentation/pages/register/components/register_form.dart';
 import 'package:app_smartedu_3220/features/auth/presentation/widgets/logo_widget.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,7 @@ class RegisterMobile extends StatefulWidget {
 }
 
 class _RegisterMobileState extends State<RegisterMobile> {
+  final _authBloc = sl<AuthBloc>();
   final SelectBloc<int> _genderBloc = sl<SelectBloc<int>>();
 
   final _formKey = GlobalKey<FormState>();
@@ -40,13 +42,17 @@ class _RegisterMobileState extends State<RegisterMobile> {
     _genderBloc.close();
     _passFocus.dispose();
     _confirmPassFocus.dispose();
+    _authBloc.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (context) => _genderBloc)],
+      providers: [
+        BlocProvider(create: (context) => _genderBloc),
+        BlocProvider(create: (context) => _authBloc),
+      ],
       child: Scaffold(
         appBar: CustomAppbar(
           title: Text(

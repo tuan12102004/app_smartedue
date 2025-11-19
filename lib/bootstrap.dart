@@ -15,9 +15,7 @@ class SmartEduApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp.router(
-          // theme: ThemeData(
-          //   platform: TargetPlatform.iOS,
-          // ),
+          // theme: ThemeData(platform: TargetPlatform.iOS),
           theme: AppThemes.lightTheme,
           routerConfig: AppRouters.routers,
           debugShowCheckedModeBanner: false,

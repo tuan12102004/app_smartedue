@@ -4,14 +4,15 @@ import 'package:app_smartedu_3220/features/auth/presentation/pages/reset_pass/la
 import 'package:flutter/material.dart';
 
 class ResetPassPage extends StatelessWidget {
-  const ResetPassPage({super.key});
+  const ResetPassPage({super.key, required this.email});
+  final String email;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: ResetPassMobile(),
+          mobile: ResetPassMobile(email: email),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

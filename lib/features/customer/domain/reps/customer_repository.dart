@@ -14,7 +14,7 @@ abstract interface class CustomerRepository {
     required String? query,
   });
 
-  Future<Either<Failure, bool>> addNewCustomer({
+  Future<Either<Failure, int>> addNewCustomer({
     required String fullname,
     required String birthday,
     required int gender,

@@ -20,6 +20,7 @@ sealed class CustomerState with _$CustomerState {
     // Add / Update status
     @Default(false) bool addCustomerSuccess,
     @Default(false) bool updateCustomerSuccess,
+    int? idCustomer,
 
     // Check email/phone result
     EmailPhoneStatusEntity? emailPhoneStatus,

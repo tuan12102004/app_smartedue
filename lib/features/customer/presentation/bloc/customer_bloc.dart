@@ -1,6 +1,6 @@
 import 'dart:io';
+import 'package:app_smartedu_3220/common/models/param/paginator_param.dart';
 import 'package:app_smartedu_3220/core/errors/failure.dart';
-import 'package:app_smartedu_3220/core/param/paginator_param.dart';
 import 'package:app_smartedu_3220/core/usecase/usecase.dart';
 import 'package:app_smartedu_3220/features/address/domain/etities/province_entity.dart';
 import 'package:app_smartedu_3220/features/address/domain/etities/ward_entity.dart';
@@ -119,7 +119,10 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     }
   }
 
-  void _onAddNewCustomer(AddNewCustomer event, Emitter<CustomerState> emit,) async {
+  void _onAddNewCustomer(
+    AddNewCustomer event,
+    Emitter<CustomerState> emit,
+  ) async {
     emit(state.copyWith(isLoading: true, failure: null));
     try {
       final result = await addNewCustomerUsecase.call(
@@ -155,7 +158,8 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
           emit(
             state.copyWith(
               isLoading: false, // loading tắt
-              addCustomerSuccess: true, // trigger listener
+              addCustomerSuccess: success != 0,
+              idCustomer: success, // trigger listener
               updateCustomerSuccess: false, // trigger listener
             ),
           );
@@ -182,7 +186,10 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     }
   }
 
-  void _onUpdateProfileCustomer(UpdateProfileCustomer event, Emitter<CustomerState> emit,) async {
+  void _onUpdateProfileCustomer(
+    UpdateProfileCustomer event,
+    Emitter<CustomerState> emit,
+  ) async {
     emit(state.copyWith(isLoading: true, failure: null));
     final result = await updateProfileCustomerUsecase.call(
       UpdateProfileCustomerParams(
@@ -220,7 +227,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
           emit(
             state.copyWith(
               isLoading: false, // loading tắt
-              addCustomerSuccess: false , // trigger listener
+              addCustomerSuccess: false, // trigger listener
               updateCustomerSuccess: true, // trigger listener
             ),
           );

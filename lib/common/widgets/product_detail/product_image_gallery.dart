@@ -1,6 +1,8 @@
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
+import 'package:app_smartedu_3220/common/entities/product/image_entity.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_cached_image.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +14,7 @@ class ProductImageGallery extends StatelessWidget {
     required this.listImg,
   });
   final SelectBloc<int> selectImgBloc;
-  final List<String> listImg;
+  final List<ImageEntity> listImg;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,9 @@ class ProductImageGallery extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12.r),
                 child: CustomCachedImage(
-                  imagePath: listImg[indexImg],
+                  imagePath: getNetworkImage(
+                    endPoint: listImg[indexImg].image ?? "",
+                  ),
                   // fit: BoxFit.cover,
                 ),
               ),
@@ -56,7 +60,11 @@ class ProductImageGallery extends StatelessWidget {
                         onTap: () => selectImgBloc.add(Select(value: index)),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10.r),
-                          child: CustomCachedImage(imagePath: listImg[index]),
+                          child: CustomCachedImage(
+                            imagePath: getNetworkImage(
+                              endPoint: listImg[index].image ?? "",
+                            ),
+                          ),
                         ),
                       );
                     },

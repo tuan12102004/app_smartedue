@@ -54,8 +54,11 @@ class CustomSearchField extends StatelessWidget {
             suffixIcon: state.value?.isNotEmpty == true
                 ? CustomAdaptiveTapEffect(
                     onPressed: () {
-                      context.read<SelectBloc<String>>().add(const Select(value: ''));
+                      context.read<SelectBloc<String>>().add(
+                        const Select(value: ''),
+                      );
                       controller?.clear();
+                      FocusScope.of(context).unfocus();
                     },
                     child: Icon(
                       Icons.cancel,

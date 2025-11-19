@@ -16,7 +16,7 @@ class CustomOtpcodeField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Pinput.builder(
-      length: 5,
+      length: 6,
       separatorBuilder: (_) => SizedBox(width: 16.w),
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -27,7 +27,7 @@ class CustomOtpcodeField extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       builder: (context, pinItemBuilderState) => Container(
-        width: 50.w,
+        width: 40.w,
         height: 50.h,
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         decoration: BoxDecoration(

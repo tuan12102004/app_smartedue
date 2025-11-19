@@ -17,8 +17,13 @@ class OrderRouters {
     routes: [
       GoRoute(
         path: 'order-detail',
-        pageBuilder: (context, state) =>
-            buildPageWithSlideTransition(const OrderDetailPage(), state),
+        pageBuilder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return buildPageWithSlideTransition(
+            OrderDetailPage(id: extraData['id']),
+            state,
+          );
+        },
       ),
       GoRoute(
         path: 'new-order-step1',
@@ -27,8 +32,10 @@ class OrderRouters {
       ),
       GoRoute(
         path: 'new-order-step2',
-        pageBuilder: (context, state) =>
-            buildPageWithSlideTransition(const NewOrderStep2Page(), state),
+        pageBuilder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return buildPageWithSlideTransition(NewOrderStep2Page(idCustomer: extraData['idCustomer']), state);
+        },
       ),
       GoRoute(
         path: 'pick-product',

@@ -1,13 +1,16 @@
+import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
-import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/common/extensions/string_extension.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
+import 'package:app_smartedu_3220/features/account/presentation/blocs/profile/profile_bloc.dart';
+import 'package:app_smartedu_3220/features/wallet/presentation/bloc/wallet/wallet_bloc.dart';
 import 'package:app_smartedu_3220/features/wallet/presentation/widgets/wallet_widget_module.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:toastification/toastification.dart';
 
 class WithdrawMobile extends StatefulWidget {
   const WithdrawMobile({super.key});
@@ -22,9 +25,6 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
   final FocusNode _moneyNode = FocusNode();
 
   late final SelectBloc<bool> _enableActionBloc;
-
-  // * Fake data, please delete it when you have real data.
-  final double money = 900000000;
 
   @override
   void initState() {
@@ -44,76 +44,114 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
     super.dispose();
   }
 
-  void _onInputChanged(String value) {
-    final parsed = value.parseMoney().toDouble();
-    final isValid = parsed > 0 && parsed <= money;
-
-    _enableActionBloc.add(SelectEvent.select(value: isValid));
-  }
-
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider.value(value: _enableActionBloc)],
-      child: BlocBuilder<SelectBloc<bool>, SelectState<bool>>(
-        builder: (context, enableState) {
-          return Scaffold(
-            appBar: WalletAppBar(label: 'Rút tiền'),
-            body: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.all(16.r),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WithdrawableBalanceCard(balance: money),
-                      SizedBox(height: 16.h),
-                      WithdrawAmountCard(
-                        controller: _moneyController,
-                        focusNode: _moneyNode,
-                        currentBalance: money,
-                        onChanged: _onInputChanged,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            bottomNavigationBar: WithdrawActionBottom(
-              enable: enableState.maybeMap(
-                (value) => value.value ?? false,
-                orElse: () => false,
-              ),
-              onPressed: () {
-                // Todo: CALL API OR SOMETHING HERE
-
-                _moneyNode.unfocus();
-
-                if (_formKey.currentState!.validate()) {
-                  final result = _moneyController.text.toString().parseMoney();
-                  print(result);
-
-                  // * My code logic: You type money -> press button
-                  // * -> call this function -> use result to call blocs event
-                  // * -> listener while listen bloc state
-                  // * -> showToast if success -> then pop screen
-
-                  // *********.NOT HAVE BLOC NOW. SO CODE BELOW IS DEMO ********.
-                  showAppDialog(
-                    context,
-                    title: 'Thông báo',
-                    content: 'Gửi yêu cầu rút tiền thành công',
-                    type: DialogType.ok,
-                    onConfirm: () {
-                      context.pop();
-                    },
-                  );
-                }
-              },
-            ),
-          );
+      providers: [
+        BlocProvider.value(value: _enableActionBloc),
+        BlocProvider.value(value: sl<WalletBloc>()),
+        BlocProvider.value(value: sl<ProfileBloc>()),
+      ],
+      child: BlocListener<WalletBloc, WalletState>(
+        listener: (context, state) {
+          if (state.isLoading) {
+            showAppLoading(context);
+          } else if (state.failure != null) {
+            if (context.mounted) {
+              if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
+                context.pop();
+              }
+              showAppToast(
+                context,
+                des: state.failure!.err,
+                type: ToastificationType.error,
+              );
+            }
+          } else if (state.isRequestWithdrawSuccess) {
+            if (context.mounted) {
+              if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
+                context.pop();
+              }
+              context.pop();
+            }
+          }
         },
+        child: BlocBuilder<SelectBloc<bool>, SelectState<bool>>(
+          builder: (context, enableState) {
+            return BlocBuilder<WalletBloc, WalletState>(
+              builder: (context, walletState) {
+                return Scaffold(
+                  appBar: WalletAppBar(label: 'Rút tiền'),
+                  body: SafeArea(
+                    child: Padding(
+                      padding: EdgeInsets.all(16.r),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            WithdrawableBalanceCard(
+                              balance: walletState.balance!.walletVnd ?? 0,
+                            ),
+                            SizedBox(height: 16.h),
+                            WithdrawAmountCard(
+                              controller: _moneyController,
+                              focusNode: _moneyNode,
+                              currentBalance:
+                                  walletState.balance!.walletVnd ?? 0,
+                              onChanged: (String value) {
+                                final parsed = value.parseMoney().toDouble();
+                                final isValid =
+                                    parsed > 0 &&
+                                    parsed <=
+                                        (walletState.balance!.walletVnd ?? 0);
+
+                                _enableActionBloc.add(
+                                  SelectEvent.select(value: isValid),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  bottomNavigationBar: WithdrawActionBottom(
+                    enable: enableState.maybeMap(
+                      (value) => value.value ?? false,
+                      orElse: () => false,
+                    ),
+                    onPressed: () {
+                      _moneyNode.unfocus();
+                      if (_formKey.currentState!.validate()) {
+                        final result = _moneyController.text
+                            .toString()
+                            .parseMoney();
+                        final profileDetail = context
+                            .read<ProfileBloc>()
+                            .state
+                            .profileEntity;
+
+                        if (result != 0 &&
+                            profileDetail != null &&
+                            profileDetail.bank != null) {
+                          context.read<WalletBloc>().add(
+                            RequestWithdraw(
+                              amount: result,
+                              bankId: profileDetail.bank!.id ?? 0,
+                              bankAccountNumber:
+                                  profileDetail.bankAccountNumber ?? '',
+                            ),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

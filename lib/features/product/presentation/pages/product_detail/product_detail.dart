@@ -12,7 +12,7 @@ class ProductDetailPage extends StatelessWidget {
     return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: ProductDetailMobile(),
+          mobile: ProductDetailMobile(id: id),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

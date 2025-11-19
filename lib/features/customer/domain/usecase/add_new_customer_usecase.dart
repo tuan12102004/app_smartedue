@@ -44,13 +44,13 @@ class AddNewCustomerParam {
 }
 
 @injectable
-class AddNewCustomerUsecase implements Usecase<bool, AddNewCustomerParam> {
+class AddNewCustomerUsecase implements Usecase<int, AddNewCustomerParam> {
   final CustomerRepository customerRepository;
 
   AddNewCustomerUsecase({required this.customerRepository});
 
   @override
-  Future<Either<Failure, bool>> call(AddNewCustomerParam param) async {
+  Future<Either<Failure, int>> call(AddNewCustomerParam param) async {
     return await customerRepository.addNewCustomer(
       fullname: param.fullname,
       birthday: param.birthday,

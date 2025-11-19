@@ -1,40 +1,38 @@
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
-import 'package:app_smartedu_3220/features/wallet/domain/entities/history_transaction_entity.dart';
+import 'package:app_smartedu_3220/features/wallet/domain/entities/transaction_entity.dart';
 import 'package:app_smartedu_3220/features/wallet/presentation/widgets/wallet_widget_module.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TransactionList extends StatelessWidget {
-  // * Fake date, please delete when have real date
-  final List<Map<String, dynamic>> transactions;
+  final List<TransactionEntity> transactions;
   final bool enablePadding;
+  final ScrollController? scrollController;
+  final Future<void> Function() onRefresh;
 
   const TransactionList({
     super.key,
     required this.transactions,
     this.enablePadding = false,
+    this.scrollController,
+    required this.onRefresh,
   });
 
-  List<HistoryTransactionEntity> grouped() {
-    if (transactions.isEmpty) return [];
+  Map<DateTime, List<TransactionEntity>> _groupTransactionsByDate() {
+    if (transactions.isEmpty) return {};
 
-    final List<HistoryTransactionEntity> grouped = [];
+    final Map<DateTime, List<TransactionEntity>> grouped = {};
 
     for (final transaction in transactions) {
-      final DateTime parsed = DateTime.parse(transaction['date']);
+      if (transaction.createdAt == null) continue;
+
+      final DateTime parsed = DateTime.parse(transaction.createdAt!);
       final DateTime keyDate = DateTime(parsed.year, parsed.month, parsed.day);
 
-      final existed = grouped.firstWhere(
-        (e) => e.date == keyDate,
-        orElse: () => HistoryTransactionEntity(date: keyDate, transactions: []),
-      );
-
-      if (grouped.contains(existed)) {
-        existed.transactions?.add(transaction);
+      if (grouped.containsKey(keyDate)) {
+        grouped[keyDate]!.add(transaction);
       } else {
-        grouped.add(
-          HistoryTransactionEntity(date: keyDate, transactions: [transaction]),
-        );
+        grouped[keyDate] = [transaction];
       }
     }
 
@@ -43,15 +41,16 @@ class TransactionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final group = grouped();
-    int itemIndex = 0;
+    final groupedTransactions = _groupTransactionsByDate();
+    final sortedDates = groupedTransactions.keys.toList()
+      ..sort((a, b) => b.compareTo(a));
 
-    return CustomScrollView(
-      slivers: () {
-        final List<Widget> slivers = [];
-
-        for (final item in group) {
-          slivers.add(
+    return RefreshIndicator(
+      onRefresh: onRefresh,
+      child: CustomScrollView(
+        controller: scrollController,
+        slivers: [
+          for (int i = 0; i < sortedDates.length; i++) ...[
             SliverToBoxAdapter(
               child: ColoredBox(
                 color: BackgroundColors.backgroundDefaultPrimary,
@@ -62,21 +61,19 @@ class TransactionList extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TransactionDayHeader(date: item.date ?? DateTime.now()),
-
+                      TransactionDayHeader(date: sortedDates[i]),
                       SizedBox(height: 8.h),
                     ],
                   ),
                 ),
               ),
             ),
-          );
 
-          slivers.add(
             SliverList.separated(
-              itemCount: item.transactions!.length,
+              itemCount: groupedTransactions[sortedDates[i]]!.length,
               itemBuilder: (context, index) {
-                final transaction = item.transactions![index];
+                final transaction = groupedTransactions[sortedDates[i]]![index];
+
                 return ColoredBox(
                   color: BackgroundColors.backgroundDefaultPrimary,
                   child: Padding(
@@ -84,9 +81,10 @@ class TransactionList extends StatelessWidget {
                         ? EdgeInsets.only(left: 16.w, right: 16.w)
                         : EdgeInsets.zero,
                     child: TransactionItem(
-                      withdraw: transaction['type'] == 'withdraw',
                       transaction: transaction,
-                      showBorder: index != item.transactions!.length - 1,
+                      showBorder:
+                          index !=
+                          groupedTransactions[sortedDates[i]]!.length - 1,
                     ),
                   ),
                 );
@@ -96,17 +94,13 @@ class TransactionList extends StatelessWidget {
                 child: SizedBox(height: 8.h),
               ),
             ),
-          );
 
-          if (itemIndex != group.length - 1) {
-            slivers.add(SliverToBoxAdapter(child: SizedBox(height: 20.h)));
-          }
-
-          itemIndex += 1.clamp(0, group.length - 1);
-        }
-
-        return slivers;
-      }(),
+            // Spacing between date groups
+            if (i != sortedDates.length - 1)
+              SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          ],
+        ],
+      ),
     );
   }
 }

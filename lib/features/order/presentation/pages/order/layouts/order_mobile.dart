@@ -1,17 +1,23 @@
+import 'dart:async';
+
+import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_button.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_checkbox.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
-import 'package:app_smartedu_3220/common/widgets/custom_input_field.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_search_field.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
+import 'package:app_smartedu_3220/features/order/domain/entities/order_entity.dart';
+import 'package:app_smartedu_3220/features/order/domain/usecase/get_order_list_usecase.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/order/components/list_order.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:toastification/toastification.dart';
 
 class OrderMobile extends StatefulWidget {
   const OrderMobile({super.key});
@@ -22,90 +28,231 @@ class OrderMobile extends StatefulWidget {
 
 class _OrderMobileState extends State<OrderMobile> {
   final listStatus = {
-    1: 'Khách có nhu cầu',
-    2: 'Sale liên hệ',
-    3: 'Khách đặt hàng',
-    4: 'Đã nộp hợp đồng',
-    5: 'Đã thanh toán',
-    6: 'Đã hủy',
+    'customer_interested': 'Khách có nhu cầu',
+    'sale_contacted': 'Sale liên hệ',
+    'customer_ordered': 'Khách đặt hàng',
+    'contract_submitted': 'Đã nộp hợp đồng',
+    'paid': 'Đã thanh toán',
+    'cancelled': 'Đã hủy',
   };
-  late final SelectBloc<Set<int>> _selectBloc;
+  final _searchCon = TextEditingController();
+  late final SelectBloc<Set<String>> _selectBloc;
+  late final PaginatorBloc<OrderEntity, GetOrderListParam> _orderListBloc;
+  late final ScrollController _scrollCon;
+
+  final int _limit = 10;
+  Timer? _debounce;
+  bool _suppressListener = false;
 
   @override
   void initState() {
-    _selectBloc = sl<SelectBloc<Set<int>>>();
+    _selectBloc = sl<SelectBloc<Set<String>>>();
+    _orderListBloc = sl<PaginatorBloc<OrderEntity, GetOrderListParam>>()
+      ..add(
+        LoadInitial(
+          usecase: sl<GetOrderListUsecase>(),
+          limit: _limit,
+          param: _buildParam(),
+        ),
+      );
+
+    _scrollCon = ScrollController()
+      ..addListener(() {
+        if (_scrollCon.position.pixels == _scrollCon.position.maxScrollExtent) {
+          _loadMore();
+        }
+      });
+
+    _searchCon.addListener(_onSearchChanged);
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (_scrollCon.hasClients == true) {
+    //     if (_scrollCon.position.maxScrollExtent <= 0) {
+    //       _onLoadMoreWhenTheDataHasNotOccupiedTheEntireScreen();
+    //     }
+    //   }
+    // });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _orderListBloc.close();
+    _scrollCon.dispose();
+    _searchCon.removeListener(_onSearchChanged);
+    _searchCon.dispose();
+    _debounce?.cancel();
+    _selectBloc.close();
+    super.dispose();
+  }
+
+  void _onSearchChanged() {
+    if (_suppressListener) return;
+
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+    _debounce = Timer(const Duration(milliseconds: 1200), () {
+      _loadInitial();
+    });
+  }
+
+  void _loadInitial() {
+    _orderListBloc.add(
+      LoadInitial(
+        usecase: sl<GetOrderListUsecase>(),
+        limit: _limit,
+        param: _buildParam(),
+      ),
+    );
+  }
+
+  void _loadMore() {
+    _orderListBloc.add(
+      LoadMore<OrderEntity, GetOrderListParam>(
+        usecase: sl<GetOrderListUsecase>(),
+        limit: _limit,
+        param: _buildParam(),
+      ),
+    );
+  }
+
+  void _onLoadMoreWhenTheDataHasNotOccupiedTheEntireScreen() {
+    if (!_scrollCon.hasClients || _scrollCon.position.maxScrollExtent > 0) {
+      return;
+    }
+    if (_scrollCon.position.pixels == 0) {
+      _orderListBloc.add(
+        LoadMore<OrderEntity, GetOrderListParam>(
+          usecase: sl<GetOrderListUsecase>(),
+          limit: _limit,
+          param: _buildParam(),
+        ),
+      );
+    }
+  }
+
+  GetOrderListParam _buildParam() {
+    final selected = _selectBloc.state.value ?? <String>{};
+    final keyword = _searchCon.text.trim();
+
+    return GetOrderListParam(
+      status: selected.isEmpty ? null : selected.toList(),
+      keyword: keyword.isNotEmpty ? keyword : null,
+    );
+  }
+
+  Future<void> _onRefresh() async {
+    _suppressListener = true;
+    _debounce?.cancel();
+    _searchCon.clear();
+    _suppressListener = false;
+
+    _loadInitial();
+    await _orderListBloc.stream.firstWhere((s) => s.isLoading == false);
   }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider.value(value: _selectBloc)],
-      child: Scaffold(
-        appBar: CustomAppbar(
-          leading: SizedBox(),
-          actions: [
-            Padding(
-              padding: EdgeInsets.only(right: 16.w),
-              child: CustomAdaptiveTapEffect(
-                onPressed: () {
-                  openModelBottomSheet(context, true, _buildBottomSheet());
-                },
-                child: Icon(
-                  Icons.filter_list_rounded,
-                  color: IconColors.iconNavigationBarEnabled,
-                  size: 22.w,
-                ),
-              ),
-            ),
-          ],
-          title: Text(
-            'Đơn hàng',
-            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-              color: Colors.black,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          visibleBottom: false,
-        ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            context.push('/order/new-order-step1');
-          },
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(100.r)),
-          ),
-          child: Icon(Icons.add),
-        ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(16.w),
-            child: Column(
-              spacing: 30.h,
-              children: [
-                CustomInputField(
-                  hintText: 'Tìm kiếm',
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
-                    color: IconColors.iconDefaultSecondary,
+      providers: [
+        BlocProvider.value(value: _selectBloc),
+        BlocProvider.value(value: _orderListBloc),
+      ],
+      child:
+          BlocConsumer<
+            PaginatorBloc<OrderEntity, GetOrderListParam>,
+            PaginatorState<OrderEntity>
+          >(
+            listener: (context, state) {
+              if (state.failure != null) {
+                showAppToast(
+                  context,
+                  des: state.failure!.err,
+                  type: ToastificationType.error,
+                );
+              }
+            },
+            builder: (context, state) {
+              if (state.isLoaded) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  _onLoadMoreWhenTheDataHasNotOccupiedTheEntireScreen();
+                });
+              }
+              return Scaffold(
+                appBar: CustomAppbar(
+                  leading: SizedBox(),
+                  actions: [
+                    Padding(
+                      padding: EdgeInsets.only(right: 16.w),
+                      child: CustomAdaptiveTapEffect(
+                        onPressed: () {
+                          openModelBottomSheet(
+                            context,
+                            true,
+                            _buildBottomSheet(),
+                          );
+                        },
+                        child: Icon(
+                          Icons.filter_list_rounded,
+                          color: IconColors.iconNavigationBarEnabled,
+                          size: 22.w,
+                        ),
+                      ),
+                    ),
+                  ],
+                  title: Text(
+                    'Đơn hàng',
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  fillColor: ElementColors.elementDefaultQuaternary,
-                  onChanged: (value) {},
+                  visibleBottom: false,
                 ),
-                ListOrder(),
-              ],
-            ),
+                floatingActionButton: FloatingActionButton(
+                  onPressed: () {
+                    context.push(
+                      '/customer/add-new-customer',
+                      extra: {'isOrder': true},
+                    );
+                  },
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(100.r)),
+                  ),
+                  child: Icon(Icons.add),
+                ),
+                body: SafeArea(
+                  child: RefreshIndicator(
+                    onRefresh: () async => _onRefresh(),
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.all(16.w),
+                      child: Column(
+                        spacing: 30.h,
+                        children: [
+                          CustomSearchField(
+                            hintText: 'Tìm kiếm',
+                            controller: _searchCon,
+                          ),
+                          ListOrder(
+                            scrollCon: _scrollCon,
+                            orderList: state.items,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
-        ),
-      ),
     );
   }
 
   Widget _buildBottomSheet() {
-    return BlocBuilder<SelectBloc<Set<int>>, SelectState<Set<int>>>(
+    return BlocBuilder<SelectBloc<Set<String>>, SelectState<Set<String>>>(
       bloc: _selectBloc,
       builder: (context, state) {
-        final selected = state.value ?? <int>{};
+        final selected = state.value ?? <String>{};
 
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -134,7 +281,8 @@ class _OrderMobileState extends State<OrderMobile> {
                     CustomAdaptiveTapEffect(
                       onPressed: () {
                         context.pop();
-                        _selectBloc.add(Select(value: <int>{}));
+                        // _selectBloc.add(Select(value: <String>{}));
+                        // _loadInitial();
                       },
                       child: CircleAvatar(
                         backgroundColor: ElementColors.elementDefaultTertiary,
@@ -156,7 +304,7 @@ class _OrderMobileState extends State<OrderMobile> {
                           CustomAdaptiveCheckbox(
                             value: selected.contains(el.key),
                             onChanged: (checked) {
-                              final newSelected = Set<int>.from(selected);
+                              final newSelected = Set<String>.from(selected);
                               if (checked == true) {
                                 newSelected.add(el.key);
                               } else {
@@ -180,6 +328,7 @@ class _OrderMobileState extends State<OrderMobile> {
                     CustomAdaptiveButton(
                       onPressed: () {
                         context.pop();
+                        _loadInitial();
                       },
                       text: 'Áp dụng',
                       width: double.infinity,

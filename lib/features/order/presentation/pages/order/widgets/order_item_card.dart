@@ -7,7 +7,6 @@ import 'package:app_smartedu_3220/features/order/presentation/widgets/card_borde
 import 'package:app_smartedu_3220/features/order/presentation/widgets/icon_info_row.dart';
 import 'package:app_smartedu_3220/features/order/presentation/widgets/status_badge.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,12 +14,14 @@ class OrderItemCard extends StatelessWidget {
   const OrderItemCard({
     super.key,
     required this.orderId,
+    required this.orderCode,
     required this.customerName,
     required this.phoneNumber,
     required this.productName,
     required this.status,
   });
-  final String orderId;
+  final int orderId;
+  final String orderCode;
   final String customerName;
   final String phoneNumber;
   final String productName;
@@ -48,7 +49,7 @@ class OrderItemCard extends StatelessWidget {
         ),
         CustomAdaptiveButton(
           onPressed: () {
-            context.push('/order/order-detail');
+            context.push('/order/order-detail', extra: {'id': orderId});
           },
           text: 'Chi tiết',
           width: double.infinity,
@@ -61,34 +62,42 @@ class OrderItemCard extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          spacing: 6.w,
-          children: [
-            Text(
-              orderId,
-              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-                color: TextColors.textDefaultSecondary,
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minWidth: constraints.maxWidth),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                spacing: 6.w,
+                children: [
+                  Text(
+                    orderCode,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: TextColors.textDefaultSecondary,
+                    ),
+                  ),
+                  CustomAdaptiveTapEffect(
+                    onPressed: () {
+                      onCopy(context, content: orderCode);
+                    },
+                    child: Icon(
+                      Icons.content_copy_rounded,
+                      color: IconColors.iconInfoPrimary,
+                      size: 20.w,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            CustomAdaptiveTapEffect(
-              onPressed: () {
-                onCopy(context, content: orderId);
-              },
-              child: Icon(
-                Icons.content_copy_rounded,
-                color: IconColors.iconInfoPrimary,
-                size: 20.w,
-              ),
-            ),
-          ],
+              StatusBadge(status: status),
+            ],
+          ),
         ),
-        StatusBadge(status: status),
-      ],
+      ),
     );
   }
 }

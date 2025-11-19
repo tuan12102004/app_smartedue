@@ -4,14 +4,15 @@ import 'package:app_smartedu_3220/features/account/presentation/pages/faq/layout
 import 'package:flutter/material.dart';
 
 class FaqDetailPage extends StatelessWidget {
-  const FaqDetailPage({super.key});
+  const FaqDetailPage({super.key, required this.id});
+  final int id;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: FaqDetailMobile(),
+          mobile: FaqDetailMobile(id: id),
           tablet: Placeholder(),
           desktop: Placeholder(),
         ),

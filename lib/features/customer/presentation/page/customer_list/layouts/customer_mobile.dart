@@ -32,14 +32,13 @@ class _CustomerMobileState extends State<CustomerMobile> {
   void initState() {
     super.initState();
     _customerBloc =
-        PaginatorBloc<CustomerEntity, SearchAndGetAllCustomerParams>();
-    _customerBloc.add(
-      LoadInitial(
-        usecase: sl<SearchAndGetAllCustomerUsecase>(),
-        limit: _limit,
-        param: _buildParams(),
-      ),
-    );
+        PaginatorBloc<CustomerEntity, SearchAndGetAllCustomerParams>()..add(
+          LoadInitial(
+            usecase: sl<SearchAndGetAllCustomerUsecase>(),
+            limit: _limit,
+            param: _buildParams(),
+          ),
+        );
     _searchCon = TextEditingController();
     _scrollCon = ScrollController()
       ..addListener(() {
@@ -73,6 +72,7 @@ class _CustomerMobileState extends State<CustomerMobile> {
       ),
     );
   }
+
   void _onSearchChanged(String value) {
     final keyword = value.trim().isEmpty ? null : value.trim();
     _keyword = keyword;
@@ -84,6 +84,7 @@ class _CustomerMobileState extends State<CustomerMobile> {
       ),
     );
   }
+
   Future<void> _onRefresh() async {
     _customerBloc.add(
       LoadInitial(
@@ -93,6 +94,7 @@ class _CustomerMobileState extends State<CustomerMobile> {
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
@@ -130,56 +132,67 @@ class _CustomerMobileState extends State<CustomerMobile> {
                           onRefresh: _onRefresh,
                           child: customers.isEmpty
                               ? ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            children: [
-                              SizedBox(
-                                height: 300,
-                                child: Center(
-                                  child: state.isLoading
-                                      ? const CircularProgressIndicator()
-                                      : Text(
-                                    _keyword != null && _keyword!.isNotEmpty
-                                        ? 'Không tìm thấy khách hàng nào phù hợp'
-                                        : 'Không có khách hàng',
-                                  ),
-                                ),
-                              )
-                            ],
-                          )
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  children: [
+                                    SizedBox(
+                                      height: 300,
+                                      child: Center(
+                                        child: state.isLoading
+                                            ? const CircularProgressIndicator()
+                                            : Text(
+                                                _keyword != null &&
+                                                        _keyword!.isNotEmpty
+                                                    ? 'Không tìm thấy khách hàng nào phù hợp'
+                                                    : 'Không có khách hàng',
+                                              ),
+                                      ),
+                                    ),
+                                  ],
+                                )
                               : ListView.separated(
-                            controller: _scrollCon,
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            itemCount: customers.length + (state.isLoadMore ? 1 : 0),
-                            separatorBuilder: (_, __) => const SizedBox.shrink(),
-                            itemBuilder: (_, i) {
-                              if (i == customers.length && state.isLoadMore) {
-                                return const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 12),
-                                  child: Center(
-                                    child: CircularProgressIndicator(strokeWidth: 2),
-                                  ),
-                                );
-                              }
+                                  controller: _scrollCon,
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  itemCount:
+                                      customers.length +
+                                      (state.isLoadMore ? 1 : 0),
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox.shrink(),
+                                  itemBuilder: (_, i) {
+                                    if (i == customers.length &&
+                                        state.isLoadMore) {
+                                      return const Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 12,
+                                        ),
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        ),
+                                      );
+                                    }
 
-                              final customer = customers[i];
-                              return CustomerListItem(
-                                image: customer.avatar ?? 'Chưa có ảnh',
-                                name: customer.fullname ?? 'Chưa có tên',
-                                phone: customer.phone ?? 'Chưa có SĐT',
-                                onTap: () async {
-                                  final result = await context.push(
-                                    '/customer/customer-detail',
-                                    extra: {'detail': customer},
-                                  );
-                                  if (result == true) {
-                                    await _onRefresh();
-                                  }
-                                },
-                              );
-                            },
-                          ),
+                                    final customer = customers[i];
+                                    return CustomerListItem(
+                                      image: customer.avatar ?? 'Chưa có ảnh',
+                                      name: customer.fullname ?? 'Chưa có tên',
+                                      phone: customer.phone ?? 'Chưa có SĐT',
+                                      onTap: () async {
+                                        final result = await context.push(
+                                          '/customer/customer-detail',
+                                          extra: {'detail': customer},
+                                        );
+                                        if (result == true) {
+                                          await _onRefresh();
+                                        }
+                                      },
+                                    );
+                                  },
+                                ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),

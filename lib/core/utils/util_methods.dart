@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:toastification/toastification.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,33 +35,33 @@ String getDisplayText(BuildContext context, String? text, {String? fallback}) {
 }
 
 // Make phone call
-// Future<void> makePhoneCall(
-//   BuildContext context, {
-//   required String phoneNumber,
-// }) async {
-//   try {
-//     final Uri phoneUrl = Uri(scheme: 'tel', path: phoneNumber);
-//     if (await canLaunchUrl(phoneUrl)) {
-//       await launchUrl(phoneUrl);
-//     } else {
-//       if (context.mounted) {
-//         showAppToast(
-//           context,
-//           des: 'Tạo cuộc gọi thất bại',
-//           type: ToastificationType.error,
-//         );
-//       }
-//     }
-//   } catch (e) {
-//     if (context.mounted) {
-//       showAppToast(
-//         context,
-//         des: 'Tạo cuộc gọi thất bại',
-//         type: ToastificationType.error,
-//       );
-//     }
-//   }
-// }
+Future<void> makePhoneCall(
+  BuildContext context, {
+  required String phoneNumber,
+}) async {
+  try {
+    final Uri phoneUrl = Uri(scheme: 'tel', path: phoneNumber);
+    if (await canLaunchUrl(phoneUrl)) {
+      await launchUrl(phoneUrl);
+    } else {
+      if (context.mounted) {
+        showAppToast(
+          context,
+          des: 'Tạo cuộc gọi thất bại',
+          type: ToastificationType.error,
+        );
+      }
+    }
+  } catch (e) {
+    if (context.mounted) {
+      showAppToast(
+        context,
+        des: 'Tạo cuộc gọi thất bại',
+        type: ToastificationType.error,
+      );
+    }
+  }
+}
 
 // Copy
 Future<void> onCopy(BuildContext context, {required String content}) async {
@@ -68,9 +69,6 @@ Future<void> onCopy(BuildContext context, {required String content}) async {
   if (context.mounted) {
     if (context.mounted) {
       showAppToast(context, des: 'Sao chép thành công');
-      // ScaffoldMessenger.of(
-      //   context,
-      // ).showSnackBar(SnackBar(content: Text('Sao chép thành công')));
     }
   }
 }
@@ -124,6 +122,7 @@ void openModelBottomSheet(
   showModalBottomSheet(
     context: context,
     showDragHandle: showDragHandle,
+    isScrollControlled: true,
     builder: (_) => child,
   );
 }
@@ -241,6 +240,36 @@ Future<DateTime?> pickDate({
 //     }
 //   }
 // }
+// Send Email
+Future<void> sendEmail(BuildContext context, {required String email}) async {
+  try {
+    final Uri emailUrl = Uri(
+      scheme: "mailto",
+      path: email,
+      queryParameters: {'subject': 'Title', 'body': 'Content'},
+    );
+    // if (await canLaunchUrl(emailUrl)) {
+    //   await launchUrl(emailUrl);
+    // } else {
+    //   if (context.mounted) {
+    //     showAppToast(
+    //       context,
+    //       des: 'Không thể gửi mail',
+    //       type: ToastificationType.error,
+    //     );
+    //   }
+    // }
+    await launchUrl(emailUrl);
+  } catch (e) {
+    if (context.mounted) {
+      showAppToast(
+        context,
+        des: 'Không thể gửi mail',
+        type: ToastificationType.error,
+      );
+    }
+  }
+}
 
 // Show app loading
 void showAppLoading(BuildContext context, {double? size}) async {
@@ -377,4 +406,16 @@ Future<void> openLink({
       type: ToastificationType.error,
     );
   }
+}
+
+String getNetworkImage({required String endPoint}) {
+  return 'https://3220.lientrinhmrow.com$endPoint';
+}
+
+String formatCurrency(double amount) {
+  final NumberFormat formatter = NumberFormat.currency(
+    locale: 'vi_VN',
+    symbol: 'VND',
+  );
+  return formatter.format(amount);
 }

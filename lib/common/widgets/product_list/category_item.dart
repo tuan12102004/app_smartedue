@@ -7,29 +7,34 @@ class CategoryItem extends StatelessWidget {
     super.key,
     required this.title,
     required this.isSelected,
+    this.onTap,
   });
   final String title;
   final bool isSelected;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        color: isSelected ? BackgroundColors.backgroundBrandPrimary : null,
-        border: isSelected
-            ? null
-            : Border.all(color: BorderColors.borderBrandDefault, width: 0.5.w),
-      ),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-          fontSize: 17.sp,
-          fontWeight: FontWeight.w600,
-          color: isSelected
-              ? TextColors.textBrandOnbrand
-              : TextColors.textBrandPrimary,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12.r),
+          color: isSelected ? BackgroundColors.backgroundBrandPrimary : null,
+          border: isSelected
+              ? null
+              : Border.all(color: BorderColors.borderBrandDefault, width: 0.5.w),
+        ),
+        child: Text(
+          title,
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+            fontSize: 17.sp,
+            fontWeight: FontWeight.w600,
+            color: isSelected
+                ? TextColors.textBrandOnbrand
+                : TextColors.textBrandPrimary,
+          ),
         ),
       ),
     );

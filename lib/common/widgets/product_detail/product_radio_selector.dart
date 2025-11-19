@@ -1,4 +1,5 @@
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
+import 'package:app_smartedu_3220/common/entities/product/attribute_variation_entity.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/features/product/presentation/pages/product_detail/widgets/title_and_content.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ class ProductRadioSelector extends StatelessWidget {
   });
   final String name;
   final SelectBloc<int> selectRadioBloc;
-  final List<String> listChoices;
+  final List<AttributeVariationEntity> listChoices;
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +38,8 @@ class ProductRadioSelector extends StatelessWidget {
                 return _itemChoice(
                   context,
                   selected,
-                  index,
-                  listChoices[index],
+                  listChoices[index].id ?? 0,
+                  listChoices[index].name ?? "",
                 );
               },
             ),

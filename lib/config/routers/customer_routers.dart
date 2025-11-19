@@ -16,8 +16,16 @@ class CustomerRouters {
     routes: [
       GoRoute(
         path: 'add-new-customer',
-        pageBuilder: (context, state) =>
-            buildPageWithSlideTransition(const AddNewCustomerPage(), state),
+        pageBuilder: (context, state) {
+          if (state.extra != null) {
+            final extraData = state.extra as Map<String, dynamic>;
+            return buildPageWithSlideTransition(
+              AddNewCustomerPage(isOrder: extraData['isOrder']),
+              state,
+            );
+          }
+          return buildPageWithSlideTransition(AddNewCustomerPage(), state);
+        },
       ),
       GoRoute(
         path: 'customer-detail',
@@ -34,9 +42,7 @@ class CustomerRouters {
         path: 'customer-edit',
         pageBuilder: (context, state) {
           return buildPageWithSlideTransition(
-            CustomerEditInfoPage(
-              customer: state.extra as CustomerEntity,
-            ),
+            CustomerEditInfoPage(customer: state.extra as CustomerEntity),
             state,
           );
         },

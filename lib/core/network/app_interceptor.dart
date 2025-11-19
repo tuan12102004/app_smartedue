@@ -11,10 +11,12 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 class AppInterceptor extends Interceptor {
   final Set<String> _noAuthUrls = {
     ApiUrls.login,
-    // ApiUrls.sendOtp,
-    // ApiUrls.verifyOtp,
-    // ApiUrls.signUp,
-    // ApiUrls.forgotPass,
+    ApiUrls.checkEmailPhone,
+    ApiUrls.sendOtp,
+    ApiUrls.verifyOtp,
+    ApiUrls.signUp,
+    ApiUrls.forgotPass,
+    ApiUrls.sliders,
   };
 
   @override

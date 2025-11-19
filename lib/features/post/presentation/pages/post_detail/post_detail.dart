@@ -9,10 +9,10 @@ class PostDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: UnfocusWidget(
         child: ResponsiveLayout(
-          mobile: PostDetailMobile(),
+          mobile: PostDetailMobile(id: id),
           desktop: Placeholder(),
           tablet: Placeholder(),
         ),

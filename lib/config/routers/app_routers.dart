@@ -5,6 +5,7 @@ import 'package:app_smartedu_3220/config/routers/order_routers.dart';
 import 'package:app_smartedu_3220/config/routers/account_routers.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
+import 'package:app_smartedu_3220/features/auth/presentation/pages/otp/otp.dart';
 import 'package:app_smartedu_3220/features/navigation/presentation/page/navigation_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +25,9 @@ class AppRouters {
         SharedPrefsKey.accessToken,
       );
       if (token == null || JwtDecoder.isExpired(token)) {
-        return currrentPath.contains('/auth') ? null : '/auth/login';
+        return currrentPath.contains('/auth') || currrentPath.contains('/otp')
+            ? null
+            : '/auth/login';
       } else if (currrentPath.contains('/auth')) {
         return '/home';
       }
@@ -38,6 +41,21 @@ class AppRouters {
         path: '/home',
         pageBuilder: (context, state) =>
             buildPageWithSlideTransition(NavigationPage(), state),
+      ),
+      GoRoute(
+        path: '/otp',
+        pageBuilder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return buildPageWithSlideTransition(
+            OtpPage(
+              email: extraData['email'],
+              type: extraData['type'],
+              onCompleted: extraData['onCompleted'],
+              useProfileBloc: extraData['useProfileBloc'] ?? false,
+            ),
+            state,
+          );
+        },
       ),
 
       HomeRouters.routes,

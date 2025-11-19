@@ -67,8 +67,13 @@ class AccountRouters {
       ),
       GoRoute(
         path: 'faq-detail',
-        pageBuilder: (context, state) =>
-            buildPageWithSlideTransition(const FaqDetailPage(), state),
+        pageBuilder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return buildPageWithSlideTransition(
+            FaqDetailPage(id: extraData['id']),
+            state,
+          );
+        },
       ),
     ],
   );

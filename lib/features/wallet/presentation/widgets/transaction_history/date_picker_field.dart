@@ -40,7 +40,7 @@ class DatePickerField extends StatelessWidget {
           onTap: () async {
             final result = await pickDate(context);
             if (result != null) {
-              controller.text = intl.DateFormat('dd/MM/yyy').format(result);
+              controller.text = intl.DateFormat('yyyy-MM-dd').format(result);
             }
           },
 

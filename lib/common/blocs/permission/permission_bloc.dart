@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app_smartedu_3220/core/errors/failure.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -12,10 +13,28 @@ part 'permission_bloc.freezed.dart';
 
 @injectable
 class PermissionBloc extends Bloc<PermissionEvent, PermissionState> {
+  AppLifecycleListener? _lifecycleListener;
+
   PermissionBloc() : super(const PermissionState.initial()) {
     on<CheckPermissions>(_onCheckPermissions);
     on<RequestPermissions>(_onRequestPermissions);
     on<OpenAppSettings>(_onOpenAppSettings);
+
+    _setupLifecycleListener();
+  }
+
+  void _setupLifecycleListener() {
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        add(CheckPermissions());
+      },
+    );
+  }
+
+  @override
+  Future<void> close() {
+    _lifecycleListener?.dispose();
+    return super.close();
   }
 
   List<Permission> get _requiredPermissions {
@@ -107,9 +126,7 @@ class PermissionBloc extends Bloc<PermissionEvent, PermissionState> {
   ) async {
     try {
       final opened = await openAppSettings();
-      if (opened) {
-        add(CheckPermissions());
-      } else {
+      if (!opened) {
         emit(
           PermissionState.failure(Failure(err: "Không thể mở App Settings")),
         );
