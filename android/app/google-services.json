@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "165561437449",
+    "project_id": "eduviettel-72c3f",
+    "storage_bucket": "eduviettel-72c3f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:165561437449:android:0fa0b5634b3077c29a97d8",
+        "android_client_info": {
+          "package_name": "com.mvvtech.smartedu.app_smartedu_3220"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwhtIelf2ty0NP-w7Hgh7PUEeXZAMmG6U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -12,8 +12,8 @@ class ChangeEmailPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ChangeEmailMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ChangeEmailMobile(),
+          desktop: ChangeEmailMobile(),
         ),
       ),
     );

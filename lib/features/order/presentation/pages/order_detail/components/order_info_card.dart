@@ -41,7 +41,7 @@ class OrderInfoCard extends StatelessWidget {
                 value: DateFormat("HH:mm, dd/MM/yyyy").format(
                   DateTime.parse(
                     state.detailOrder!.createdAt ?? DateTime.now().toString(),
-                  ).toUtc(),
+                  ),
                 ),
                 iconColor: IconColors.iconBrandPrimary,
               ),

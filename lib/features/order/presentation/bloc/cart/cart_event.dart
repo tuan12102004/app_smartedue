@@ -11,6 +11,8 @@ sealed class CartEvent with _$CartEvent {
 
   const factory CartEvent.removeFromCart({required int index}) = RemoveFromCart;
 
+  const factory CartEvent.clearCart() = ClearCart;
+
   const factory CartEvent.updateCartItem({
     required int index,
     required ProductEntity product,

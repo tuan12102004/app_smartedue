@@ -12,8 +12,8 @@ class FaqPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: FaqMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: FaqMobile(),
+          desktop: FaqMobile(),
         ),
       ),
     );

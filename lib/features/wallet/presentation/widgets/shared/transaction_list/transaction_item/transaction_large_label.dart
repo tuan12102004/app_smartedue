@@ -21,8 +21,6 @@ class TransactionLargeLabel extends StatelessWidget {
         color: color,
         fontSize: 16.sp,
         fontWeight: fontWeight,
-        height: (21 / 16).sp,
-        letterSpacing: -0.31.sp,
       ),
     );
   }

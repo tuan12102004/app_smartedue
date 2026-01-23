@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:app_smartedu_3220/common/extensions/cus_gender_extention.dart';
-import 'package:app_smartedu_3220/common/extensions/cus_type_extension.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_multiple_dropdown.dart';
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
+import 'package:app_smartedu_3220/features/customer/presentation/widget/multi_select_field.dart';
 import 'package:app_smartedu_3220/features/school/domain/entities/school_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +22,6 @@ import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../common/blocs/paginator/paginator_bloc.dart';
 import '../../../../../../core/di/service_locator.dart';
 import '../../../../../../common/blocs/dialog_observer/dialog_observer_bloc.dart';
-import '../../../../../../common/enums/customer_type.dart';
 import '../../../../../../core/services/formatter_service.dart';
 import '../../../../../../core/usecase/usecase.dart';
 import '../../../../../../core/utils/util_methods.dart';
@@ -51,11 +53,14 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   final SelectBloc<int?> _wardBloc = SelectBloc<int?>();
   final SelectBloc<int?> _areaBloc = SelectBloc<int?>();
   final SelectBloc<int?> _schoolBloc = SelectBloc<int?>();
+  final SelectBloc<String?> _urlImgBloc = SelectBloc<String?>();
   late final PaginatorBloc<AreaEntity, NoParam> _areaPaginatorBloc =
       PaginatorBloc<AreaEntity, NoParam>();
   final SelectBloc<File> _avatarBloc = SelectBloc<File>();
-  final SelectBloc<String?> _customerTypeBloc = SelectBloc<String?>();
+  // final SelectBloc<int?> _customerCateBloc = SelectBloc<int?>();
+  final SelectBloc<List<int>> _customerCategoriesBloc = SelectBloc<List<int>>();
   bool _isLoadingDialogShown = false;
+  bool isEnabled = true;
 
   // ----- Controllers -----
   final _nameCon = TextEditingController();
@@ -68,14 +73,28 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   final _noteCon = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
+  String? _phoneBeingChecked;
 
   // ----- Pagination -----
   final int _limit = 10;
+
+  Timer? _phoneDebounceTimer;
+  String _lastCheckedPhone = '';
 
   @override
   void initState() {
     super.initState();
     _loadInitialData();
+    _customerBloc.add(FetchCustomerCategories());
+  }
+
+  void _checkPhoneExists(String phone) {
+    if (phone.isEmpty || phone.length != 10) return;
+
+    _phoneBeingChecked = phone;
+    _customerBloc.add(
+      CheckEmailPhone(email: null, phone: phone, type: "customer"),
+    );
   }
 
   void _loadInitialData() {
@@ -136,15 +155,19 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
 
   @override
   void dispose() {
+    _phoneDebounceTimer?.cancel();
+
     // Bloc
     _genderBloc.close();
     _cityBloc.close();
     _wardBloc.close();
     _areaBloc.close();
     _avatarBloc.close();
-    _customerTypeBloc.close();
+    // _customerCateBloc.close();
     _customerBloc.close();
     _schoolBloc.close();
+    _urlImgBloc.close();
+    _customerCategoriesBloc.close();
 
     // Controller
     _nameCon.dispose();
@@ -155,6 +178,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     _positionCon.dispose();
     _cusRequestCon.dispose();
     _noteCon.dispose();
+
     super.dispose();
   }
 
@@ -173,9 +197,11 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         BlocProvider.value(value: _wardBloc),
         BlocProvider.value(value: _areaBloc),
         BlocProvider.value(value: _avatarBloc),
-        BlocProvider.value(value: _customerTypeBloc),
+        // BlocProvider.value(value: _customerCateBloc),
         BlocProvider.value(value: _customerBloc),
         BlocProvider.value(value: _schoolBloc),
+        BlocProvider.value(value: _urlImgBloc),
+        BlocProvider.value(value: _customerCategoriesBloc),
       ],
       child: Scaffold(
         appBar: widget.isOrder
@@ -240,102 +266,197 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                       ),
                     ),
                   ),
-                  Center(child: AvatarAddNewCustomer(bloc: _avatarBloc)),
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        _buildInputField(
-                          'Họ và tên',
-                          _nameCon,
-                          hintTextStyle,
-                          TextInputType.name,
+                  BlocBuilder<SelectBloc<String?>, SelectState<String?>>(
+                    bloc: _urlImgBloc,
+                    builder: (context, state) {
+                      return Center(
+                        child: AvatarAddNewCustomer(
+                          bloc: _avatarBloc,
+                          urlImg: state.value,
                         ),
-                        _buildGenderDropdown(hintTextStyle),
-                        BirthdayField(controller: _birthDayCon),
-                        _buildInputField(
-                          'Email',
-                          _emailCon,
-                          hintTextStyle,
-                          TextInputType.emailAddress,
-                          validator: (v) {
-                            final regex = RegExp(r'^[\w.+-]+@gmail\.com$');
-                            return (v != null && regex.hasMatch(v))
-                                ? null
-                                : 'Email phải có định dạng hợp lệ';
-                          },
+                      );
+                    },
+                  ),
+                  BlocBuilder<CustomerBloc, CustomerState>(
+                    bloc: _customerBloc,
+                    builder: (context, state) {
+                      return Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            TitleAndContentCus(
+                              title: 'Số điện thoại',
+                              isRequired: true,
+                              input: CustomInputField(
+                                controller: _phoneCon,
+                                hintStyle: hintTextStyle,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FormatterService.phoneFormatter,
+                                ],
+                                hintText: 'Số điện thoại',
+                                validator: (val) {
+                                  if (val != null && val.length < 12) {
+                                    return 'Số điện thoại phải có 10 số';
+                                  }
+                                  return null;
+                                },
+                                onChanged: (value) {
+                                  final phone = value.trim().replaceAll(
+                                    ' ',
+                                    '',
+                                  );
+
+                                  _phoneDebounceTimer?.cancel();
+
+                                  if (phone.length == 10 &&
+                                      phone != _lastCheckedPhone) {
+                                    _phoneDebounceTimer = Timer(
+                                      const Duration(milliseconds: 500),
+                                      () {
+                                        _lastCheckedPhone = phone;
+                                        _checkPhoneExists(phone);
+                                      },
+                                    );
+                                  }
+
+                                  // Reset form nếu user xóa số điện thoại
+                                  if (phone.length < 10) {
+                                    _resetFormFields();
+                                  }
+                                },
+                                enabled: isEnabled,
+                              ),
+                            ),
+                            _buildInputField(
+                              'Họ và tên',
+                              _nameCon,
+                              hintTextStyle,
+                              TextInputType.name,
+                              isRequired: true,
+                            ),
+                            _buildGenderDropdown(hintTextStyle),
+                            BirthdayField(
+                              controller: _birthDayCon,
+                              isEnabled: isEnabled,
+                            ),
+                            _buildInputField(
+                              'Email',
+                              _emailCon,
+                              hintTextStyle,
+                              TextInputType.emailAddress,
+                              validator: (v) {
+                                final regex = RegExp(r'^[\w.+-]+@gmail\.com$');
+                                return (v != null && regex.hasMatch(v))
+                                    ? null
+                                    : 'Email phải có định dạng hợp lệ';
+                              },
+                              isRequired: true,
+                            ),
+                            // SelectField<int?>(
+                            //   title: 'Loại khách hàng',
+                            //   items: {
+                            //     for (final type in state.customerCategories)
+                            //       type.id: type.name ?? '',
+                            //   },
+                            //   hint: 'Loại khách hàng',
+                            //   bloc: _customerCateBloc,
+                            //   onChanged: (_) {},
+                            //   isRequired: true,
+                            //   isEnabled: isEnabled,
+                            // ),
+                            MultiSelectField<int>(
+                              title: 'Loại khách hàng',
+                              bloc: _customerCategoriesBloc,
+                              items: {
+                                for (final type in state.customerCategories)
+                                  type.id!: type.name ?? '',
+                              },
+                              hint: 'Chọn loại khách hàng',
+                              onChanged: (selectedIds) {
+                                // Xử lý khi thay đổi selection
+                                print('Đã chọn: $selectedIds');
+                              },
+                              isRequired: true,
+                              isEnabled: isEnabled,
+                              showSelectedCount: true,
+                            ),
+                            Divider(
+                              thickness: 0.5,
+                              color: BorderColors.borderSeparatorNonOpaque,
+                            ),
+                            SizedBox(height: 16.h),
+                            _buildProvinceDropdown(),
+                            _buildWardDropdown(),
+                            _buildAreaDropdown(),
+                            _buildInputField(
+                              'Mã đơn vị',
+                              _unitCodeCon,
+                              hintTextStyle,
+                              TextInputType.text,
+                              isRequired: true,
+                            ),
+                            _buildSchoolDropdown(),
+                            _buildInputField(
+                              'Chức vụ',
+                              _positionCon,
+                              hintTextStyle,
+                              TextInputType.text,
+                              isRequired: true,
+                            ),
+                            Divider(
+                              thickness: 0.5,
+                              color: BorderColors.borderSeparatorNonOpaque,
+                            ),
+                            SizedBox(height: 16.h),
+                            _buildMultilineField(
+                              'Yêu cầu khách hàng',
+                              _cusRequestCon,
+                              hintTextStyle,
+                            ),
+                            _buildMultilineField(
+                              'Ghi chú khách hàng',
+                              _noteCon,
+                              hintTextStyle,
+                            ),
+                            BlocBuilder<CustomerBloc, CustomerState>(
+                              builder: (context, state) {
+                                if (state.detailCustomer != null) {
+                                  if (widget.isOrder) {
+                                    return CustomAdaptiveButton(
+                                      text: 'Tiếp',
+                                      textColor: TextColors.textButtonPrimary,
+                                      width: 361.w,
+                                      onPressed: () => context.push(
+                                        "/order/new-order-step2",
+                                        extra: {
+                                          'idCustomer':
+                                              state.detailCustomer!.id,
+                                        },
+                                      ),
+                                    );
+                                  } else {
+                                    return CustomAdaptiveButton(
+                                      text: 'Trở về',
+                                      textColor: TextColors.textButtonPrimary,
+                                      width: 361.w,
+                                      onPressed: () => context.pop(),
+                                    );
+                                  }
+                                }
+                                return CustomAdaptiveButton(
+                                  text: 'Lưu',
+                                  textColor: TextColors.textButtonPrimary,
+                                  width: 361.w,
+                                  // height: 50.h,
+                                  onPressed: _onSavePressed,
+                                );
+                              },
+                            ),
+                          ],
                         ),
-                        TitleAndContentCus(
-                          title: 'Số điện thoại',
-                          input: CustomInputField(
-                            controller: _phoneCon,
-                            hintStyle: hintTextStyle,
-                            keyboardType: TextInputType.number,
-                            inputFormatters: [FormatterService.phoneFormatter],
-                            hintText: 'Số điện thoại',
-                            validator: (val) {
-                              if (val != null && val.length < 12) {
-                                return 'Số điện thoại phải có 10 số';
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                        SelectField<String?>(
-                          title: 'Loại khách hàng',
-                          items: {
-                            for (final type in CustomerType.values)
-                              type.value: type.label,
-                          },
-                          hint: 'Loại khách hàng',
-                          bloc: _customerTypeBloc,
-                          onChanged: (_) {},
-                        ),
-                        Divider(
-                          thickness: 0.5,
-                          color: BorderColors.borderSeparatorNonOpaque,
-                        ),
-                        SizedBox(height: 16.h),
-                        _buildProvinceDropdown(),
-                        _buildWardDropdown(),
-                        _buildAreaDropdown(),
-                        _buildInputField(
-                          'Mã đơn vị',
-                          _unitCodeCon,
-                          hintTextStyle,
-                          TextInputType.text,
-                        ),
-                        _buildSchoolDropdown(),
-                        _buildInputField(
-                          'Chức vụ',
-                          _positionCon,
-                          hintTextStyle,
-                          TextInputType.text,
-                        ),
-                        Divider(
-                          thickness: 0.5,
-                          color: BorderColors.borderSeparatorNonOpaque,
-                        ),
-                        SizedBox(height: 16.h),
-                        _buildMultilineField(
-                          'Yêu cầu khách hàng',
-                          _cusRequestCon,
-                          hintTextStyle,
-                        ),
-                        _buildMultilineField(
-                          'Ghi chú khách hàng',
-                          _noteCon,
-                          hintTextStyle,
-                        ),
-                        CustomAdaptiveButton(
-                          text: 'Lưu',
-                          textColor: TextColors.textButtonPrimary,
-                          width: 361.w,
-                          height: 50.h,
-                          onPressed: _onSavePressed,
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -353,6 +474,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     TextStyle hintStyle,
     TextInputType keyboardType, {
     String? Function(String?)? validator,
+    bool isRequired = false,
   }) {
     return TitleAndContentCus(
       title: title,
@@ -362,7 +484,9 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         hintStyle: hintStyle,
         keyboardType: keyboardType,
         validator: validator,
+        enabled: isEnabled,
       ),
+      isRequired: isRequired,
     );
   }
 
@@ -380,6 +504,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         keyboardType: TextInputType.multiline,
         maxLines: null,
         isIgnoreValidate: true,
+        enabled: isEnabled,
       ),
     );
   }
@@ -389,6 +514,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       builder: (context, state) {
         return TitleAndContentCus(
           title: 'Giới tính',
+          isRequired: true,
           input: CustomDropdown<int>(
             value: state.value,
             items: Gender.values.asMap().map(
@@ -402,6 +528,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
             ),
             onChanged: (val) =>
                 val != null ? _genderBloc.add(Select(value: val)) : null,
+            isEnabled: isEnabled,
           ),
         );
       },
@@ -421,6 +548,8 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
             _customerBloc.add(FetchWards(provinceId: val));
           }
         },
+        isRequired: true,
+        isEnabled: isEnabled,
       ),
     );
   }
@@ -438,6 +567,8 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
           hint: 'Phường',
           onChanged: (val) =>
               val != null ? _wardBloc.add(Select(value: val)) : null,
+          isRequired: true,
+          isEnabled: isEnabled,
         );
       },
     );
@@ -451,7 +582,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       bloc: _areaPaginatorBloc,
       builder: (context, state) {
         return TitleAndContentCus(
-          title: 'Khu Vực',
+          title: 'Khu vực',
           input: ScrollDropdown<AreaEntity>(
             bloc: _areaBloc,
             paginatorBloc: _areaPaginatorBloc,
@@ -459,7 +590,9 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
             idBuilder: (a) => a.id,
             labelBuilder: (a) => a.name ?? 'không có',
             hintText: 'Khu vực',
+            isEnabled: isEnabled,
           ),
+          isRequired: true,
         );
       },
     );
@@ -481,7 +614,9 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
             idBuilder: (s) => s.id,
             labelBuilder: (s) => s.name ?? 'không có',
             hintText: 'Trường học',
+            isEnabled: isEnabled,
           ),
+          isRequired: true,
         );
       },
     );
@@ -505,6 +640,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   }
 
   void _customerListener(BuildContext context, CustomerState state) {
+    // 1️⃣ Loading
     if (state.isLoading) {
       if (!_isLoadingDialogShown) {
         _isLoadingDialogShown = true;
@@ -516,6 +652,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       _isLoadingDialogShown = false;
       if (context.mounted) context.pop();
     }
+
     // 2️⃣ Lỗi
     if (state.failure != null) {
       if (context.mounted &&
@@ -531,8 +668,40 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       return;
     }
 
+    // 3️⃣ Xử lý khi tìm được customer theo phone (phải xử lý TRƯỚC emailPhoneStatus)
+    if (state.detailCustomer != null && _phoneBeingChecked != null) {
+      // Fill form với thông tin customer tìm được
+      _fillFormWithExistingCustomer(state.detailCustomer!);
+
+      // Hiện toast thông báo
+      showAppToast(
+        context,
+        des: 'Đã tìm thấy khách hàng',
+        type: ToastificationType.info,
+      );
+
+      _phoneBeingChecked = null;
+      return;
+    }
+
+    // 4️⃣ Xử lý kết quả check email/phone
     final status = state.emailPhoneStatus;
     if (status != null) {
+      // Trường hợp đang ở chế độ order và đang check phone từ onChanged
+      if (_phoneBeingChecked != null) {
+        if (status.phoneExists) {
+          // Phone tồn tại -> search customer để lấy thông tin
+          _customerBloc.add(SearchCustomerByPhone(phone: _phoneBeingChecked!));
+          // Không reset _phoneBeingChecked ở đây, để phần 3️⃣ xử lý
+        } else {
+          // Phone chưa tồn tại -> reset và cho phép người dùng nhập tiếp
+          _phoneBeingChecked = null;
+        }
+        _customerBloc.add(ResetEmailPhoneStatus());
+        return;
+      }
+
+      // Trường hợp bấm nút "Lưu" (không có _phoneBeingChecked)
       if (status.emailExists) {
         showAppToast(
           context,
@@ -543,51 +712,32 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         return;
       }
 
-      // Phone tồn tại
       if (status.phoneExists) {
-        showAppToast(
-          context,
-          des: 'Số điện thoại đã tồn tại',
-          type: ToastificationType.error,
-        );
+        // Nếu không phải chế độ order thì báo lỗi
+        if (!widget.isOrder) {
+          showAppToast(
+            context,
+            des: 'Số điện thoại đã tồn tại',
+            type: ToastificationType.error,
+          );
+        }
         _customerBloc.add(ResetEmailPhoneStatus());
         return;
       }
-      if (!status.emailExists &&
-          !status.phoneExists &&
-          !state.addCustomerSuccess) {
-        final birthday = DateFormat(
-          'yyyy-MM-dd',
-        ).format(DateFormat('dd/MM/yyyy').parse(_birthDayCon.text.trim()));
 
-        final genderValue = _genderBloc.state.value! + 1;
-        final cleanedPhone = _phoneCon.text.replaceAll(RegExp(r'\D'), '');
-
-        _customerBloc.add(
-          AddNewCustomer(
-            fullname: _nameCon.text.trim(),
-            birthday: birthday,
-            gender: genderValue,
-            phone: cleanedPhone.trim(),
-            email: _emailCon.text.trim(),
-            position: _positionCon.text.trim(),
-            notes: _noteCon.text.trim(),
-            customerRequirements: _cusRequestCon.text.trim(),
-            wardId: _wardBloc.state.value!,
-            provinceId: _cityBloc.state.value!,
-            areaId: _areaBloc.state.value!,
-            schoolId: _schoolBloc.state.value!,
-            avatar: _avatarBloc.state.value!,
-            customerType: _customerTypeBloc.state.value!,
-            unitCode: _unitCodeCon.text.trim(),
-          ),
-        );
+      // Email và phone đều không tồn tại -> tạo mới customer
+      if (!status.emailExists && !status.phoneExists) {
+        _createNewCustomer();
         _customerBloc.add(ResetEmailPhoneStatus());
       }
 
       return;
     }
-    if (state.addCustomerSuccess && context.mounted) {
+
+    // 5️⃣ Tạo customer thành công
+    if (state.addCustomerSuccess != null &&
+        state.addCustomerSuccess! &&
+        context.mounted) {
       showAppToast(
         context,
         des: 'Thêm khách hàng thành công',
@@ -604,6 +754,40 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     }
   }
 
+  void _createNewCustomer() {
+    String birthday = "";
+    if (_birthDayCon.text.trim().isNotEmpty) {
+      birthday = DateFormat(
+        'yyyy-MM-dd',
+      ).format(DateFormat('dd/MM/yyyy').parse(_birthDayCon.text.trim()));
+    }
+
+    final genderValue = _genderBloc.state.value! + 1;
+    final cleanedPhone = _phoneCon.text.replaceAll(RegExp(r'\D'), '');
+
+    final selectedCategories = _customerCategoriesBloc.state.value ?? [];
+
+    _customerBloc.add(
+      AddNewCustomer(
+        fullname: _nameCon.text.trim(),
+        birthday: birthday,
+        gender: genderValue,
+        phone: cleanedPhone.trim(),
+        email: _emailCon.text.trim(),
+        position: _positionCon.text.trim(),
+        notes: _noteCon.text.trim(),
+        customerRequirements: _cusRequestCon.text.trim(),
+        wardId: _wardBloc.state.value!,
+        provinceId: _cityBloc.state.value!,
+        areaId: _areaBloc.state.value!,
+        schoolId: _schoolBloc.state.value!,
+        avatar: _avatarBloc.state.value,
+        customerCategories: selectedCategories,
+        unitCode: _unitCodeCon.text.trim(),
+      ),
+    );
+  }
+
   bool _validateRequiredFields(BuildContext context) {
     final requiredBlocs = {
       'giới tính': _genderBloc.state.value,
@@ -611,8 +795,8 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       'khu vực': _areaBloc.state.value,
       'thành phố': _cityBloc.state.value,
       'phường/xã': _wardBloc.state.value,
-      'ảnh đại diện': _avatarBloc.state.value,
-      'loại khách hàng': _customerTypeBloc.state.value,
+      // 'ảnh đại diện': _avatarBloc.state.value,
+      'loại khách hàng': _customerCategoriesBloc.state.value,
     };
 
     for (final entry in requiredBlocs.entries) {
@@ -625,6 +809,99 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
         return false;
       }
     }
+
+    if (_customerCategoriesBloc.state.value == null ||
+        _customerCategoriesBloc.state.value!.isEmpty) {
+      showAppToast(
+        context,
+        des: 'Vui lòng chọn ít nhất một loại khách hàng',
+        type: ToastificationType.error,
+      );
+      return false;
+    }
+
     return true;
+  }
+
+  void _fillFormWithExistingCustomer(CustomerEntity customer) {
+    isEnabled = false;
+    _nameCon.text = customer.fullname ?? '';
+    _emailCon.text = customer.email ?? '';
+    _unitCodeCon.text = customer.unitCode ?? '';
+    _positionCon.text = customer.position ?? '';
+    _cusRequestCon.text = customer.customerRequirements ?? '';
+    _noteCon.text = customer.notes ?? '';
+
+    if (customer.phone != null && customer.phone!.isNotEmpty) {
+      _phoneCon.text = _formatPhone(customer.phone!);
+    }
+
+    if (customer.birthday != null && customer.birthday!.isNotEmpty) {
+      _birthDayCon.text = customer.birthday!;
+    }
+
+    if (customer.gender != null) {
+      _genderBloc.add(Select(value: customer.gender! - 1));
+    }
+
+    if (customer.customerCategoryEntity != null) {
+      _customerCategoriesBloc.add(
+        Select(
+          value: customer.customerCategoryEntity!
+              .map((item) => item.id ?? 0)
+              .toList(),
+        ),
+      );
+    }
+
+    if (customer.provinceId != null) {
+      _cityBloc.add(Select(value: customer.provinceId!));
+      _customerBloc.add(FetchWards(provinceId: customer.provinceId!));
+
+      if (customer.wardId != null) {
+        _wardBloc.add(Select(value: customer.wardId!));
+      }
+    }
+
+    if (customer.areaId != null) {
+      _areaBloc.add(Select(value: customer.areaId!));
+    }
+
+    if (customer.schoolId != null) {
+      _schoolBloc.add(Select(value: customer.schoolId!));
+    }
+
+    if (customer.avatar != null && customer.avatar!.isNotEmpty) {
+      _urlImgBloc.add(Select(value: customer.avatar!));
+    }
+  }
+
+  String _formatPhone(String phone) {
+    final cleanPhone = phone.replaceAll(RegExp(r'\D'), '');
+
+    if (cleanPhone.length == 10) {
+      return '${cleanPhone.substring(0, 4)} ${cleanPhone.substring(4, 7)} ${cleanPhone.substring(7)}';
+    }
+    return cleanPhone;
+  }
+
+  void _resetFormFields() {
+    // Chỉ reset các trường không phải là phone
+    _nameCon.clear();
+    _emailCon.clear();
+    _unitCodeCon.clear();
+    _birthDayCon.clear();
+    _positionCon.clear();
+    _cusRequestCon.clear();
+    _noteCon.clear();
+
+    // _genderBloc.add(const Select(value: null));
+    // _customerCateBloc.add(const Select(value: null));
+    _urlImgBloc.add(const Select(value: null));
+    // _avatarBloc.add(const Select(value: null));
+
+    // Reset customer detail trong bloc
+    _customerBloc.add(const ResetCustomerDetail());
+    _customerCategoriesBloc.add(const Select(value: []));
   }
 }

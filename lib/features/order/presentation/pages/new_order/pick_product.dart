@@ -12,8 +12,8 @@ class PickProductPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: PickProductMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: PickProductMobile(),
+          desktop: PickProductMobile(),
         ),
       ),
     );

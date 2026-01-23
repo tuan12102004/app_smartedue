@@ -54,6 +54,16 @@ class ListOrder extends StatelessWidget {
         return OrderStatus.submitted;
       case 'cancelled':
         return OrderStatus.cancelled;
+      case 'contract_completed':
+        return OrderStatus.contractCompleted;
+      case 'deploying':
+        return OrderStatus.deploying;
+      case 'deployment_completed':
+        return OrderStatus.deploymentCompleted;
+      case 'invoice_issued':
+        return OrderStatus.invoiceIssued;
+      case 'waiting_for_payment':
+        return OrderStatus.waitingForPayment;
       default:
         throw Exception('Unknown order status: $this');
     }

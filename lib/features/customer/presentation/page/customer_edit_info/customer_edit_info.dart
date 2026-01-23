@@ -16,8 +16,8 @@ class CustomerEditInfoPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: CustomerEditMobile(customer: customer),
-          tablet: const Placeholder(),
-          desktop: const Placeholder(),
+          tablet: CustomerEditMobile(customer: customer),
+          desktop: CustomerEditMobile(customer: customer),
         ),
       ),
     );

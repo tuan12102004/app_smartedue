@@ -12,8 +12,8 @@ class AboutUsPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: AboutUsMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: AboutUsMobile(),
+          desktop: AboutUsMobile(),
         ),
       ),
     );

@@ -5,4 +5,9 @@ enum OrderStatus {
   contacted,
   submitted,
   cancelled,
+  contractCompleted,
+  deploying,
+  deploymentCompleted,
+  invoiceIssued,
+  waitingForPayment
 }

@@ -11,8 +11,8 @@ class WithdrawRequestPage extends StatelessWidget {
     return UnfocusWidget(
       child: ResponsiveLayout(
         mobile: WithdrawRequestMobile(),
-        tablet: const Placeholder(),
-        desktop: const Placeholder(),
+        tablet: WithdrawRequestMobile(),
+        desktop: WithdrawRequestMobile(),
       ),
     );
   }

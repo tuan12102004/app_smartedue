@@ -27,8 +27,18 @@ class OtpPage extends StatelessWidget {
             onCompleted: onCompleted,
             useProfileBloc: useProfileBloc,
           ),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: OtpMobile(
+            email: email,
+            type: type,
+            onCompleted: onCompleted,
+            useProfileBloc: useProfileBloc,
+          ),
+          desktop: OtpMobile(
+            email: email,
+            type: type,
+            onCompleted: onCompleted,
+            useProfileBloc: useProfileBloc,
+          ),
         ),
       ),
     );

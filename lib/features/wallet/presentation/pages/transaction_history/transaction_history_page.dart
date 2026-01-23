@@ -11,8 +11,8 @@ class TransactionHistoryPage extends StatelessWidget {
     return UnfocusWidget(
       child: ResponsiveLayout(
         mobile: TransactionHistoryMobile(),
-        tablet: const Placeholder(),
-        desktop: const Placeholder(),
+        tablet: TransactionHistoryMobile(),
+        desktop: TransactionHistoryMobile(),
       ),
     );
   }

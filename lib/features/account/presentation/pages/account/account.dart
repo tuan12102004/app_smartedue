@@ -12,8 +12,8 @@ class AccountPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: AccountMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: AccountMobile(),
+          desktop: AccountMobile(),
         ),
       ),
     );

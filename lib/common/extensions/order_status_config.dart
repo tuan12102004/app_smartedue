@@ -17,6 +17,16 @@ extension OrderStatusConfig on OrderStatus {
         return BackgroundColors.backgroundInfoPrimary;
       case OrderStatus.cancelled:
         return BackgroundColors.backgroundErrorTertiary;
+      case OrderStatus.contractCompleted:
+        return BackgroundColors.backgroundBrandPrimary;
+      case OrderStatus.deploying:
+        return BackgroundColors.backgroundButtonPrimary;
+      case OrderStatus.deploymentCompleted:
+        return BackgroundColors.backgroundInfoSecondary;
+      case OrderStatus.invoiceIssued:
+        return BackgroundColors.backgroundWarningSecondary;
+      case OrderStatus.waitingForPayment:
+        return BackgroundColors.backgroundSubmitPrimary;
     }
   }
 
@@ -34,6 +44,16 @@ extension OrderStatusConfig on OrderStatus {
         return BackgroundColors.backgroundDefaultPrimary;
       case OrderStatus.cancelled:
         return IconColors.iconErrorPrimary;
+      case OrderStatus.contractCompleted:
+        return IconColors.iconButtonPrimary;
+      case OrderStatus.deploying:
+        return IconColors.iconButtonPrimary;
+      case OrderStatus.deploymentCompleted:
+        return IconColors.iconButtonPrimary;
+      case OrderStatus.invoiceIssued:
+        return IconColors.iconDefaultSecondary;
+      case OrderStatus.waitingForPayment:
+        return IconColors.iconButtonPrimary;
     }
   }
 
@@ -51,6 +71,16 @@ extension OrderStatusConfig on OrderStatus {
         return TextColors.textBrandOnbrand;
       case OrderStatus.cancelled:
         return TextColors.textErrorPrimary;
+      case OrderStatus.contractCompleted:
+        return IconColors.iconButtonPrimary;
+      case OrderStatus.deploying:
+        return IconColors.iconBrandOnbrand;
+      case OrderStatus.deploymentCompleted:
+        return IconColors.iconBrandOnbrand;
+      case OrderStatus.invoiceIssued:
+        return IconColors.iconDefaultSecondary;
+      case OrderStatus.waitingForPayment:
+        return IconColors.iconBrandOnbrand;
     }
   }
 
@@ -68,6 +98,16 @@ extension OrderStatusConfig on OrderStatus {
         return Icons.check_circle;
       case OrderStatus.cancelled:
         return Icons.cancel;
+      case OrderStatus.contractCompleted:
+        return Icons.assignment_turned_in_rounded;
+      case OrderStatus.deploying:
+        return Icons.list_rounded;
+      case OrderStatus.deploymentCompleted:
+        return Icons.playlist_add_check_rounded;
+      case OrderStatus.invoiceIssued:
+        return Icons.receipt_rounded;
+      case OrderStatus.waitingForPayment:
+        return Icons.paid;
     }
   }
 
@@ -85,6 +125,16 @@ extension OrderStatusConfig on OrderStatus {
         return 'Đã nộp hợp đồng';
       case OrderStatus.cancelled:
         return 'Đã hủy';
+      case OrderStatus.contractCompleted:
+        return 'Hoàn thiện hợp đồng';
+      case OrderStatus.deploying:
+        return 'Đang triển khai';
+      case OrderStatus.deploymentCompleted:
+        return 'Hoàn thành triển khai';
+      case OrderStatus.invoiceIssued:
+        return 'Xuất hóa đơn';
+      case OrderStatus.waitingForPayment:
+        return 'Chờ thanh toán';
     }
   }
 }

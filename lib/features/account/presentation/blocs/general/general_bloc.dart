@@ -40,11 +40,11 @@ class GeneralBloc extends Bloc<GeneralEvent, GeneralState> {
             setting.settingKey != null &&
             setting.settingKey!.contains("hotline"),
       );
-      final email = settings.firstWhere(
+      final sms = settings.firstWhere(
         (setting) =>
-            setting.settingKey != null && setting.settingKey!.contains("email"),
+            setting.settingKey != null && setting.settingKey!.contains("sms"),
       );
-      emit(state.copyWith(isLoading: false, email: email, hotline: phone));
+      emit(state.copyWith(isLoading: false, sms: sms, hotline: phone));
     });
   }
 

@@ -32,8 +32,6 @@ class ActionButton extends StatelessWidget {
                 color: TextColors.textDefaultPrimary,
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w400,
-                height: (20 / 15).sp,
-                letterSpacing: -0.45.sp,
               ),
             ),
           ],

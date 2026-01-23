@@ -1,4 +1,5 @@
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
@@ -124,9 +125,15 @@ class _PendingCommissionMobileState extends State<PendingCommissionMobile> {
               }
 
               return Scaffold(
-                appBar: WalletAppBar(
-                  label: 'Hoa hồng chờ xử lý',
-                  showTrailing: false,
+                appBar: CustomAppbar(
+                  visibleBottom: true,
+                  title: Text(
+                    'Hoa hồng chờ xử lý',
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
                 body: SafeArea(
                   child: ColoredBox(

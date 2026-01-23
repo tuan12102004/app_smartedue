@@ -1,7 +1,10 @@
+import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/common/enums/dio_method.dart';
 import 'package:app_smartedu_3220/common/enums/server_exception_type.dart';
 import 'package:app_smartedu_3220/core/errors/server_exception.dart';
 import 'package:app_smartedu_3220/core/network/app_interceptor.dart';
+import 'package:app_smartedu_3220/core/utils/navigator_key_service.dart';
+import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -52,6 +55,13 @@ class DioClient {
       }
     } on DioException catch (e) {
       final errType = e.type;
+      if (e.response != null && e.response!.statusCode == 401) {
+        final navigatorKey = NavigatorKeyService.instance.navigatorKey;
+        final context = navigatorKey.currentContext;
+        if (context != null) {
+          onLogout(context, type: DialogType.ok);
+        }
+      }
 
       if (errType == DioExceptionType.expiredToken) {
         // If token is expired

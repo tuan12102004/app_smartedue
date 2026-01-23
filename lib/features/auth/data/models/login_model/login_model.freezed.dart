@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LoginModel {
 
- String get accessToken; String get refreshToken;
+ String get accessToken; String get refreshToken; int get status;
 /// Create a copy of LoginModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $LoginModelCopyWith<LoginModel> get copyWith => _$LoginModelCopyWithImpl<LoginMo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accessToken,refreshToken);
+int get hashCode => Object.hash(runtimeType,accessToken,refreshToken,status);
 
 @override
 String toString() {
-  return 'LoginModel(accessToken: $accessToken, refreshToken: $refreshToken)';
+  return 'LoginModel(accessToken: $accessToken, refreshToken: $refreshToken, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $LoginModelCopyWith<$Res>  {
   factory $LoginModelCopyWith(LoginModel value, $Res Function(LoginModel) _then) = _$LoginModelCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, String refreshToken
+ String accessToken, String refreshToken, int status
 });
 
 
@@ -65,11 +65,12 @@ class _$LoginModelCopyWithImpl<$Res>
 
 /// Create a copy of LoginModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? refreshToken = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? refreshToken = null,Object? status = null,}) {
   return _then(_self.copyWith(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -151,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  int status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoginModel() when $default != null:
-return $default(_that.accessToken,_that.refreshToken);case _:
+return $default(_that.accessToken,_that.refreshToken,_that.status);case _:
   return orElse();
 
 }
@@ -172,10 +173,10 @@ return $default(_that.accessToken,_that.refreshToken);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  int status)  $default,) {final _that = this;
 switch (_that) {
 case _LoginModel():
-return $default(_that.accessToken,_that.refreshToken);}
+return $default(_that.accessToken,_that.refreshToken,_that.status);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -189,10 +190,10 @@ return $default(_that.accessToken,_that.refreshToken);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String refreshToken)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String refreshToken,  int status)?  $default,) {final _that = this;
 switch (_that) {
 case _LoginModel() when $default != null:
-return $default(_that.accessToken,_that.refreshToken);case _:
+return $default(_that.accessToken,_that.refreshToken,_that.status);case _:
   return null;
 
 }
@@ -204,11 +205,12 @@ return $default(_that.accessToken,_that.refreshToken);case _:
 @JsonSerializable()
 
 class _LoginModel implements LoginModel {
-  const _LoginModel({required this.accessToken, required this.refreshToken});
+  const _LoginModel({required this.accessToken, required this.refreshToken, required this.status});
   factory _LoginModel.fromJson(Map<String, dynamic> json) => _$LoginModelFromJson(json);
 
 @override final  String accessToken;
 @override final  String refreshToken;
+@override final  int status;
 
 /// Create a copy of LoginModel
 /// with the given fields replaced by the non-null parameter values.
@@ -223,16 +225,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accessToken,refreshToken);
+int get hashCode => Object.hash(runtimeType,accessToken,refreshToken,status);
 
 @override
 String toString() {
-  return 'LoginModel(accessToken: $accessToken, refreshToken: $refreshToken)';
+  return 'LoginModel(accessToken: $accessToken, refreshToken: $refreshToken, status: $status)';
 }
 
 
@@ -243,7 +245,7 @@ abstract mixin class _$LoginModelCopyWith<$Res> implements $LoginModelCopyWith<$
   factory _$LoginModelCopyWith(_LoginModel value, $Res Function(_LoginModel) _then) = __$LoginModelCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, String refreshToken
+ String accessToken, String refreshToken, int status
 });
 
 
@@ -260,11 +262,12 @@ class __$LoginModelCopyWithImpl<$Res>
 
 /// Create a copy of LoginModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? refreshToken = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? refreshToken = null,Object? status = null,}) {
   return _then(_LoginModel(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

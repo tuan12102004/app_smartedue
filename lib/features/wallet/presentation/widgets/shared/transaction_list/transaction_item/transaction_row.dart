@@ -7,11 +7,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class TransactionRow extends StatelessWidget {
   final bool withdraw;
   final double money;
+  final String status;
 
   const TransactionRow({
     super.key,
     required this.withdraw,
     required this.money,
+    required this.status,
   });
 
   @override
@@ -32,7 +34,9 @@ class TransactionRow extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: TransactionLargeLabel(
               label: '${withdraw ? '-' : '+'}${money.toThousand()} VND',
-              color: withdraw
+              color: status.contains('pending')
+                  ? TextColors.textWarningSecondary
+                  : withdraw
                   ? TextColors.textErrorPrimary
                   : TextColors.textSuccessPrimary,
               fontWeight: FontWeight.w600,

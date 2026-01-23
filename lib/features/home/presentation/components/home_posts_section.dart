@@ -46,8 +46,14 @@ class HomePostsSection extends StatelessWidget {
                 ),
               ],
             ),
-
-            GridViewPosts(postEntities: state.items),
+            state.items.isNotEmpty
+                ? GridViewPosts(postEntities: state.items)
+                : Center(
+                    child: Text(
+                      'Chưa có dữ liệu',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
           ],
         );
       },

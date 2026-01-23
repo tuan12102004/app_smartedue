@@ -15,6 +15,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<AddToCart>(_onAddToCart);
     on<RemoveFromCart>(_onRemoveFromCart);
     on<UpdateCartItem>(_onUpdateCartItem);
+    on<ClearCart>(_onClearCart);
   }
 
   void _onAddToCart(AddToCart event, Emitter<CartState> emit) {
@@ -64,5 +65,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       );
       emit(state.copyWith(items: items));
     }
+  }
+
+  void _onClearCart(ClearCart event, Emitter<CartState> emit) {
+    emit(state.copyWith(items: []));
   }
 }

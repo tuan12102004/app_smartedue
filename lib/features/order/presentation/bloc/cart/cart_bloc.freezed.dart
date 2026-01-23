@@ -312,12 +312,13 @@ extension CartEventPatterns on CartEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AddToCart value)?  addToCart,TResult Function( RemoveFromCart value)?  removeFromCart,TResult Function( UpdateCartItem value)?  updateCartItem,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AddToCart value)?  addToCart,TResult Function( RemoveFromCart value)?  removeFromCart,TResult Function( ClearCart value)?  clearCart,TResult Function( UpdateCartItem value)?  updateCartItem,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case AddToCart() when addToCart != null:
 return addToCart(_that);case RemoveFromCart() when removeFromCart != null:
-return removeFromCart(_that);case UpdateCartItem() when updateCartItem != null:
+return removeFromCart(_that);case ClearCart() when clearCart != null:
+return clearCart(_that);case UpdateCartItem() when updateCartItem != null:
 return updateCartItem(_that);case _:
   return orElse();
 
@@ -336,12 +337,13 @@ return updateCartItem(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AddToCart value)  addToCart,required TResult Function( RemoveFromCart value)  removeFromCart,required TResult Function( UpdateCartItem value)  updateCartItem,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AddToCart value)  addToCart,required TResult Function( RemoveFromCart value)  removeFromCart,required TResult Function( ClearCart value)  clearCart,required TResult Function( UpdateCartItem value)  updateCartItem,}){
 final _that = this;
 switch (_that) {
 case AddToCart():
 return addToCart(_that);case RemoveFromCart():
-return removeFromCart(_that);case UpdateCartItem():
+return removeFromCart(_that);case ClearCart():
+return clearCart(_that);case UpdateCartItem():
 return updateCartItem(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -356,12 +358,13 @@ return updateCartItem(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AddToCart value)?  addToCart,TResult? Function( RemoveFromCart value)?  removeFromCart,TResult? Function( UpdateCartItem value)?  updateCartItem,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AddToCart value)?  addToCart,TResult? Function( RemoveFromCart value)?  removeFromCart,TResult? Function( ClearCart value)?  clearCart,TResult? Function( UpdateCartItem value)?  updateCartItem,}){
 final _that = this;
 switch (_that) {
 case AddToCart() when addToCart != null:
 return addToCart(_that);case RemoveFromCart() when removeFromCart != null:
-return removeFromCart(_that);case UpdateCartItem() when updateCartItem != null:
+return removeFromCart(_that);case ClearCart() when clearCart != null:
+return clearCart(_that);case UpdateCartItem() when updateCartItem != null:
 return updateCartItem(_that);case _:
   return null;
 
@@ -379,11 +382,12 @@ return updateCartItem(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  addToCart,TResult Function( int index)?  removeFromCart,TResult Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  updateCartItem,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  addToCart,TResult Function( int index)?  removeFromCart,TResult Function()?  clearCart,TResult Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  updateCartItem,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AddToCart() when addToCart != null:
 return addToCart(_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);case RemoveFromCart() when removeFromCart != null:
-return removeFromCart(_that.index);case UpdateCartItem() when updateCartItem != null:
+return removeFromCart(_that.index);case ClearCart() when clearCart != null:
+return clearCart();case UpdateCartItem() when updateCartItem != null:
 return updateCartItem(_that.index,_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);case _:
   return orElse();
 
@@ -402,11 +406,12 @@ return updateCartItem(_that.index,_that.product,_that.selectedVariation,_that.ty
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)  addToCart,required TResult Function( int index)  removeFromCart,required TResult Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)  updateCartItem,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)  addToCart,required TResult Function( int index)  removeFromCart,required TResult Function()  clearCart,required TResult Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)  updateCartItem,}) {final _that = this;
 switch (_that) {
 case AddToCart():
 return addToCart(_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);case RemoveFromCart():
-return removeFromCart(_that.index);case UpdateCartItem():
+return removeFromCart(_that.index);case ClearCart():
+return clearCart();case UpdateCartItem():
 return updateCartItem(_that.index,_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -421,11 +426,12 @@ return updateCartItem(_that.index,_that.product,_that.selectedVariation,_that.ty
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  addToCart,TResult? Function( int index)?  removeFromCart,TResult? Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  updateCartItem,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  addToCart,TResult? Function( int index)?  removeFromCart,TResult? Function()?  clearCart,TResult? Function( int index,  ProductEntity product,  VariationEntity selectedVariation,  String typeAttributeName,  String choiceAttributeName)?  updateCartItem,}) {final _that = this;
 switch (_that) {
 case AddToCart() when addToCart != null:
 return addToCart(_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);case RemoveFromCart() when removeFromCart != null:
-return removeFromCart(_that.index);case UpdateCartItem() when updateCartItem != null:
+return removeFromCart(_that.index);case ClearCart() when clearCart != null:
+return clearCart();case UpdateCartItem() when updateCartItem != null:
 return updateCartItem(_that.index,_that.product,_that.selectedVariation,_that.typeAttributeName,_that.choiceAttributeName);case _:
   return null;
 
@@ -571,6 +577,38 @@ as int,
 
 
 }
+
+/// @nodoc
+
+
+class ClearCart implements CartEvent {
+  const ClearCart();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClearCart);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'CartEvent.clearCart()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

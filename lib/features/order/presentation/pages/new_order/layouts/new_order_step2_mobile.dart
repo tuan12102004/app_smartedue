@@ -88,6 +88,7 @@ class _NewOrderStep2MobileState extends State<NewOrderStep2Mobile> {
               if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
                 context.pop();
               }
+              _cartBloc.add(ClearCart());
               showAppToast(
                 context,
                 des: 'Đã thêm thành công',
@@ -248,6 +249,7 @@ class _NewOrderStep2MobileState extends State<NewOrderStep2Mobile> {
                       },
                       text: "Lưu đơn hàng",
                       width: double.infinity,
+                      padding: EdgeInsets.zero,
                       textColor: TextColors.textButtonPrimary,
                     ),
                   ),

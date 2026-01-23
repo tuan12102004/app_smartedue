@@ -27,4 +27,6 @@ sealed class AuthEvent with _$AuthEvent {
     required String password,
     required String passwordConfirm,
   }) = ForgotPass;
+
+  const factory AuthEvent.updateDeviceToken() = UpdateDeviceToken;
 }

@@ -13,8 +13,8 @@ class FaqDetailPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: FaqDetailMobile(id: id),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: FaqDetailMobile(id: id),
+          desktop: FaqDetailMobile(id: id),
         ),
       ),
     );

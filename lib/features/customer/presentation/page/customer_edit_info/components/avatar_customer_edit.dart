@@ -16,11 +16,7 @@ class AvatarCustomerEdit extends StatelessWidget {
   final SelectBloc<File?> bloc;
   final String? imageUrl;
 
-  const AvatarCustomerEdit({
-    super.key,
-    required this.bloc,
-    this.imageUrl,
-  });
+  const AvatarCustomerEdit({super.key, required this.bloc, this.imageUrl});
 
   Future<void> _pickImage(BuildContext context, ImageSource source) async {
     try {
@@ -38,35 +34,41 @@ class AvatarCustomerEdit extends StatelessWidget {
       }
       //  Ghi file vào temp folder
       final tempDir = await getTemporaryDirectory();
-      final fileName = '${DateTime.now().millisecondsSinceEpoch}_${basename(pickedFile.path)}';
+      final fileName =
+          '${DateTime.now().millisecondsSinceEpoch}_${basename(pickedFile.path)}';
       final tempFile = File('${tempDir.path}/$fileName');
       // Dùng saveTo (camera đôi khi cần) hoặc writeAsBytes
       await pickedFile.saveTo(tempFile.path);
       //  Retry nếu file chưa sẵn sàng
       int retries = 0;
-      while ((!tempFile.existsSync() || tempFile.lengthSync() == 0) && retries < 5) {
+      while ((!tempFile.existsSync() || tempFile.lengthSync() == 0) &&
+          retries < 5) {
         await Future.delayed(const Duration(milliseconds: 200));
         retries++;
       }
       if (!tempFile.existsSync() || tempFile.lengthSync() == 0) {
-        showAppToast(context,
-            des: 'Ảnh chưa sẵn sàng, thử lại',
-            type: ToastificationType.error);
+        showAppToast(
+          context,
+          des: 'Ảnh chưa sẵn sàng, thử lại',
+          type: ToastificationType.error,
+        );
         return;
       }
       //  Cập nhật bloc avatar
       bloc.add(Select(value: tempFile));
-
     } catch (e) {
-      showAppToast(context,
-          des: 'Không thể xử lý ảnh, thử lại',
-          type: ToastificationType.error);
+      showAppToast(
+        context,
+        des: 'Không thể xử lý ảnh, thử lại',
+        type: ToastificationType.error,
+      );
     }
   }
 
   void _showPickImageDialog(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      constraints: BoxConstraints(minWidth: double.infinity),
       backgroundColor: Colors.transparent,
       builder: (_) => CustomPickImageDialog(
         pickTextColor: Colors.white,
@@ -89,39 +91,29 @@ class AvatarCustomerEdit extends StatelessWidget {
       bloc: bloc,
       builder: (context, state) {
         Widget avatarWidget;
+        ImageProvider? imageProvider;
 
         if (state.value != null) {
-          // Ảnh đã chọn từ bloc
-          avatarWidget = Image.file(
-            state.value!,
-            width: 100.w,
-            height: 100.h,
-            fit: BoxFit.cover,
-          );
+          imageProvider = FileImage(state.value!);
         } else if (imageUrl != null && imageUrl!.isNotEmpty) {
-          // Ảnh URL cũ
-          avatarWidget = CustomCachedImage(
-            fit: BoxFit.cover,
-            height: 100.h,
-            width: 100.w,
-            imagePath: imageUrl!,
-          );
-        } else {
-          // Mặc định
-          avatarWidget = Container(
-            width: 100.w,
-            height: 100.h,
-            color: Colors.grey[300],
-            child: Icon(Icons.person, size: 40.w, color: Colors.white),
-          );
+          imageProvider = NetworkImage(imageUrl!);
         }
 
-        return Center(
-          child: SizedBox(
-            width: 100.w,
-            height: 100.h,
+        avatarWidget = CircleAvatar(
+          radius: 50.r,
+          backgroundColor: Colors.grey[300],
+          backgroundImage: imageProvider,
+          child: imageProvider == null
+              ? Icon(Icons.person, size: 40.w, color: Colors.white)
+              : null,
+        );
+
+        return SizedBox(
+          width: 100.w,
+          height: 100.h,
+          child: Center(
             child: Stack(
-              clipBehavior: Clip.none,
+              // clipBehavior: Clip.none,
               children: [
                 ClipOval(child: avatarWidget),
                 Positioned(
@@ -143,11 +135,7 @@ class AvatarCustomerEdit extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(
-                        Icons.edit,
-                        color: Colors.white,
-                        size: 18.w,
-                      ),
+                      child: Icon(Icons.edit, color: Colors.white, size: 18.w),
                     ),
                   ),
                 ),

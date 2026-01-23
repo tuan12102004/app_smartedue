@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GeneralState {
 
- bool get isLoading; SettingEntity? get hotline; SettingEntity? get email; SettingEntity? get aboutUs; SettingEntity? get policy; SupportEntity? get support; Failure? get failure;
+ bool get isLoading; SettingEntity? get hotline; SettingEntity? get sms; SettingEntity? get aboutUs; SettingEntity? get policy; SupportEntity? get support; Failure? get failure;
 /// Create a copy of GeneralState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $GeneralStateCopyWith<GeneralState> get copyWith => _$GeneralStateCopyWithImpl<G
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GeneralState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hotline, hotline) || other.hotline == hotline)&&(identical(other.email, email) || other.email == email)&&(identical(other.aboutUs, aboutUs) || other.aboutUs == aboutUs)&&(identical(other.policy, policy) || other.policy == policy)&&(identical(other.support, support) || other.support == support)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GeneralState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hotline, hotline) || other.hotline == hotline)&&(identical(other.sms, sms) || other.sms == sms)&&(identical(other.aboutUs, aboutUs) || other.aboutUs == aboutUs)&&(identical(other.policy, policy) || other.policy == policy)&&(identical(other.support, support) || other.support == support)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,hotline,email,aboutUs,policy,support,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,hotline,sms,aboutUs,policy,support,failure);
 
 @override
 String toString() {
-  return 'GeneralState(isLoading: $isLoading, hotline: $hotline, email: $email, aboutUs: $aboutUs, policy: $policy, support: $support, failure: $failure)';
+  return 'GeneralState(isLoading: $isLoading, hotline: $hotline, sms: $sms, aboutUs: $aboutUs, policy: $policy, support: $support, failure: $failure)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $GeneralStateCopyWith<$Res>  {
   factory $GeneralStateCopyWith(GeneralState value, $Res Function(GeneralState) _then) = _$GeneralStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, SettingEntity? hotline, SettingEntity? email, SettingEntity? aboutUs, SettingEntity? policy, SupportEntity? support, Failure? failure
+ bool isLoading, SettingEntity? hotline, SettingEntity? sms, SettingEntity? aboutUs, SettingEntity? policy, SupportEntity? support, Failure? failure
 });
 
 
@@ -62,11 +62,11 @@ class _$GeneralStateCopyWithImpl<$Res>
 
 /// Create a copy of GeneralState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? hotline = freezed,Object? email = freezed,Object? aboutUs = freezed,Object? policy = freezed,Object? support = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? hotline = freezed,Object? sms = freezed,Object? aboutUs = freezed,Object? policy = freezed,Object? support = freezed,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hotline: freezed == hotline ? _self.hotline : hotline // ignore: cast_nullable_to_non_nullable
-as SettingEntity?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as SettingEntity?,sms: freezed == sms ? _self.sms : sms // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,aboutUs: freezed == aboutUs ? _self.aboutUs : aboutUs // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,policy: freezed == policy ? _self.policy : policy // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable
@@ -153,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? email,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? sms,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GeneralState() when $default != null:
-return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.policy,_that.support,_that.failure);case _:
+return $default(_that.isLoading,_that.hotline,_that.sms,_that.aboutUs,_that.policy,_that.support,_that.failure);case _:
   return orElse();
 
 }
@@ -174,10 +174,10 @@ return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.po
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? email,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? sms,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _GeneralState():
-return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.policy,_that.support,_that.failure);}
+return $default(_that.isLoading,_that.hotline,_that.sms,_that.aboutUs,_that.policy,_that.support,_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -191,10 +191,10 @@ return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.po
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? email,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  SettingEntity? hotline,  SettingEntity? sms,  SettingEntity? aboutUs,  SettingEntity? policy,  SupportEntity? support,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _GeneralState() when $default != null:
-return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.policy,_that.support,_that.failure);case _:
+return $default(_that.isLoading,_that.hotline,_that.sms,_that.aboutUs,_that.policy,_that.support,_that.failure);case _:
   return null;
 
 }
@@ -206,12 +206,12 @@ return $default(_that.isLoading,_that.hotline,_that.email,_that.aboutUs,_that.po
 
 
 class _GeneralState implements GeneralState {
-  const _GeneralState({this.isLoading = false, this.hotline, this.email, this.aboutUs, this.policy, this.support, this.failure});
+  const _GeneralState({this.isLoading = false, this.hotline, this.sms, this.aboutUs, this.policy, this.support, this.failure});
   
 
 @override@JsonKey() final  bool isLoading;
 @override final  SettingEntity? hotline;
-@override final  SettingEntity? email;
+@override final  SettingEntity? sms;
 @override final  SettingEntity? aboutUs;
 @override final  SettingEntity? policy;
 @override final  SupportEntity? support;
@@ -227,16 +227,16 @@ _$GeneralStateCopyWith<_GeneralState> get copyWith => __$GeneralStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GeneralState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hotline, hotline) || other.hotline == hotline)&&(identical(other.email, email) || other.email == email)&&(identical(other.aboutUs, aboutUs) || other.aboutUs == aboutUs)&&(identical(other.policy, policy) || other.policy == policy)&&(identical(other.support, support) || other.support == support)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GeneralState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.hotline, hotline) || other.hotline == hotline)&&(identical(other.sms, sms) || other.sms == sms)&&(identical(other.aboutUs, aboutUs) || other.aboutUs == aboutUs)&&(identical(other.policy, policy) || other.policy == policy)&&(identical(other.support, support) || other.support == support)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,hotline,email,aboutUs,policy,support,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,hotline,sms,aboutUs,policy,support,failure);
 
 @override
 String toString() {
-  return 'GeneralState(isLoading: $isLoading, hotline: $hotline, email: $email, aboutUs: $aboutUs, policy: $policy, support: $support, failure: $failure)';
+  return 'GeneralState(isLoading: $isLoading, hotline: $hotline, sms: $sms, aboutUs: $aboutUs, policy: $policy, support: $support, failure: $failure)';
 }
 
 
@@ -247,7 +247,7 @@ abstract mixin class _$GeneralStateCopyWith<$Res> implements $GeneralStateCopyWi
   factory _$GeneralStateCopyWith(_GeneralState value, $Res Function(_GeneralState) _then) = __$GeneralStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, SettingEntity? hotline, SettingEntity? email, SettingEntity? aboutUs, SettingEntity? policy, SupportEntity? support, Failure? failure
+ bool isLoading, SettingEntity? hotline, SettingEntity? sms, SettingEntity? aboutUs, SettingEntity? policy, SupportEntity? support, Failure? failure
 });
 
 
@@ -264,11 +264,11 @@ class __$GeneralStateCopyWithImpl<$Res>
 
 /// Create a copy of GeneralState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? hotline = freezed,Object? email = freezed,Object? aboutUs = freezed,Object? policy = freezed,Object? support = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? hotline = freezed,Object? sms = freezed,Object? aboutUs = freezed,Object? policy = freezed,Object? support = freezed,Object? failure = freezed,}) {
   return _then(_GeneralState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hotline: freezed == hotline ? _self.hotline : hotline // ignore: cast_nullable_to_non_nullable
-as SettingEntity?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as SettingEntity?,sms: freezed == sms ? _self.sms : sms // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,aboutUs: freezed == aboutUs ? _self.aboutUs : aboutUs // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,policy: freezed == policy ? _self.policy : policy // ignore: cast_nullable_to_non_nullable
 as SettingEntity?,support: freezed == support ? _self.support : support // ignore: cast_nullable_to_non_nullable

@@ -11,7 +11,8 @@ class GetAllWardParam {
 
   GetAllWardParam({required this.provinceId});
 }
-@lazySingleton
+
+@injectable
 class GetAllWardUsecase implements Usecase<List<WardEntity>, GetAllWardParam> {
   final ProvinceAndWardRepository provinceAndWardRepository;
 

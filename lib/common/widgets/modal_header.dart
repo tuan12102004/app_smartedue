@@ -20,8 +20,6 @@ class ModalHeader extends StatelessWidget {
             color: TextColors.textDefaultPrimary,
             fontSize: 22.sp,
             fontWeight: FontWeight.w700,
-            height: (28 / 22).sp,
-            letterSpacing: -0.26.sp,
           ),
         ),
 

@@ -6,6 +6,7 @@ sealed class AuthState with _$AuthState {
     @Default(false) bool isLoading,
     @Default(false) bool emailExist,
     @Default(false) bool phoneExist,
+    @Default(false) bool updateTokenSuccess,
     String? accessToken,
     String? resultSignUp,
     String? resultForgotPass,

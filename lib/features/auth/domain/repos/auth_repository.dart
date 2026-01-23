@@ -38,4 +38,6 @@ abstract interface class AuthRepository {
     required String password,
     required String passwordConfirm,
   });
+
+  Future<Either<Failure, bool>> updateDeviceToken();
 }

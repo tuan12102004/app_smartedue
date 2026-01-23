@@ -1,6 +1,7 @@
 import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/extensions/string_extension.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/account/presentation/blocs/profile/profile_bloc.dart';
@@ -81,7 +82,17 @@ class _WithdrawMobileState extends State<WithdrawMobile> {
             return BlocBuilder<WalletBloc, WalletState>(
               builder: (context, walletState) {
                 return Scaffold(
-                  appBar: WalletAppBar(label: 'Rút tiền'),
+                  // appBar: WalletAppBar(label: 'Rút tiền'),
+                  appBar: CustomAppbar(
+                    visibleBottom: false,
+                    title: Text(
+                      'Rút tiền',
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                   body: SafeArea(
                     child: Padding(
                       padding: EdgeInsets.all(16.r),

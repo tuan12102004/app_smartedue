@@ -23,8 +23,6 @@ class TransactionDayHeader extends StatelessWidget {
         color: TextColors.textDefaultTertiary,
         fontSize: 13.sp,
         fontWeight: FontWeight.w600,
-        height: (18 / 13).sp,
-        letterSpacing: -0.08.sp,
       ),
     );
   }

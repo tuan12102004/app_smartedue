@@ -32,7 +32,7 @@ class HomeAppBar extends StatelessWidget {
               userName,
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
                 color: TextColors.textBrandPrimary,
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),

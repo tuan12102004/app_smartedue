@@ -16,6 +16,8 @@ class SelectField<T> extends StatelessWidget {
   final void Function(T value)? onChanged;
   final VoidCallback? onDropdownOpened; // thêm callback khi mở dropdown
   final ScrollController? scrollController;
+  final bool isRequired;
+  final bool isEnabled;
 
   const SelectField({
     super.key,
@@ -28,6 +30,8 @@ class SelectField<T> extends StatelessWidget {
     this.maxHeightDropdownSize = true,
     this.scrollController,
     this.onDropdownOpened,
+    this.isRequired = false,
+    this.isEnabled = false,
   });
 
   @override
@@ -44,10 +48,15 @@ class SelectField<T> extends StatelessWidget {
 
         return TitleAndContentCus(
           title: title,
-          input: CustomDropdown<T>( // dùng bản mới
+          isRequired: isRequired,
+          input: CustomDropdown<T>(
+            // dùng bản mới
             value: currentValue,
             paddingButton: EdgeInsets.only(
-              top: 11.h, bottom: 11.h, left: 16.w, right: 16.w,
+              top: 11.h,
+              bottom: 11.h,
+              left: 16.w,
+              right: 16.w,
             ),
             items: dropdownItems,
             maxHeightDropdown: maxHeightDropdownSize ? 270 : 135,
@@ -58,6 +67,7 @@ class SelectField<T> extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
             hintText: hint,
+            isEnabled: isEnabled,
             onChanged: (value) {
               if (value != null) {
                 bloc.add(Select(value: value));

@@ -1,4 +1,6 @@
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
@@ -7,6 +9,7 @@ import 'package:app_smartedu_3220/features/wallet/domain/usecase/get_list_transa
 import 'package:app_smartedu_3220/features/wallet/presentation/widgets/wallet_widget_module.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toastification/toastification.dart';
 
 class TransactionHistoryMobile extends StatefulWidget {
@@ -96,6 +99,7 @@ class _TransactionHistoryMobileState extends State<TransactionHistoryMobile> {
 
     await showModalBottomSheet(
       context: context,
+      constraints: BoxConstraints(minWidth: double.infinity),
       builder: (context) {
         return TransactionHistoryFilterModal(
           fromDateController: _fromDateController,
@@ -146,12 +150,32 @@ class _TransactionHistoryMobileState extends State<TransactionHistoryMobile> {
               }
 
               return Scaffold(
-                appBar: WalletAppBar(
-                  label: 'Lịch sử biến động',
-                  showLeading: true,
-                  showTrailing: true,
-                  showFilterAction: true,
-                  onFilterPressed: () async => _onFilterPressed(),
+                // appBar: WalletAppBar(
+                //   label: 'Lịch sử biến động',
+                //   showLeading: true,
+                //   showTrailing: true,
+                //   showFilterAction: true,
+                //   onFilterPressed: () async => _onFilterPressed(),
+                // ),
+                appBar: CustomAppbar(
+                  visibleBottom: true,
+                  title: Text(
+                    'Lịch sử biến động',
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  actions: [
+                    CustomAdaptiveTapEffect(
+                      onPressed: () async => await _onFilterPressed(),
+                      child: Icon(
+                        Icons.filter_list_rounded,
+                        color: IconColors.iconNavigationBarEnabled,
+                        size: 20.w,
+                      ),
+                    ),
+                  ],
                 ),
                 body: ColoredBox(
                   color: BackgroundColors.backgroundDefaultSecondary,

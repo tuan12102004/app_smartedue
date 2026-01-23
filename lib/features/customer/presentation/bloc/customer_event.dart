@@ -2,11 +2,19 @@ part of 'customer_bloc.dart';
 
 @freezed
 class CustomerEvent with _$CustomerEvent {
-
-  const factory CustomerEvent.fetchSchools({required int limit , required int page}) = FetchSchools;
+  const factory CustomerEvent.fetchSchools({
+    required int limit,
+    required int page,
+  }) = FetchSchools;
   const factory CustomerEvent.fetchProvinces() = FetchProvinces;
-  const factory CustomerEvent.fetchWards({required int provinceId}) = FetchWards;
-  const factory CustomerEvent.fetchAreas({required int limit , required int page}) = FetchAreas;
+  const factory CustomerEvent.fetchWards({required int provinceId}) =
+      FetchWards;
+  const factory CustomerEvent.fetchAreas({
+    required int limit,
+    required int page,
+  }) = FetchAreas;
+  const factory CustomerEvent.fetchCustomerCategories() =
+      FetchCustomerCategories;
   // Thêm khách hàng mới
   const factory CustomerEvent.addNewCustomer({
     required String fullname,
@@ -14,7 +22,7 @@ class CustomerEvent with _$CustomerEvent {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String unitCode,
     required int wardId,
     required int provinceId,
@@ -23,7 +31,7 @@ class CustomerEvent with _$CustomerEvent {
     required String position,
     required String notes,
     required String customerRequirements,
-    required File avatar,
+    required File? avatar,
   }) = AddNewCustomer;
 
   // Cập nhật khách hàng
@@ -35,7 +43,7 @@ class CustomerEvent with _$CustomerEvent {
     required String phone,
     required String email,
     required String customerTypeChange,
-    required String customerType,
+    required List<int> customerCategories,
     required int wardId,
     required int provinceId,
     required int schoolId,
@@ -45,18 +53,24 @@ class CustomerEvent with _$CustomerEvent {
     required String notes,
     required String customerRequirements,
     File? avatar,
-    String? oldAvatar,  }) = UpdateProfileCustomer;
+    String? oldAvatar,
+  }) = UpdateProfileCustomer;
   // Lấy chi tiết khách hàng
-  const factory CustomerEvent.getDetailCustomer({required int id}) = GetDetailCustomer;
+  const factory CustomerEvent.getDetailCustomer({required int id}) =
+      GetDetailCustomer;
 
   // Reset search
   const factory CustomerEvent.resetSearch() = ResetSearch;
-  const factory CustomerEvent.checkEmailPhone ({
+  const factory CustomerEvent.checkEmailPhone({
     required String? email,
     required String? phone,
     required String type,
-}) = CheckEmailPhone ;
+  }) = CheckEmailPhone;
 
   const factory CustomerEvent.resetEmailPhoneStatus() = ResetEmailPhoneStatus;
-}
 
+  const factory CustomerEvent.searchCustomerByPhone({required String phone}) =
+      SearchCustomerByPhone;
+
+  const factory CustomerEvent.resetCustomerDetail() = ResetCustomerDetail;
+}

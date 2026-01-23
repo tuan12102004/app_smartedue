@@ -13,8 +13,8 @@ class PostDetailPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: PostDetailMobile(id: id),
-          desktop: Placeholder(),
-          tablet: Placeholder(),
+          desktop: PostDetailMobile(id: id),
+          tablet: PostDetailMobile(id: id),
         ),
       ),
     );

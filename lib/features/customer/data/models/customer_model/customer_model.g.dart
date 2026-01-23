@@ -20,7 +20,11 @@ _CustomerModel _$CustomerModelFromJson(Map<String, dynamic> json) =>
       wardId: (json['ward_id'] as num?)?.toInt(),
       ward: json['ward'] as String?,
       customerType: json['address'] as String?,
-      customerTypeChange: json['customer_type'] as String?,
+      customerCategory: (json['customer_type'] as List<dynamic>?)
+          ?.map(
+            (e) => CustomerCategoryModel.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
       areaId: (json['area_id'] as num?)?.toInt(),
       unitCode: json['unit_code'] as String?,
       area: json['area'] as String?,
@@ -45,7 +49,7 @@ Map<String, dynamic> _$CustomerModelToJson(_CustomerModel instance) =>
       'ward_id': instance.wardId,
       'ward': instance.ward,
       'address': instance.customerType,
-      'customer_type': instance.customerTypeChange,
+      'customer_type': instance.customerCategory,
       'area_id': instance.areaId,
       'unit_code': instance.unitCode,
       'area': instance.area,

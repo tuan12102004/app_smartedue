@@ -16,35 +16,35 @@ class HomeProductsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final productFeatured = context.read<HomeBloc>().state.productFeatured;
 
-    return productFeatured != null && productFeatured.isNotEmpty
-        ? Column(
-            spacing: 12.h,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Sản phẩm',
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      fontSize: 17.sp,
-                      fontWeight: FontWeight.w600,
-                      color: TextColors.textDefaultPrimary,
-                    ),
-                  ),
-                  CustomAdaptiveTapEffect(
-                    onPressed: onSeeMore ?? () {},
-                    child: Text(
-                      'Xem thêm',
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w400,
-                        color: TextColors.textButtonPlain,
-                      ),
-                    ),
-                  ),
-                ],
+    return Column(
+      spacing: 12.h,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Sản phẩm',
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                fontSize: 17.sp,
+                fontWeight: FontWeight.w600,
+                color: TextColors.textDefaultPrimary,
               ),
-              PrototypeHeight(
+            ),
+            CustomAdaptiveTapEffect(
+              onPressed: onSeeMore ?? () {},
+              child: Text(
+                'Xem thêm',
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w400,
+                  color: TextColors.textButtonPlain,
+                ),
+              ),
+            ),
+          ],
+        ),
+        productFeatured != null && productFeatured.isNotEmpty
+            ? PrototypeHeight(
                 prototype: ProductCard(
                   urlImg:
                       'https://www.tigernix.com/wp-content/uploads/2023/04/Smart-Education-Vs-Traditional-Education-System-Which-Is-The-Best.jpg',
@@ -75,14 +75,14 @@ class HomeProductsSection extends StatelessWidget {
                   separatorBuilder: (context, index) => SizedBox(width: 20.w),
                   itemCount: productFeatured.length,
                 ),
+              )
+            : Center(
+                child: Text(
+                  'Chưa có dữ liệu',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
-            ],
-          )
-        : Center(
-            child: Text(
-              'Chưa có dữ liệu',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          );
+      ],
+    );
   }
 }

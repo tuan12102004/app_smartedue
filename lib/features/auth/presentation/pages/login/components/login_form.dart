@@ -1,7 +1,6 @@
 import 'package:app_smartedu_3220/common/widgets/custom_input_field.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_pass_field.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
-import 'package:app_smartedu_3220/core/services/formatter_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -31,20 +30,13 @@ class LoginForm extends StatelessWidget {
         spacing: 12.h,
         children: [
           CustomInputField(
-            hintText: "Số điện thoại",
-            keyboardType: TextInputType.phone,
+            hintText: "Email/Số điện thoại",
+            keyboardType: TextInputType.text,
             textInputAction: TextInputAction.next,
-            inputFormatters: [FormatterService.phoneFormatter],
             controller: phoneCon,
             focusNode: phoneNode,
             onEditingComplete: () =>
                 FocusScope.of(context).requestFocus(passNode),
-            validator: (val) {
-              if (val != null && val.length < 12) {
-                return 'Số điện thoại phải có 10 số';
-              }
-              return null;
-            },
           ),
           CustomPassField(
             paswordNode: passNode,

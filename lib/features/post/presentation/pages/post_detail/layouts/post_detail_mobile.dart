@@ -62,12 +62,15 @@ class PostDetailMobile extends StatelessWidget {
                   if (state.detailPost != null) {
                     return Column(
                       spacing: 16.h,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(6.r),
-                          child: CustomCachedImage(
-                            imagePath: getNetworkImage(
-                              endPoint: state.detailPost!.image ?? "",
+                        Center(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(6.r),
+                            child: CustomCachedImage(
+                              imagePath: getNetworkImage(
+                                endPoint: state.detailPost!.image ?? "",
+                              ),
                             ),
                           ),
                         ),

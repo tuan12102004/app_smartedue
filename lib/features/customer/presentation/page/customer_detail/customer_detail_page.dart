@@ -11,12 +11,13 @@ class CustomerDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: UnfocusWidget(
-            child: ResponsiveLayout(
-              mobile:  CustomerDetailMobile(customerId: detail.id ?? 0,),
-              tablet:  const Placeholder(),
-              desktop:  const Placeholder(),
-            ))
+      body: UnfocusWidget(
+        child: ResponsiveLayout(
+          mobile: CustomerDetailMobile(customerId: detail.id ?? 0),
+          tablet: CustomerDetailMobile(customerId: detail.id ?? 0),
+          desktop: CustomerDetailMobile(customerId: detail.id ?? 0),
+        ),
+      ),
     );
   }
 }

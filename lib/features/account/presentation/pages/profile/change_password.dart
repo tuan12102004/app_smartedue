@@ -12,8 +12,8 @@ class ChangePasswordPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ChangePasswordMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ChangePasswordMobile(),
+          desktop: ChangePasswordMobile(),
         ),
       ),
     );

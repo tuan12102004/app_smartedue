@@ -8,9 +8,12 @@ import 'package:app_smartedu_3220/features/address/domain/usecase/get_all_provin
 import 'package:app_smartedu_3220/features/address/domain/usecase/get_all_ward_usecase.dart';
 import 'package:app_smartedu_3220/features/area/domain/etities/area_entity.dart';
 import 'package:app_smartedu_3220/features/area/domain/usecase/get_all_area_usecase.dart';
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_category_entity.dart';
 import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
 import 'package:app_smartedu_3220/features/customer/domain/usecase/add_new_customer_usecase.dart';
+import 'package:app_smartedu_3220/features/customer/domain/usecase/get_customer_categories_usecase.dart';
 import 'package:app_smartedu_3220/features/customer/domain/usecase/get_detail_customer_usecase.dart';
+import 'package:app_smartedu_3220/features/customer/domain/usecase/search_customer_usecase.dart';
 import 'package:app_smartedu_3220/features/customer/domain/usecase/update_profile_customer_usecase.dart';
 import 'package:app_smartedu_3220/features/school/domain/entities/school_entity.dart';
 import 'package:app_smartedu_3220/features/school/domain/usecase/get_all_school_usecase.dart';
@@ -37,6 +40,8 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
   final GetDetailCustomerUsecase getDetailCustomerUsecase;
   final UpdateProfileCustomerUsecase updateProfileCustomerUsecase;
   final CheckEmailPhoneUseCase checkEmailPhoneUseCase;
+  final SearchCustomerUsecase searchCustomerUsecase;
+  final GetCustomerCategoriesUsecase getCustomerCategoriesUsecase;
 
   CustomerBloc({
     required this.getAllSchoolUsecase,
@@ -47,18 +52,25 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     required this.getDetailCustomerUsecase,
     required this.updateProfileCustomerUsecase,
     required this.checkEmailPhoneUseCase,
+    required this.searchCustomerUsecase,
+    required this.getCustomerCategoriesUsecase,
   }) : super(const CustomerState()) {
     on<FetchSchools>(_onFetchSchools);
     on<FetchProvinces>(_onFetchProvinces);
     on<FetchWards>(_onFetchWards);
     on<FetchAreas>(_onFetchAreas);
+    on<FetchCustomerCategories>(_onFetchCustomerCategories);
     on<AddNewCustomer>(_onAddNewCustomer);
     on<GetDetailCustomer>(_onGetDetailCustomer);
     on<UpdateProfileCustomer>(_onUpdateProfileCustomer);
     on<ResetSearch>(_onResetSearch);
     on<CheckEmailPhone>(_onCheckEmailPhone);
+    on<SearchCustomerByPhone>(_onSearchCustomerByPhone);
     on<ResetEmailPhoneStatus>((event, emit) {
       emit(state.copyWith(emailPhoneStatus: null));
+    });
+    on<ResetCustomerDetail>((event, emit) {
+      emit(state.copyWith(detailCustomer: null));
     });
   }
   void _onFetchSchools(FetchSchools event, Emitter<CustomerState> emit) async {
@@ -119,6 +131,26 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     }
   }
 
+  void _onFetchCustomerCategories(
+    FetchCustomerCategories event,
+    Emitter<CustomerState> emit,
+  ) async {
+    try {
+      final result = await getCustomerCategoriesUsecase.call(NoParam());
+      result.fold(
+        (failure) => emit(state.copyWith(failure: failure, isLoading: false)),
+        (customerCategories) => emit(
+          state.copyWith(
+            customerCategories: customerCategories,
+            isLoading: false,
+          ),
+        ),
+      );
+    } catch (e) {
+      print('❌❌❌ $e');
+    }
+  }
+
   void _onAddNewCustomer(
     AddNewCustomer event,
     Emitter<CustomerState> emit,
@@ -133,7 +165,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
           gender: event.gender,
           phone: event.phone,
           email: event.email,
-          customerType: event.customerType,
+          customerCategories: event.customerCategories,
           wardId: event.wardId,
           schoolId: event.schoolId,
           provinceId: event.provinceId,
@@ -200,7 +232,7 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
         phone: event.phone,
         email: event.email,
         schoolId: event.schoolId,
-        customerType: event.customerType,
+        customerCategories: event.customerCategories,
         wardId: event.wardId,
         provinceId: event.provinceId,
         areaId: event.areaId,
@@ -280,13 +312,11 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
     CheckEmailPhone event,
     Emitter<CustomerState> emit,
   ) async {
-    emit(
-      state.copyWith(addCustomerSuccess: false, updateCustomerSuccess: false),
-    );
+    emit(state.copyWith(updateCustomerSuccess: false));
     final result = await checkEmailPhoneUseCase.call(
       CheckEmailPhoneParams(
         email: event.email,
-        phone: event.phone,
+        phone: event.phone?.replaceAll(" ", ""),
         type: event.type,
       ),
     );
@@ -298,6 +328,21 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
       (emailPhoneStatus) {
         emit(state.copyWith(emailPhoneStatus: emailPhoneStatus));
       },
+    );
+  }
+
+  void _onSearchCustomerByPhone(
+    SearchCustomerByPhone event,
+    Emitter<CustomerState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, detailCustomer: null));
+
+    final result = await searchCustomerUsecase.call(event.phone);
+    result.fold(
+      (failure) => emit(state.copyWith(failure: failure, isLoading: false)),
+      (detailCustomer) => emit(
+        state.copyWith(detailCustomer: detailCustomer, isLoading: false),
+      ),
     );
   }
 }

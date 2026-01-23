@@ -8,12 +8,15 @@ class ApiUrls {
   static const String verifyOtp = '/auth/verification-otp';
   static const String signUp = '/staffs/register';
   static const String forgotPass = '/auth/update-password';
+  static const String updateDeviceToken = '/auth/update-device-token';
 
   // Customer
   static const String addNewCustomer = '/customers/register';
   static const String updateProfileCustomer = '/customers/update-profile';
   static const String getAllCustomer = '/customers';
   static const String getDetailCustomer = '/customers';
+  static const String searchCustomer = '/customers/search';
+  static const String customerCategories = '/customer_categories';
 
   // Address
   static const String getAllProvinces = '/address/provinces';
@@ -25,10 +28,8 @@ class ApiUrls {
   // Address
   static const String getAllSchool = '/schools';
 
-
   // Area
   static const String getAllArea = '/areas';
-  
 
   // Home
   static const String sliders = '/sliders';

@@ -6,8 +6,7 @@ final sl = GetIt.instance;
 
 @InjectableInit()
 Future<void> configureDependencies() async => sl.init();
-void registerExtraDependencies() {
-}// Reset DI
+void registerExtraDependencies() {} // Reset DI
 Future<void> resetDi() async {
   await sl.reset();
   await configureDependencies();

@@ -11,9 +11,10 @@ class CustomerPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: const CustomerMobile(),
-          tablet: const Placeholder(),
-          desktop: const Placeholder(),
-        ))
+          tablet: const CustomerMobile(),
+          desktop: const CustomerMobile(),
+        ),
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../blocs/select/select_bloc.dart';
 import 'custom_adaptive_tap_effect.dart';
@@ -48,6 +49,7 @@ class CustomPassField extends StatelessWidget {
               child: Icon(
                 obscureText ? Icons.visibility : Icons.visibility_off,
                 color: const Color(0x4C3C3C43),
+                size: 22.w,
               ),
             ),
           );

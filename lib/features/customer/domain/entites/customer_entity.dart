@@ -1,3 +1,5 @@
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_category_entity.dart';
+
 class CustomerEntity {
   final int? id;
   final String? avatar;
@@ -6,7 +8,8 @@ class CustomerEntity {
   final String? email;
   final String? phone;
   final String? customerType;
-  final String? customerTypeChange;
+  final int? customerTypeChange;
+  final List<CustomerCategoryEntity>? customerCategoryEntity;
   final int? provinceId;
   final String? province;
   final int? gender;
@@ -29,6 +32,7 @@ class CustomerEntity {
     this.gender,
     this.birthday,
     this.customerTypeChange,
+    this.customerCategoryEntity,
     this.email,
     this.phone,
     this.customerType,

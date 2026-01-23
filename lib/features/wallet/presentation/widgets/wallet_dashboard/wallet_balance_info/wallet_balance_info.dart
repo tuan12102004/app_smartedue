@@ -28,29 +28,30 @@ class WalletBalanceInfo extends StatelessWidget {
         padding: EdgeInsets.all(12.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 24.h,
           children: [
-            Text(
-              'Số dư có thể rút',
-              style: TextTheme.of(context).displaySmall!.copyWith(
-                color: TextColors.textDefaultSecondary,
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w400,
-                height: (18 / 13).sp,
-                letterSpacing: -0.08.sp,
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2.h,
+              children: [
+                Text(
+                  'Số dư có thể rút',
+                  style: TextTheme.of(context).displaySmall!.copyWith(
+                    color: TextColors.textDefaultSecondary,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                Text(
+                  '${availableBalance.toThousand()} VND',
+                  style: TextTheme.of(context).displaySmall!.copyWith(
+                    color: TextColors.textDefaultPrimary,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
-            Text(
-              '${availableBalance.toThousand()} VND',
-              style: TextTheme.of(context).displaySmall!.copyWith(
-                color: TextColors.textDefaultPrimary,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w600,
-                height: (25 / 20).sp,
-                letterSpacing: -0.45.sp,
-              ),
-            ),
-
-            SizedBox(height: 24.h),
 
             PendingCommissionInfo(pendingCommission: pendingCommission),
           ],

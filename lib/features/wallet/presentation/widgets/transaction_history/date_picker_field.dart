@@ -28,8 +28,6 @@ class DatePickerField extends StatelessWidget {
               color: TextColors.textDefaultPrimary,
               fontSize: 15.sp,
               fontWeight: FontWeight.w400,
-              height: (20 / 15).sp,
-              letterSpacing: -0.23.sp,
             ),
           ),
         ),
@@ -38,7 +36,7 @@ class DatePickerField extends StatelessWidget {
 
         GestureDetector(
           onTap: () async {
-            final result = await pickDate(context);
+            final result = await pickDate(context: context);
             if (result != null) {
               controller.text = intl.DateFormat('yyyy-MM-dd').format(result);
             }
@@ -56,15 +54,11 @@ class DatePickerField extends StatelessWidget {
               color: TextColors.textDefaultTertiary,
               fontSize: 17.sp,
               fontWeight: FontWeight.w400,
-              height: (22 / 17).sp,
-              letterSpacing: -0.43.sp,
             ),
             style: TextTheme.of(context).labelSmall!.copyWith(
               color: TextColors.textDefaultPrimary,
               fontSize: 17.sp,
               fontWeight: FontWeight.w400,
-              height: (22 / 17).sp,
-              letterSpacing: -0.43.sp,
             ),
             suffixIcon: Icon(
               Icons.edit_calendar,

@@ -13,8 +13,8 @@ class NewOrderStep2Page extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: NewOrderStep2Mobile(idCustomer: idCustomer),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: NewOrderStep2Mobile(idCustomer: idCustomer),
+          desktop: NewOrderStep2Mobile(idCustomer: idCustomer),
         ),
       ),
     );

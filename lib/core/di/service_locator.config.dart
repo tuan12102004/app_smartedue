@@ -15,8 +15,6 @@ import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_b
     as _i705;
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart'
     as _i602;
-import 'package:app_smartedu_3220/common/blocs/permission/permission_bloc.dart'
-    as _i561;
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart'
     as _i326;
 import 'package:app_smartedu_3220/common/entities/catalog/catalog_entity.dart'
@@ -92,6 +90,8 @@ import 'package:app_smartedu_3220/features/auth/domain/usecase/send_otp_usecase.
     as _i390;
 import 'package:app_smartedu_3220/features/auth/domain/usecase/sign_up_usecase.dart'
     as _i853;
+import 'package:app_smartedu_3220/features/auth/domain/usecase/update_device_token_usecase.dart'
+    as _i564;
 import 'package:app_smartedu_3220/features/auth/domain/usecase/verify_otp_usecase.dart'
     as _i1067;
 import 'package:app_smartedu_3220/features/auth/presentation/blocs/auth/auth_bloc.dart'
@@ -110,10 +110,14 @@ import 'package:app_smartedu_3220/features/customer/domain/usecase/add_new_custo
     as _i986;
 import 'package:app_smartedu_3220/features/customer/domain/usecase/check_email_phone_usecase.dart'
     as _i545;
+import 'package:app_smartedu_3220/features/customer/domain/usecase/get_customer_categories_usecase.dart'
+    as _i342;
 import 'package:app_smartedu_3220/features/customer/domain/usecase/get_detail_customer_usecase.dart'
     as _i452;
 import 'package:app_smartedu_3220/features/customer/domain/usecase/search_and_get_all_customer_usecase.dart'
     as _i157;
+import 'package:app_smartedu_3220/features/customer/domain/usecase/search_customer_usecase.dart'
+    as _i560;
 import 'package:app_smartedu_3220/features/customer/domain/usecase/update_profile_customer_usecase.dart'
     as _i569;
 import 'package:app_smartedu_3220/features/customer/presentation/bloc/customer_bloc.dart'
@@ -239,7 +243,6 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
     gh.factory<_i802.CountDownBloc>(() => _i802.CountDownBloc());
-    gh.factory<_i561.PermissionBloc>(() => _i561.PermissionBloc());
     gh.factory<_i326.SelectBloc<dynamic>>(() => _i326.SelectBloc<dynamic>());
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => registerModule.prefs,
@@ -371,6 +374,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i853.SignUpUsecase>(
       () => _i853.SignUpUsecase(authRepository: gh<_i120.AuthRepository>()),
     );
+    gh.factory<_i564.UpdateDeviceTokenUsecase>(
+      () => _i564.UpdateDeviceTokenUsecase(
+        authRepository: gh<_i120.AuthRepository>(),
+      ),
+    );
     gh.factory<_i1067.VerifyOtpUsecase>(
       () => _i1067.VerifyOtpUsecase(authRepository: gh<_i120.AuthRepository>()),
     );
@@ -462,6 +470,15 @@ extension GetItInjectableX on _i174.GetIt {
         orderRepository: gh<_i797.OrderRepository>(),
       ),
     );
+    gh.factory<_i386.AuthBloc>(
+      () => _i386.AuthBloc(
+        loginUsecase: gh<_i291.LoginUsecase>(),
+        checkEmailPhoneExistUsecase: gh<_i64.CheckEmailPhoneExistUsecase>(),
+        signUpUsecase: gh<_i853.SignUpUsecase>(),
+        forgotPassUsecase: gh<_i771.ForgotPassUsecase>(),
+        updateDeviceTokenUsecase: gh<_i564.UpdateDeviceTokenUsecase>(),
+      ),
+    );
     gh.factory<_i93.GetAllCatalogUsecase>(
       () => _i93.GetAllCatalogUsecase(
         productRepository: gh<_i691.ProductRepository>(),
@@ -482,12 +499,12 @@ extension GetItInjectableX on _i174.GetIt {
         generalRemoteDatasource: gh<_i617.GeneralRemoteDatasource>(),
       ),
     );
-    gh.lazySingleton<_i420.GetAllProvinceUsecase>(
+    gh.factory<_i420.GetAllProvinceUsecase>(
       () => _i420.GetAllProvinceUsecase(
         provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
       ),
     );
-    gh.lazySingleton<_i157.GetAllWardUsecase>(
+    gh.factory<_i157.GetAllWardUsecase>(
       () => _i157.GetAllWardUsecase(
         provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
       ),
@@ -517,14 +534,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i457.PostBloc>(
       () => _i457.PostBloc(
         getDetailPostUsecase: gh<_i312.GetDetailPostUsecase>(),
-      ),
-    );
-    gh.factory<_i386.AuthBloc>(
-      () => _i386.AuthBloc(
-        loginUsecase: gh<_i291.LoginUsecase>(),
-        checkEmailPhoneExistUsecase: gh<_i64.CheckEmailPhoneExistUsecase>(),
-        signUpUsecase: gh<_i853.SignUpUsecase>(),
-        forgotPassUsecase: gh<_i771.ForgotPassUsecase>(),
       ),
     );
     gh.factory<_i343.GetAllBanksUsecase>(
@@ -580,6 +589,11 @@ extension GetItInjectableX on _i174.GetIt {
         customerRepository: gh<_i83.CustomerRepository>(),
       ),
     );
+    gh.factory<_i342.GetCustomerCategoriesUsecase>(
+      () => _i342.GetCustomerCategoriesUsecase(
+        customerRepository: gh<_i83.CustomerRepository>(),
+      ),
+    );
     gh.factory<_i452.GetDetailCustomerUsecase>(
       () => _i452.GetDetailCustomerUsecase(
         customerRepository: gh<_i83.CustomerRepository>(),
@@ -587,6 +601,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i157.SearchAndGetAllCustomerUsecase>(
       () => _i157.SearchAndGetAllCustomerUsecase(
+        customerRepository: gh<_i83.CustomerRepository>(),
+      ),
+    );
+    gh.factory<_i560.SearchCustomerUsecase>(
+      () => _i560.SearchCustomerUsecase(
         customerRepository: gh<_i83.CustomerRepository>(),
       ),
     );
@@ -614,18 +633,6 @@ extension GetItInjectableX on _i174.GetIt {
         updateUserUsecase: gh<_i700.UpdateUserUsecase>(),
       ),
     );
-    gh.factory<_i841.CustomerBloc>(
-      () => _i841.CustomerBloc(
-        getAllSchoolUsecase: gh<_i234.GetAllSchoolUsecase>(),
-        getAllWardUsecase: gh<_i157.GetAllWardUsecase>(),
-        getAllProvinceUsecase: gh<_i420.GetAllProvinceUsecase>(),
-        addNewCustomerUsecase: gh<_i986.AddNewCustomerUsecase>(),
-        getAllAreaUsecase: gh<_i366.GetAllAreaUsecase>(),
-        getDetailCustomerUsecase: gh<_i452.GetDetailCustomerUsecase>(),
-        updateProfileCustomerUsecase: gh<_i569.UpdateProfileCustomerUsecase>(),
-        checkEmailPhoneUseCase: gh<_i545.CheckEmailPhoneUseCase>(),
-      ),
-    );
     gh.factory<_i1034.OrderBloc>(
       () => _i1034.OrderBloc(
         getOrderDetailUsecase: gh<_i1012.GetOrderDetailUsecase>(),
@@ -636,6 +643,20 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i430.GeneralBloc(
         getSettingGeneralUsecase: gh<_i581.GetSettingGeneralUsecase>(),
         getSupportDetailUsecase: gh<_i222.GetSupportDetailUsecase>(),
+      ),
+    );
+    gh.factory<_i841.CustomerBloc>(
+      () => _i841.CustomerBloc(
+        getAllSchoolUsecase: gh<_i234.GetAllSchoolUsecase>(),
+        getAllWardUsecase: gh<_i157.GetAllWardUsecase>(),
+        getAllProvinceUsecase: gh<_i420.GetAllProvinceUsecase>(),
+        addNewCustomerUsecase: gh<_i986.AddNewCustomerUsecase>(),
+        getAllAreaUsecase: gh<_i366.GetAllAreaUsecase>(),
+        getDetailCustomerUsecase: gh<_i452.GetDetailCustomerUsecase>(),
+        updateProfileCustomerUsecase: gh<_i569.UpdateProfileCustomerUsecase>(),
+        checkEmailPhoneUseCase: gh<_i545.CheckEmailPhoneUseCase>(),
+        searchCustomerUsecase: gh<_i560.SearchCustomerUsecase>(),
+        getCustomerCategoriesUsecase: gh<_i342.GetCustomerCategoriesUsecase>(),
       ),
     );
     gh.factory<_i186.HomeBloc>(

@@ -31,7 +31,12 @@ class _OrderMobileState extends State<OrderMobile> {
     'customer_interested': 'Khách có nhu cầu',
     'sale_contacted': 'Sale liên hệ',
     'customer_ordered': 'Khách đặt hàng',
+    'contract_completed': 'Hoàn thiện hợp đồng',
     'contract_submitted': 'Đã nộp hợp đồng',
+    'deploying': 'Đang triển khai',
+    'deployment_completed': 'Hoàn thành triển khai',
+    'invoice_issued': 'Xuất hóa đơn',
+    'waiting_for_payment': 'Chờ thanh toán',
     'paid': 'Đã thanh toán',
     'cancelled': 'Đã hủy',
   };
@@ -215,6 +220,10 @@ class _OrderMobileState extends State<OrderMobile> {
                       '/customer/add-new-customer',
                       extra: {'isOrder': true},
                     );
+                    // context.push(
+                    //   '/order/new-order-step2',
+                    //   extra: {'idCustomer': 1},
+                    // );
                   },
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(100.r)),
@@ -226,6 +235,7 @@ class _OrderMobileState extends State<OrderMobile> {
                     onRefresh: () async => _onRefresh(),
                     child: SingleChildScrollView(
                       padding: EdgeInsets.all(16.w),
+                      physics: AlwaysScrollableScrollPhysics(),
                       child: Column(
                         spacing: 30.h,
                         children: [

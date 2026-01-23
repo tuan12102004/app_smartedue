@@ -5,6 +5,7 @@ import 'package:app_smartedu_3220/config/routers/order_routers.dart';
 import 'package:app_smartedu_3220/config/routers/account_routers.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
+import 'package:app_smartedu_3220/core/utils/navigator_key_service.dart';
 import 'package:app_smartedu_3220/features/auth/presentation/pages/otp/otp.dart';
 import 'package:app_smartedu_3220/features/navigation/presentation/page/navigation_page.dart';
 import 'package:flutter/widgets.dart';
@@ -19,6 +20,7 @@ class AppRouters {
 
   static final GoRouter routers = GoRouter(
     initialLocation: '/auth/login',
+    navigatorKey: NavigatorKeyService.instance.navigatorKey,
     redirect: (context, state) {
       final String currrentPath = state.uri.path;
       final token = sl<SharedPrefsService>().getString(

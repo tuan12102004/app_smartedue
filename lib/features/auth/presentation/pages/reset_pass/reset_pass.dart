@@ -13,8 +13,8 @@ class ResetPassPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ResetPassMobile(email: email),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ResetPassMobile(email: email),
+          desktop: ResetPassMobile(email: email),
         ),
       ),
     );

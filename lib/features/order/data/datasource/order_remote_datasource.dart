@@ -125,7 +125,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
       final res = await dioClient.request(
         ApiUrls.orders,
         DioMethod.post,
-        param: {
+        data: {
           'customer_id': idCustomer,
           if (products.isNotEmpty) 'products': products,
         },

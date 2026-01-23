@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/features/customer/data/models/customer_category/customer_category_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../../../core/utils/converter.dart';
 import '../../../domain/entites/customer_entity.dart';
@@ -21,9 +22,11 @@ sealed class CustomerModel with _$CustomerModel {
     @JsonKey(name: 'ward_id') int? wardId,
     String? ward,
     @JsonKey(name: 'address') String? customerType,
-    @JsonKey(name: 'customer_type') String? customerTypeChange,
+    // @JsonKey(name: 'customer_type') String? customerTypeChange,
+    @JsonKey(name: 'customer_type')
+    List<CustomerCategoryModel>? customerCategory,
     @JsonKey(name: 'area_id') int? areaId,
-    @JsonKey(name: 'unit_code')String? unitCode,
+    @JsonKey(name: 'unit_code') String? unitCode,
     String? area,
     @JsonKey(name: 'school_id') int? schoolId,
     String? school,
@@ -47,7 +50,9 @@ extension CustomerModelX on CustomerModel {
     unitCode: unitCode,
     phone: phone,
     customerType: customerType,
-    customerTypeChange: customerTypeChange,
+    customerCategoryEntity: customerCategory
+        ?.map((item) => item.toEntity)
+        .toList(),
     provinceId: provinceId,
     province: province,
     wardId: wardId,

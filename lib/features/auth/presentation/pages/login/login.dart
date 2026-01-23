@@ -12,8 +12,8 @@ class LoginPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: LoginMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: LoginMobile(),
+          desktop: LoginMobile(),
         ),
       ),
     );

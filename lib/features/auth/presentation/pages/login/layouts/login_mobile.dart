@@ -103,13 +103,14 @@ class _LoginMobileState extends State<LoginMobile> {
         if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
           context.pop();
         }
+        context.pop();
         showAppToast(
           context,
           des: state.failure!.err,
           type: ToastificationType.error,
         );
       }
-    } else if (state.accessToken != null) {
+    } else if (state.updateTokenSuccess) {
       if (context.mounted) {
         if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
           context.pop();
@@ -117,6 +118,13 @@ class _LoginMobileState extends State<LoginMobile> {
         if (mounted) {
           context.go('/home');
         }
+      }
+    } else if (state.accessToken != null) {
+      if (context.mounted) {
+        if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
+          context.pop();
+        }
+        _authBloc.add(UpdateDeviceToken());
       }
     }
   }

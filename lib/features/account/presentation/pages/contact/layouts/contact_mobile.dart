@@ -34,7 +34,7 @@ class ContactMobile extends StatelessWidget {
           body: SafeArea(
             child: BlocBuilder<GeneralBloc, GeneralState>(
               builder: (context, state) {
-                if (state.hotline != null && state.email != null) {
+                if (state.hotline != null && state.sms != null) {
                   return SingleChildScrollView(
                     padding: EdgeInsets.all(16.w),
                     child: Column(
@@ -68,11 +68,12 @@ class ContactMobile extends StatelessWidget {
                           ),
                         ),
                         ItemBorder(
-                          onPressed: () async => await sendEmail(
+                          onPressed: () async => await sendSMS(
                             context,
-                            email: state.email != null
-                                ? state.email!.plainValue ?? ""
+                            phoneNumber: state.sms != null
+                                ? state.sms!.plainValue ?? ""
                                 : "",
+                            message: "",
                           ),
                           child: Row(
                             spacing: 6.w,
@@ -122,7 +123,7 @@ class ContactMobile extends StatelessWidget {
           type: ToastificationType.error,
         );
       }
-    } else if (state.hotline != null && state.email != null) {
+    } else if (state.hotline != null && state.sms != null) {
       if (context.mounted) {
         if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
           context.pop();

@@ -1,4 +1,3 @@
-import 'package:app_smartedu_3220/features/order/presentation/pages/new_order/new_order_step1.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/new_order/new_order_step2.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/new_order/pick_product.dart';
 import 'package:app_smartedu_3220/features/order/presentation/pages/order_detail/order_detail.dart';
@@ -24,11 +23,6 @@ class OrderRouters {
             state,
           );
         },
-      ),
-      GoRoute(
-        path: 'new-order-step1',
-        pageBuilder: (context, state) =>
-            buildPageWithSlideTransition(const NewOrderStep1Page(), state),
       ),
       GoRoute(
         path: 'new-order-step2',

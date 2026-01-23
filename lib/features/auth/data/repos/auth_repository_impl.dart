@@ -113,4 +113,14 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(Failure(err: e.err, type: e.type));
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> updateDeviceToken() async {
+    try {
+      final res = await authRemoteDatasource.updateDeviceToken();
+      return Right(res);
+    } on ServerException catch (e) {
+      return Left(Failure(err: e.err, type: e.type));
+    }
+  }
 }

@@ -34,13 +34,6 @@ class NotiBloc extends Bloc<NotiEvent, NotiState> {
     on<DeleteNoti>(_onDeleteNoti);
   }
 
-  // void _onSaveNotiList(SaveNotiList event, Emitter<NotiState> emit) {
-  //   emit(
-  //     state.copyWith(notiList: event.notiList, isLoading: false, failure: null),
-  //   );
-
-  //   add(const NotiEvent.countUnread());
-  // }
   void _onSaveNotiList(SaveNotiList event, Emitter<NotiState> emit) {
     final currentList = state.notiList ?? [];
     final newNotis = event.notiList;
@@ -99,7 +92,7 @@ class NotiBloc extends Bloc<NotiEvent, NotiState> {
   }
 
   void _onGetDetailNoti(GetDetailNoti event, Emitter<NotiState> emit) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(failure: null, detailNoti: null));
 
     final res = await getDetailNotiUsecase(event.id);
 

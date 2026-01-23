@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:app_smartedu_3220/features/customer/data/models/customer_category/customer_category_model.dart';
 import 'package:app_smartedu_3220/features/customer/data/models/email_phone_model/email_phone_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:app_smartedu_3220/common/enums/dio_method.dart';
@@ -25,7 +26,7 @@ abstract interface class CustomerRemoteDatasource {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String unitCode,
     required int wardId,
     required int schoolId,
@@ -34,7 +35,7 @@ abstract interface class CustomerRemoteDatasource {
     required String position,
     required String notes,
     required String customerRequirements,
-    required File avatar,
+    required File? avatar,
   });
 
   Future<bool> updateProfileCustomer({
@@ -44,7 +45,7 @@ abstract interface class CustomerRemoteDatasource {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String customerTypeChange,
     required int schoolId,
     required int wardId,
@@ -64,6 +65,10 @@ abstract interface class CustomerRemoteDatasource {
     String? phone,
     String type,
   );
+
+  Future<CustomerModel> searchCustomer({required String phone});
+
+  Future<List<CustomerCategoryModel>> getCustomerCategories();
 }
 
 @Injectable(as: CustomerRemoteDatasource)
@@ -79,7 +84,7 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String unitCode,
     required int wardId,
     required int schoolId,
@@ -88,7 +93,7 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
     required String position,
     required String notes,
     required String customerRequirements,
-    required File avatar,
+    required File? avatar,
   }) async {
     try {
       final formData = FormData.fromMap({
@@ -97,16 +102,18 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         'gender': gender,
         'phone': phone,
         'email': email,
-        'address': customerType,
+        'address': null,
         'ward_id': wardId,
         'school_id': schoolId,
         'province_id': provinceId,
+        for (var i = 0; i < customerCategories.length; i++)
+          'customer_categories[$i]': customerCategories[i],
         'area_id': areaId,
         'position': position,
         'unit_code': unitCode,
         'notes': notes,
         'customer_requirements': customerRequirements,
-        'avatar': await MultipartFile.fromFile(avatar.path),
+        if (avatar != null) 'avatar': await MultipartFile.fromFile(avatar.path),
       });
 
       final res = await dioClient.request(
@@ -205,7 +212,7 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String customerTypeChange,
     required int wardId,
     required int schoolId,
@@ -225,10 +232,10 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
         'gender': gender,
         'phone': phone,
         'email': email,
-        'address': customerType,
         'school_id': schoolId,
         'ward_id': wardId,
-        'customer_type': customerTypeChange,
+        for (var i = 0; i < customerCategories.length; i++)
+          'customer_categories[$i]': customerCategories[i],
         'province_id': provinceId,
         'area_id': areaId,
         'position': position,
@@ -288,6 +295,58 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
       rethrow;
     } catch (e) {
       throw ServerException(err: e.toString());
+    }
+  }
+
+  @override
+  Future<CustomerModel> searchCustomer({required String phone}) async {
+    try {
+      final res = await dioClient.request(
+        ApiUrls.searchCustomer,
+        DioMethod.get,
+        param: {'search': phone},
+      );
+      if (res.statusCode != 200) {
+        throw ServerException(err: '', type: ServerExceptionType.systemError);
+      }
+      final dataParSer = ApiResModel<CustomerModel>.fromJson(
+        res.data,
+        (rawJson) => CustomerModel.fromJson(rawJson as Map<String, dynamic>),
+      );
+      return dataParSer.data!;
+    } catch (e) {
+      throw ServerException(
+        err: (e as ServerException).err,
+        type: ServerExceptionType.systemError,
+      );
+    }
+  }
+
+  @override
+  Future<List<CustomerCategoryModel>> getCustomerCategories() async {
+    try {
+      final res = await dioClient.request(
+        ApiUrls.customerCategories,
+        DioMethod.get,
+        param: {'page': 1, 'limit': 1000},
+      );
+      if (res.statusCode != 200) {
+        throw ServerException(err: '', type: ServerExceptionType.systemError);
+      }
+      final dataParSer = ApiResModel<List<CustomerCategoryModel>>.fromJson(
+        res.data,
+        (rawJson) => List<CustomerCategoryModel>.from(
+          (rawJson as List<dynamic>).map(
+            (el) => CustomerCategoryModel.fromJson(el),
+          ),
+        ).toList(),
+      );
+      return dataParSer.data!;
+    } catch (e) {
+      throw ServerException(
+        err: (e as ServerException).err,
+        type: ServerExceptionType.systemError,
+      );
     }
   }
 }

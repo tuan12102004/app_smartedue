@@ -1,6 +1,8 @@
-import 'dart:math';
 import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/wallet/domain/entities/transaction_entity.dart';
@@ -21,36 +23,6 @@ class WalletDashboardMobile extends StatefulWidget {
 }
 
 class _WalletDashboardMobileState extends State<WalletDashboardMobile> {
-  final List<Map<String, dynamic>> transactionList = List.generate(5, (index) {
-    final randomDate = DateTime.utc(
-      2025,
-      11,
-      Random().nextInt(28) + 1,
-      Random().nextInt(24),
-      Random().nextInt(60),
-      Random().nextInt(60),
-      Random().nextInt(1000),
-    );
-
-    return {
-      'id': index + 1,
-      'date': index <= 2
-          ? DateTime.now().toIso8601String()
-          : randomDate.toIso8601String(),
-      'type': Random().nextBool() ? 'withdraw' : 'commission',
-      'money': 500000 + Random().nextInt(5000000 - 500000 + 1),
-      'current_balance': 5000000 + Random().nextInt(10000000 - 5000000 + 1),
-      'order_code': 'DH${Random().nextInt(999999).toString().padLeft(6, '0')}',
-      'credit': '1233${Random().nextInt(999999).toString().padLeft(6, '0')}',
-      'bank': [
-        'ACB Bank',
-        'Techcombank',
-        'Vietcombank',
-        'MBBank',
-      ][Random().nextInt(4)],
-    };
-  });
-
   @override
   void initState() {
     super.initState();
@@ -64,6 +36,7 @@ class _WalletDashboardMobileState extends State<WalletDashboardMobile> {
   Future<void> onMorePressed(BuildContext context) async {
     await showModalBottomSheet(
       context: context,
+      constraints: BoxConstraints(minWidth: double.infinity),
       builder: (context) {
         return WalletActionModal();
       },
@@ -96,12 +69,32 @@ class _WalletDashboardMobileState extends State<WalletDashboardMobile> {
         }
       },
       child: Scaffold(
-        appBar: WalletAppBar(
-          label: 'Ví CTV',
-          showLeading: false,
-          showTrailing: true,
-          showMoreAction: true,
-          onMorePressed: () async => await onMorePressed(context),
+        // appBar: WalletAppBar(
+        //   label: 'Ví CTV',
+        //   showLeading: false,
+        //   showTrailing: true,
+        //   showMoreAction: true,
+        //   onMorePressed: () async => await onMorePressed(context),
+        // ),
+        appBar: CustomAppbar(
+          visibleBottom: false,
+          title: Text(
+            'Ví CTV',
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: Colors.black,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          actions: [
+            CustomAdaptiveTapEffect(
+              onPressed: () async => await onMorePressed(context),
+              child: Icon(
+                Icons.more_vert,
+                color: IconColors.iconNavigationBarEnabled,
+                size: 20.w,
+              ),
+            ),
+          ],
         ),
         body: SafeArea(
           child: Padding(

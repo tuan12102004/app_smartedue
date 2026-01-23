@@ -12,8 +12,8 @@ class ProfilePage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ProfileMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ProfileMobile(),
+          desktop: ProfileMobile(),
         ),
       ),
     );

@@ -38,6 +38,7 @@ class NotificationDetailMobile extends StatelessWidget {
           } else if (state.detailNoti != null) {
             if (context.mounted) {
               if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
+                print(sl<DialogObserverBloc>().state.dialogQuantity);
                 context.pop();
               }
             }
@@ -87,10 +88,25 @@ class NotificationDetailMobile extends StatelessWidget {
                             ),
                             Text(
                               DateFormat("HH:mm, dd/MM/yyyy").format(
-                                DateTime.parse(
-                                  state.detailNoti!.createdAt ??
-                                      DateTime.now().toString(),
-                                ).toUtc(),
+                                (() {
+                                  final createdAtStr =
+                                      state.detailNoti!.createdAt;
+                                  DateTime dt;
+                                  try {
+                                    dt = createdAtStr != null
+                                        ? DateTime.parse(createdAtStr)
+                                              .toUtc()
+                                              .add(const Duration(hours: 7))
+                                        : DateTime.now().toUtc().add(
+                                            const Duration(hours: 7),
+                                          );
+                                  } catch (_) {
+                                    dt = DateTime.now().toUtc().add(
+                                      const Duration(hours: 7),
+                                    );
+                                  }
+                                  return dt;
+                                })(),
                               ),
                               style: Theme.of(context).textTheme.bodySmall!
                                   .copyWith(
@@ -111,8 +127,15 @@ class NotificationDetailMobile extends StatelessWidget {
                         ),
                       ],
                     );
+                  } else if (state.failure != null) {
+                    return Center(
+                      child: Text(
+                        state.failure?.err ?? '',
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                    );
                   }
-                  return Center(child: Text("Chưa có dữ liệu"));
+                  return SizedBox();
                 },
               ),
             ),

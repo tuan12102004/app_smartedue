@@ -19,7 +19,6 @@ export 'withdraw/withdraw_amount_card.dart';
 export 'withdraw/withdraw_input_field.dart';
 export 'withdraw/withdraw_action_bottom.dart';
 
-export 'shared/wallet_appbar.dart';
 export 'shared/wallet_custom_button.dart';
 
 export 'shared/transaction_list/transaction_list.dart';

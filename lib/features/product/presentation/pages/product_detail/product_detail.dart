@@ -13,8 +13,8 @@ class ProductDetailPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ProductDetailMobile(id: id),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ProductDetailMobile(id: id),
+          desktop: ProductDetailMobile(id: id),
         ),
       ),
     );

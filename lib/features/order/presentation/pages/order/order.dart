@@ -12,8 +12,8 @@ class OrderPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: OrderMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: OrderMobile(),
+          desktop: OrderMobile(),
         ),
       ),
     );

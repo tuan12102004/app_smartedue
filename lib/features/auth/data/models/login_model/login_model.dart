@@ -6,12 +6,12 @@ part 'login_model.g.dart';
 
 @freezed
 sealed class LoginModel with _$LoginModel {
-  const factory LoginModel({required String accessToken, required String refreshToken}) = _LoginModel;
+  const factory LoginModel({required String accessToken, required String refreshToken, required int status}) = _LoginModel;
 	
   factory LoginModel.fromJson(Map<String, dynamic> json) =>
 			_$LoginModelFromJson(json);
 }
 
 extension LoginModelX on LoginModel {
-  LoginEntity get toEntity => LoginEntity(accessToken: accessToken, refreshToken: refreshToken);
+  LoginEntity get toEntity => LoginEntity(accessToken: accessToken, refreshToken: refreshToken, status: status);
 }

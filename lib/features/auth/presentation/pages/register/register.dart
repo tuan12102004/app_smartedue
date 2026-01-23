@@ -12,8 +12,8 @@ class RegisterPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: RegisterMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: RegisterMobile(),
+          desktop: RegisterMobile(),
         ),
       ),
     );

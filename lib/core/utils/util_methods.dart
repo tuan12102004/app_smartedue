@@ -1,17 +1,22 @@
+import 'dart:io';
+
 import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_cancel_dialog.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_ok_dialog.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_pick_image_dialog.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/services/shared_prefs_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:toastification/toastification.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../di/service_locator.dart';
 
@@ -121,6 +126,7 @@ void openModelBottomSheet(
 ) {
   showModalBottomSheet(
     context: context,
+    constraints: BoxConstraints(minWidth: double.infinity),
     showDragHandle: showDragHandle,
     isScrollControlled: true,
     builder: (_) => child,
@@ -152,94 +158,125 @@ Future<DateTime?> pickDate({
 }
 
 // Pick image
-// Future<File?> _pickImage(
-//   BuildContext context, {
-//   ImageSource imageSource = ImageSource.gallery,
-// }) async {
-//   try {
-//     final ImagePicker picker = ImagePicker();
-//     XFile? pickedFile;
+Future<File?> _pickImage(
+  BuildContext context, {
+  ImageSource imageSource = ImageSource.gallery,
+}) async {
+  try {
+    final ImagePicker picker = ImagePicker();
+    XFile? pickedFile;
 
-//     if (imageSource == ImageSource.gallery) {
-//       // Pick an image.
-//       pickedFile = await picker.pickImage(source: ImageSource.gallery);
-//     } else {
-//       // Capture a photo.
-//       pickedFile = await picker.pickImage(source: ImageSource.camera);
-//     }
-//     if (pickedFile == null) {
-//       return null;
-//     }
-//     return File(pickedFile.path);
-//   } catch (e) {
-//     return null;
-//   }
-// }
+    if (imageSource == ImageSource.gallery) {
+      // Pick an image.
+      pickedFile = await picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 70,
+      );
+    } else {
+      // Capture a photo.
+      pickedFile = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 70,
+      );
+    }
+    if (pickedFile == null) {
+      return null;
+    }
+    return File(pickedFile.path);
+  } catch (e) {
+    return null;
+  }
+}
 
-// Future<dynamic> onPickImage(
-//   BuildContext context, {
-//   required void Function(File file) pickFromLibrary,
-//   required void Function(File file) pickFromCamera,
-// }) {
-//   return showModalBottomSheet(
-//     context: context,
-//     builder: (context) => CustomPickImageDialog(
-//       onPickFromLibrary: () async {
-//         final result = await _pickImage(context);
-//         if (result != null && context.mounted) {
-//           context.pop();
-//           pickFromLibrary(result);
-//         }
-//       },
-//       onTakenFromCamera: () async {
-//         final result = await _pickImage(
-//           context,
-//           imageSource: ImageSource.camera,
-//         );
-//         if (result != null && context.mounted) {
-//           context.pop();
-//           pickFromCamera(result);
-//         }
-//       },
-//     ),
-//   );
-// }
+Future<dynamic> onPickImage(
+  BuildContext context, {
+  required void Function(File file) pickFromLibrary,
+  required void Function(File file) pickFromCamera,
+}) {
+  return showModalBottomSheet(
+    context: context,
+    constraints: BoxConstraints(maxWidth: double.infinity),
+    builder: (context) => CustomPickImageDialog(
+      pickTextColor: Colors.white,
+      cameraTextColor: TextColors.textDefaultPrimary,
+      onPickFromLibrary: () async {
+        final result = await _pickImage(context);
+        if (result != null && context.mounted) {
+          context.pop();
+          pickFromLibrary(result);
+        }
+      },
+      onTakenFromCamera: () async {
+        PermissionStatus status = await Permission.camera.status;
+        if (status == PermissionStatus.denied) {
+          status = await Permission.camera.request();
+          if (status == PermissionStatus.denied ||
+              status == PermissionStatus.permanentlyDenied) {
+            return;
+          }
+        } else if (context.mounted &&
+            (status == PermissionStatus.denied ||
+                status == PermissionStatus.permanentlyDenied)) {
+          showAppDialog(
+            context,
+            title: "Yêu cầu cấp quyền",
+            content: "Bạn cần cấp quyền camera và thư viện ảnh để tiếp tục.",
+            type: DialogType.okCancel,
+            confirmText: "Mở Settings",
+            cancelText: "Hủy",
+            onConfirm: () async => await openAppSettings(),
+          );
+          return;
+        }
+        final result = await _pickImage(
+          context,
+          imageSource: ImageSource.camera,
+        );
+        if (result != null && context.mounted) {
+          context.pop();
+          pickFromCamera(result);
+        }
+      },
+    ),
+  );
+}
 
 // Send SMS
-// Future<void> sendSMS(
-//   BuildContext context, {
-//   required String phoneNumber,
-//   required String message,
-// }) async {
-//   try {
-//     final Uri smsUrl = Uri(
-//       scheme: 'sms',
-//       path: phoneNumber,
-//       queryParameters: {'body': message},
-//     );
-//     if (await canLaunchUrl(smsUrl)) {
-//       await launchUrl(smsUrl);
-//     } else {
-//       if (context.mounted) {
-//         showAppToast(
-//           context,
-//           des: 'Gửi tin nhắn thất bại',
-//           type: ToastificationType.error,
-//         );
-//       }
-//     }
-//   } catch (e) {
-//     if (context.mounted) {
-//       if (context.mounted) {
-//         showAppToast(
-//           context,
-//           des: 'Gửi tin nhắn thất bại',
-//           type: ToastificationType.error,
-//         );
-//       }
-//     }
-//   }
-// }
+Future<void> sendSMS(
+  BuildContext context, {
+  required String phoneNumber,
+  required String message,
+}) async {
+  try {
+    final Uri smsUrl = Uri(
+      scheme: 'sms',
+      path: phoneNumber,
+      queryParameters: {'body': message},
+    );
+    if (await canLaunchUrl(smsUrl)) {
+      await launchUrl(smsUrl);
+    } else {
+      if (context.mounted) {
+        showAppToast(
+          context,
+          des: 'Gửi tin nhắn thất bại',
+          type: ToastificationType.error,
+        );
+      }
+    }
+  } catch (e) {
+    if (context.mounted) {
+      if (context.mounted) {
+        showAppToast(
+          context,
+          des: 'Gửi tin nhắn thất bại',
+          type: ToastificationType.error,
+        );
+      }
+    }
+  }
+}
+
 // Send Email
 Future<void> sendEmail(BuildContext context, {required String email}) async {
   try {
@@ -374,7 +411,10 @@ void showAppToast(
 }
 
 // Logout
-void onLogout(BuildContext context) async {
+void onLogout(
+  BuildContext context, {
+  DialogType type = DialogType.okCancel,
+}) async {
   await showAppDialog(
     context,
     title: 'Đăng xuất',
@@ -385,10 +425,10 @@ void onLogout(BuildContext context) async {
       sl<SharedPrefsService>().clearLocalData();
       await resetDi();
       if (context.mounted) {
-        // Navigate to the login page
         context.go('/auth/login');
       }
     },
+    type: type,
   );
 }
 

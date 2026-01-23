@@ -54,6 +54,7 @@ class TransactionItem extends StatelessWidget {
                         transaction.type != null &&
                         !transaction.type!.contains('commission'),
                     money: transaction.amount ?? 0,
+                    status: transaction.status ?? '',
                   ),
 
                   SizedBox(height: 12.h),

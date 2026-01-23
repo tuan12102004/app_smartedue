@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinput/pinput.dart';
 
@@ -26,6 +27,7 @@ class CustomOtpcodeField extends StatelessWidget {
       keyboardAppearance: Brightness.light,
       controller: controller,
       focusNode: focusNode,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       builder: (context, pinItemBuilderState) => Container(
         width: 40.w,
         height: 50.h,

@@ -53,8 +53,17 @@ class $AssetsImagesGen {
   AssetGenImage get splashLogo =>
       const AssetGenImage('assets/images/splash_logo.png');
 
+  /// File path: assets/images/splash_logo_old.png
+  AssetGenImage get splashLogoOld =>
+      const AssetGenImage('assets/images/splash_logo_old.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [logo, placeholderImg, splashLogo];
+  List<AssetGenImage> get values => [
+    logo,
+    placeholderImg,
+    splashLogo,
+    splashLogoOld,
+  ];
 }
 
 class $AssetsVectorsGen {

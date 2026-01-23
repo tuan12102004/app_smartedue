@@ -13,8 +13,8 @@ class OrderDetailPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: OrderDetailMobile(id: id),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: OrderDetailMobile(id: id),
+          desktop: OrderDetailMobile(id: id),
         ),
       ),
     );

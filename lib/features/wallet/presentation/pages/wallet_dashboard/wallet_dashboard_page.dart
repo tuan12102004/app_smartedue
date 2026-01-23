@@ -11,8 +11,8 @@ class WalletDashboardPage extends StatelessWidget {
     return UnfocusWidget(
       child: ResponsiveLayout(
         mobile: WalletDashboardMobile(),
-        tablet: const Placeholder(),
-        desktop: const Placeholder(),
+        tablet: WalletDashboardMobile(),
+        desktop: WalletDashboardMobile(),
       ),
     );
   }

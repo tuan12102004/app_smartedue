@@ -19,60 +19,61 @@ class TransactionHistoryFilterModal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(height: 8.h),
+      child: SingleChildScrollView(
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 8.h),
 
-            Grabber(),
+              Grabber(),
 
-            SizedBox(height: 8.h),
+              SizedBox(height: 8.h),
 
-            Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 12.h),
-              child: ModalHeader(title: 'Bộ lọc nâng cao'),
-            ),
-
-            SizedBox(height: 12.h),
-
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DatePickerField(
-                    label: 'Từ ngày',
-                    controller: fromDateController,
-                  ),
-
-                  SizedBox(height: 20.h),
-
-                  DatePickerField(
-                    label: 'Đến ngày',
-                    controller: toDateController,
-                  ),
-
-                  SizedBox(height: 20.h),
-
-                  WalletCustomButton(
-                    label: 'Áp dụng',
-                    onPressed: () {
-                      context.pop();
-                    },
-                  ),
-                ],
+              Padding(
+                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 12.h),
+                child: ModalHeader(title: 'Bộ lọc nâng cao'),
               ),
-            ),
-          ],
+
+              SizedBox(height: 12.h),
+
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DatePickerField(
+                      label: 'Từ ngày',
+                      controller: fromDateController,
+                    ),
+
+                    SizedBox(height: 20.h),
+
+                    DatePickerField(
+                      label: 'Đến ngày',
+                      controller: toDateController,
+                    ),
+
+                    SizedBox(height: 20.h),
+
+                    WalletCustomButton(
+                      label: 'Áp dụng',
+                      onPressed: () {
+                        context.pop();
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-

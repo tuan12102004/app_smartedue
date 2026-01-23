@@ -5,7 +5,8 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 import '../reps/province_and_ward_repository.dart';
-@lazySingleton
+
+@injectable
 class GetAllProvinceUsecase implements Usecase<List<ProvinceEntity>, NoParam> {
   final ProvinceAndWardRepository provinceAndWardRepository;
 

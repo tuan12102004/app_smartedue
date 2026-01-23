@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app_smartedu_3220/core/errors/failure.dart';
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_category_entity.dart';
 import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
 import 'package:dartz/dartz.dart';
 
@@ -21,7 +22,7 @@ abstract interface class CustomerRepository {
     required String phone,
     required String email,
     required String unitCode,
-    required String customerType,
+    required List<int> customerCategories,
     required int wardId,
     required int schoolId,
     required int provinceId,
@@ -29,7 +30,7 @@ abstract interface class CustomerRepository {
     required String position,
     required String notes,
     required String customerRequirements,
-    required File avatar,
+    required File? avatar,
   });
 
   Future<Either<Failure, bool>> updateProfileCustomer({
@@ -39,7 +40,7 @@ abstract interface class CustomerRepository {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String customerTypeChange,
     required int wardId,
     required int schoolId,
@@ -53,10 +54,14 @@ abstract interface class CustomerRepository {
   });
 
   Future<Either<Failure, CustomerEntity>> getDetailCustomer({required int id});
+  
+  Future<Either<Failure, CustomerEntity>> searchCustomer({required String phone});
 
   Future<Either<Failure, EmailPhoneStatusEntity>> checkEmailPhone({
     required String? email,
     required String? phone,
     required String type,
   });
+
+  Future<Either<Failure, List<CustomerCategoryEntity>>> getCustomerCategories();
 }

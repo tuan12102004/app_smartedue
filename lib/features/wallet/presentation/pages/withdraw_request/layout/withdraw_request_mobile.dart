@@ -1,11 +1,11 @@
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/wallet/domain/entities/transaction_entity.dart';
 import 'package:app_smartedu_3220/features/wallet/domain/usecase/get_list_transactions_usecase.dart';
 import 'package:app_smartedu_3220/features/wallet/presentation/widgets/shared/transaction_list/transaction_list.dart';
-import 'package:app_smartedu_3220/features/wallet/presentation/widgets/shared/wallet_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
@@ -124,9 +124,19 @@ class _WithdrawRequestMobileState extends State<WithdrawRequestMobile> {
               }
 
               return Scaffold(
-                appBar: WalletAppBar(
-                  label: 'Yêu cầu rút tiền',
-                  showTrailing: false,
+                // appBar: WalletAppBar(
+                //   label: 'Yêu cầu rút tiền',
+                //   showTrailing: false,
+                // ),
+                appBar: CustomAppbar(
+                  visibleBottom: true,
+                  title: Text(
+                    'Yêu cầu rút tiền',
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
                 body: SafeArea(
                   child: ColoredBox(

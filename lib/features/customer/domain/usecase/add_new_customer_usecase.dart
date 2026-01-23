@@ -13,7 +13,7 @@ class AddNewCustomerParam {
   final int gender;
   final String phone;
   final String email;
-  final String customerType;
+  final List<int> customerCategories;
   final String unitCode;
   final int wardId;
   final int schoolId;
@@ -22,7 +22,7 @@ class AddNewCustomerParam {
   final String position;
   final String notes;
   final String customerRequirements;
-  final File avatar;
+  final File? avatar;
 
   const AddNewCustomerParam({
     required this.fullname,
@@ -31,7 +31,7 @@ class AddNewCustomerParam {
     required this.unitCode,
     required this.phone,
     required this.email,
-    required this.customerType,
+    required this.customerCategories,
     required this.wardId,
     required this.schoolId,
     required this.provinceId,
@@ -58,7 +58,7 @@ class AddNewCustomerUsecase implements Usecase<int, AddNewCustomerParam> {
       unitCode: param.unitCode,
       phone: param.phone,
       email: param.email,
-      customerType: param.customerType,
+      customerCategories: param.customerCategories,
       wardId: param.wardId,
       provinceId: param.provinceId,
       areaId: param.areaId,

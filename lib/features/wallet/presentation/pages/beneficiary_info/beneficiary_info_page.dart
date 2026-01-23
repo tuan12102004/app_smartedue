@@ -11,8 +11,8 @@ class BeneficiaryInfoPage extends StatelessWidget {
     return UnfocusWidget(
       child: ResponsiveLayout(
         mobile: BeneficiaryInfoMobile(),
-        tablet: const Placeholder(),
-        desktop: const Placeholder(),
+        tablet: BeneficiaryInfoMobile(),
+        desktop: BeneficiaryInfoMobile(),
       ),
     );
   }

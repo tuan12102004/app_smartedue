@@ -72,6 +72,7 @@ class _HomeMobileState extends State<HomeMobile> {
                   },
                   child: SingleChildScrollView(
                     padding: EdgeInsets.all(16.w),
+                    physics: AlwaysScrollableScrollPhysics(),
                     child: Column(
                       spacing: 20.h,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,14 +101,15 @@ class _HomeMobileState extends State<HomeMobile> {
                             );
                           },
                         ),
-
-                        HomeCarouselSection(
-                          listImg: state.sliders != null
-                              ? state.sliders!.items
-                                    .map((slider) => slider.mobileImage ?? "")
-                                    .toList()
-                              : [],
-                        ),
+                        if (state.sliders != null &&
+                            state.sliders!.items.isNotEmpty)
+                          HomeCarouselSection(
+                            listImg: state.sliders != null
+                                ? state.sliders!.items
+                                      .map((slider) => slider.mobileImage ?? "")
+                                      .toList()
+                                : [],
+                          ),
 
                         HomeStatisticsSection(),
 

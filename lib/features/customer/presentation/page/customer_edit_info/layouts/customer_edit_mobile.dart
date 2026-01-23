@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:app_smartedu_3220/common/extensions/cus_gender_extention.dart';
 import 'package:app_smartedu_3220/features/customer/domain/entites/customer_entity.dart';
+import 'package:app_smartedu_3220/features/customer/presentation/widget/multi_select_field.dart';
 import 'package:app_smartedu_3220/features/school/domain/entities/school_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,6 @@ import 'package:toastification/toastification.dart';
 import '../../../../../../common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import '../../../../../../common/blocs/paginator/paginator_bloc.dart';
 import '../../../../../../common/blocs/select/select_bloc.dart';
-import '../../../../../../common/enums/customer_type.dart';
 import '../../../../../../common/enums/gender.dart';
 import '../../../../../../common/extensions/cus_type_extension.dart';
 import '../../../../../../common/widgets/custom_adaptive_button.dart';
@@ -53,7 +53,8 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
       PaginatorBloc<AreaEntity, NoParam>();
   late final PaginatorBloc<SchoolEntity, NoParam> _schoolPaginatorBloc =
       PaginatorBloc<SchoolEntity, NoParam>();
-  late final SelectBloc<String?> _customerTypeBloc = SelectBloc<String?>();
+  // late final SelectBloc<int?> _customerTypeBloc = SelectBloc<int?>();
+  final SelectBloc<List<int>> _customerCategoriesBloc = SelectBloc<List<int>>();
   late final SelectBloc<File?> _avatarBloc = SelectBloc<File?>();
   String? _oldAvatarUrl;
   bool _isLoadingDialogShown = false;
@@ -122,11 +123,45 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     _schoolBloc.add(Select(value: schoolId));
 
     // Lấy customerType hợp lệ hoặc fallback sang customerTypeChange
-    final customerTypeValue =
-        CustomerTypeX.fromValue(widget.customer.customerType)?.name ??
-        widget.customer.customerTypeChange;
-    // Gửi giá trị vào bloc
-    _customerTypeBloc.add(Select<String?>(value: customerTypeValue));
+    // final customerTypeValue =
+    //     CustomerTypeX.fromValue(widget.customer.customerType)?.value ??
+    //     widget.customer.customerTypeChange;
+    // // Gửi giá trị vào bloc
+    // _customerTypeBloc.add(
+    //   Select<int?>(
+    //     value: customer.customerCategoryEntity != null
+    //         ? customer.customerCategoryEntity!.id
+    //         : 0,
+    //   ),
+    // );
+    _initializeCustomerCategories();
+    _customerBloc.add(FetchCustomerCategories());
+  }
+
+  void _initializeCustomerCategories() {
+    final customer = widget.customer;
+    List<int> categoryIds = [];
+
+    // Nếu có nhiều categories (từ API trả về list)
+    if (customer.customerCategoryEntity != null &&
+        customer.customerCategoryEntity!.isNotEmpty) {
+      categoryIds = customer.customerCategoryEntity!
+          .map((item) => item.id ?? 0)
+          .toList();
+    }
+    // Fallback: nếu chỉ có 1 category
+    else if (customer.customerCategoryEntity != null) {
+      final id = customer.customerCategoryEntity!.first.id;
+      if (id != null) {
+        categoryIds = [id];
+      }
+    }
+    // Fallback: từ customerTypeChange
+    else if (customer.customerTypeChange != null) {
+      categoryIds = [customer.customerTypeChange!];
+    }
+
+    _customerCategoriesBloc.add(Select(value: categoryIds));
   }
 
   void _loadInitialData() {
@@ -232,7 +267,7 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     _wardBloc.close();
     _areaBloc.close();
     _avatarBloc.close();
-    _customerTypeBloc.close();
+    _customerCategoriesBloc.close();
 
     _nameCon.dispose();
     _emailCon.dispose();
@@ -261,6 +296,7 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
         BlocProvider.value(value: _wardBloc),
         BlocProvider.value(value: _areaBloc),
         BlocProvider.value(value: _customerBloc),
+        BlocProvider.value(value: _customerCategoriesBloc),
       ],
       child: BlocListener<CustomerBloc, CustomerState>(
         listener: _onListenToTheEventWhenUpdateSuccess,
@@ -337,19 +373,24 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                           },
                         ),
                       ),
-                      SelectField<String?>(
-                        title: 'Loại khách hàng',
-                        bloc: _customerTypeBloc,
-                        items: {
-                          for (final type in CustomerType.values)
-                            type.value: type.label,
-                        },
-                        value: _customerTypeBloc.state.value ?? widget.customer.customerType,
-                        hint: 'Loại khách hàng',
-                        onChanged: (val) {
-                          setState(() {
-                            _customerTypeBloc.add(Select(value: val));
-                          });
+                      BlocBuilder<CustomerBloc, CustomerState>(
+                        builder: (context, state) {
+                          return MultiSelectField<int>(
+                            title: 'Loại khách hàng',
+                            bloc: _customerCategoriesBloc,
+                            items: {
+                              for (final type in state.customerCategories)
+                                if (type.id != null) type.id!: type.name ?? '',
+                            },
+                            hint: 'Chọn loại khách hàng',
+                            isRequired: true,
+                            showSelectedCount: true,
+                            maxSelection: 5, // Giới hạn tối đa 5 loại
+                            onChanged: (selectedIds) {
+                              // Optional: Handle change
+                              print('Đã chọn categories: $selectedIds');
+                            },
+                          );
                         },
                       ),
                       const Divider(thickness: 0.5),
@@ -487,7 +528,6 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
                         ),
                       ),
                       CustomAdaptiveButton(
-                        height: 50.h,
                         width: 361.w,
                         text: 'Cập nhật',
                         textColor: TextColors.textButtonPrimary,
@@ -536,7 +576,10 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     );
   }
 
-  void _onListenToTheEventWhenUpdateSuccess(BuildContext context, CustomerState state,) {
+  void _onListenToTheEventWhenUpdateSuccess(
+    BuildContext context,
+    CustomerState state,
+  ) {
     if (state.isLoading && !_isLoadingDialogShown) {
       _isLoadingDialogShown = true;
       showAppLoading(context);
@@ -567,7 +610,9 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     final isPhoneChanged = phone != widget.customer.phone;
 
     if (status != null) {
-      if (status.emailExists && isEmailChanged && email != widget.customer.email) {
+      if (status.emailExists &&
+          isEmailChanged &&
+          email != widget.customer.email) {
         showAppToast(
           context,
           des: 'Email đã tồn tại',
@@ -619,6 +664,8 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     final genderValue = selectedGender.value;
     final cleanedPhone = _phoneCon.text.replaceAll(RegExp(r'\D'), '');
 
+    final selectedCategories = _customerCategoriesBloc.state.value ?? [];
+
     _customerBloc.add(
       CustomerEvent.updateProfileCustomer(
         id: widget.customer.id ?? 0,
@@ -636,9 +683,9 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
         schoolId: _schoolBloc.state.value!,
         avatar: _avatarBloc.state.value,
         oldAvatar: _oldAvatarUrl,
-        customerType: _customerTypeBloc.state.value!,
+        customerCategories: selectedCategories,
         unitCode: _unitCodeCon.text.trim(),
-        customerTypeChange: _customerTypeBloc.state.value!,
+        customerTypeChange: '',
       ),
     );
   }
@@ -649,7 +696,7 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
     final area = _areaBloc.state.value;
     final city = _cityBloc.state.value;
     final ward = _wardBloc.state.value;
-    final cusType = _customerTypeBloc.state.value;
+    final categories = _customerCategoriesBloc.state.value;
     final birthday = _birthDayCon.text.trim();
 
     if (school == null) {
@@ -692,12 +739,8 @@ class _CustomerEditMobileState extends State<CustomerEditMobile> {
       );
       return false;
     }
-    if (cusType == null) {
-      showAppToast(
-        context,
-        des: 'Vui lòng chọn loại khách hàng',
-        type: ToastificationType.error,
-      );
+    if (categories == null || categories.isEmpty) {
+      showAppToast(context, des: 'Vui lòng chọn ít nhất một loại khách hàng');
       return false;
     }
     if (birthday.isEmpty || birthday == 'N/A') {

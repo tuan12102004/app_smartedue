@@ -16,6 +16,7 @@ class ScrollDropdown<T> extends StatefulWidget {
   final String hintText;
   final int? Function(T item) idBuilder;
   final String Function(T item) labelBuilder;
+  final bool isEnabled;
 
   const ScrollDropdown({
     super.key,
@@ -25,6 +26,7 @@ class ScrollDropdown<T> extends StatefulWidget {
     required this.idBuilder,
     required this.labelBuilder,
     required this.hintText,
+    this.isEnabled = true,
   });
 
   @override
@@ -44,6 +46,7 @@ class _ScrollDropdownState<T> extends State<ScrollDropdown<T>> {
   }
 
   void _toggleDropdown() {
+    if (widget.isEnabled == false) return;
     if (_overlayEntry == null) {
       _showDropdown();
     } else {

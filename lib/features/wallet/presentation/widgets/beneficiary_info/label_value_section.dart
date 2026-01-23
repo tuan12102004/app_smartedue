@@ -23,8 +23,6 @@ class LabelValueSection extends StatelessWidget {
             color: TextColors.textDefaultSecondary,
             fontSize: 15.sp,
             fontWeight: FontWeight.w400,
-            height: (20 / 15).sp,
-            letterSpacing: -0.23.sp,
           ),
         ),
 
@@ -36,8 +34,6 @@ class LabelValueSection extends StatelessWidget {
             color: TextColors.textDefaultPrimary,
             fontSize: 20.sp,
             fontWeight: FontWeight.w400,
-            height: (25 / 20).sp,
-            letterSpacing: -0.45.sp,
           ),
         ),
       ],

@@ -9,16 +9,17 @@ sealed class CustomerState with _$CustomerState {
     @Default([]) List<ProvinceEntity> provinces,
     @Default([]) List<WardEntity> wards,
     @Default([]) List<AreaEntity> areas,
+    @Default([]) List<CustomerCategoryEntity> customerCategories,
 
     // Customers list (search / pagination)
     @Default([]) List<CustomerEntity> customers,
-     String? searchQuery,
+    String? searchQuery,
 
     // Selected / Detail customer
     CustomerEntity? detailCustomer,
 
     // Add / Update status
-    @Default(false) bool addCustomerSuccess,
+    bool? addCustomerSuccess,
     @Default(false) bool updateCustomerSuccess,
     int? idCustomer,
 
@@ -29,4 +30,3 @@ sealed class CustomerState with _$CustomerState {
     Failure? failure,
   }) = _CustomerState;
 }
-

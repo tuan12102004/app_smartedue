@@ -12,8 +12,8 @@ class ForgotPassPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ForgotPassMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ForgotPassMobile(),
+          desktop: ForgotPassMobile(),
         ),
       ),
     );

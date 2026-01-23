@@ -1,5 +1,8 @@
 import 'dart:io';
+import 'package:app_smartedu_3220/core/errors/server_exception.dart';
+import 'package:app_smartedu_3220/features/customer/data/models/customer_category/customer_category_model.dart';
 import 'package:app_smartedu_3220/features/customer/data/models/email_phone_model/email_phone_model.dart';
+import 'package:app_smartedu_3220/features/customer/domain/entites/customer_category_entity.dart';
 import 'package:app_smartedu_3220/features/customer/domain/entites/email_phone_status_entity.dart';
 import 'package:injectable/injectable.dart';
 import 'package:app_smartedu_3220/core/errors/failure.dart';
@@ -22,7 +25,7 @@ class CustomerRepositoryIml implements CustomerRepository {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String unitCode,
     required int wardId,
     required int schoolId,
@@ -31,7 +34,7 @@ class CustomerRepositoryIml implements CustomerRepository {
     required String position,
     required String notes,
     required String customerRequirements,
-    required File avatar,
+    required File? avatar,
   }) async {
     try {
       final result = await customerRemoteDatasource.addNewCustomer(
@@ -41,7 +44,7 @@ class CustomerRepositoryIml implements CustomerRepository {
         phone: phone,
         unitCode: unitCode,
         email: email,
-        customerType: customerType,
+        customerCategories: customerCategories,
         wardId: wardId,
         provinceId: provinceId,
         areaId: areaId,
@@ -97,7 +100,7 @@ class CustomerRepositoryIml implements CustomerRepository {
     required int gender,
     required String phone,
     required String email,
-    required String customerType,
+    required List<int> customerCategories,
     required String customerTypeChange,
     required int wardId,
     required int schoolId,
@@ -117,7 +120,7 @@ class CustomerRepositoryIml implements CustomerRepository {
         gender: gender,
         phone: phone,
         email: email,
-        customerType: customerType,
+        customerCategories: customerCategories,
         customerTypeChange: customerTypeChange,
         wardId: wardId,
         schoolId: schoolId,
@@ -150,6 +153,29 @@ class CustomerRepositoryIml implements CustomerRepository {
       return Right(result.toEntity); // nếu datasource trả EmailPhoneModel
     } catch (e) {
       return Left(Failure(err: '$e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CustomerEntity>> searchCustomer({
+    required String phone,
+  }) async {
+    try {
+      final res = await customerRemoteDatasource.searchCustomer(phone: phone);
+      return Right(res.toEntity);
+    } catch (e) {
+      return Left(Failure(err: (e as ServerException).err));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CustomerCategoryEntity>>>
+  getCustomerCategories() async {
+    try {
+      final res = await customerRemoteDatasource.getCustomerCategories();
+      return Right(res.map((e) => e.toEntity).toList());
+    } catch (e) {
+      return Left(Failure(err: e.toString()));
     }
   }
 }

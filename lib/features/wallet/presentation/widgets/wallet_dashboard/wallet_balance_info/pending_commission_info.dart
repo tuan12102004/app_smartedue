@@ -39,8 +39,6 @@ class PendingCommissionInfo extends StatelessWidget {
                           color: TextColors.textDefaultSecondary,
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w400,
-                          height: (16 / 12).sp,
-                          letterSpacing: 0,
                         ),
                       ),
                       Text(
@@ -49,8 +47,6 @@ class PendingCommissionInfo extends StatelessWidget {
                           color: TextColors.textDefaultPrimary,
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w600,
-                          height: (20 / 15).sp,
-                          letterSpacing: -0.023.sp,
                         ),
                       ),
                     ],

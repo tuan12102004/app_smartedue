@@ -12,8 +12,8 @@ class PolicyPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: PolicyMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: PolicyMobile(),
+          desktop: PolicyMobile(),
         ),
       ),
     );

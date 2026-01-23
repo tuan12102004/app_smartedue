@@ -14,8 +14,8 @@ class AddNewCustomerPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: AddNewCustomerModel(isOrder: isOrder),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: AddNewCustomerModel(isOrder: isOrder),
+          desktop: AddNewCustomerModel(isOrder: isOrder),
         ),
       ),
     );

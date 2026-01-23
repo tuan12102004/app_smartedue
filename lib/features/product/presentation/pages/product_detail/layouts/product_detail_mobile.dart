@@ -77,24 +77,51 @@ class _ProductDetailMobileState extends State<ProductDetailMobile> {
               if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
                 context.pop();
               }
-              final typeDefault =
-                  state.detailProduct!.attributes!
-                      .firstWhere((a) => a.name!.contains("Hình thức"))
-                      .variations
-                      .first
-                      .id ??
-                  0;
+              // final typeDefault =
+              //     state.detailProduct!.attributes!
+              //         .firstWhere((a) => a.name!.contains("Hình thức"))
+              //         .variations
+              //         .first
+              //         .id ??
+              //     0;
 
-              final choiceDefault =
-                  state.detailProduct!.attributes!
-                      .firstWhere((a) => a.name!.contains("Lựa chọn"))
-                      .variations
-                      .first
-                      .id ??
-                  0;
+              // final choiceDefault =
+              //     state.detailProduct!.attributes!
+              //         .firstWhere((a) => a.name!.contains("Lựa chọn"))
+              //         .variations
+              //         .first
+              //         .id ??
+              //     0;
 
-              selectRadioBloc.add(Select(value: typeDefault));
-              selectDropdownBloc.add(Select(value: choiceDefault));
+              // selectRadioBloc.add(Select(value: typeDefault));
+              // selectDropdownBloc.add(Select(value: choiceDefault));
+              final product = state.detailProduct!;
+
+              final typeAttribute = product.attributes
+                  ?.where(
+                    (attr) =>
+                        attr.name != null && attr.name!.contains("Hình thức"),
+                  )
+                  .firstOrNull;
+
+              final choiceAttribute = product.attributes
+                  ?.where(
+                    (attr) =>
+                        attr.name != null && attr.name!.contains("Lựa chọn"),
+                  )
+                  .firstOrNull;
+
+              if (typeAttribute != null &&
+                  typeAttribute.variations.isNotEmpty) {
+                final typeDefault = typeAttribute.variations.first.id ?? 0;
+                selectRadioBloc.add(Select(value: typeDefault));
+              }
+
+              if (choiceAttribute != null &&
+                  choiceAttribute.variations.isNotEmpty) {
+                final choiceDefault = choiceAttribute.variations.first.id ?? 0;
+                selectDropdownBloc.add(Select(value: choiceDefault));
+              }
             }
           }
         },
@@ -114,43 +141,139 @@ class _ProductDetailMobileState extends State<ProductDetailMobile> {
               if (state.detailProduct != null) {
                 final product = state.detailProduct!;
 
-                final typeAttribute = product.attributes!.firstWhere(
-                  (attr) => attr.name!.contains("Hình thức"),
-                );
+                if (product.attributes == null || product.attributes!.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(16.w),
+                      child: Text(
+                        'Sản phẩm không có thuộc tính',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
+                }
 
-                final choiceAttribute = product.attributes!.firstWhere(
-                  (attr) => attr.name!.contains("Lựa chọn"),
-                );
+                // Sử dụng logic an toàn như NewOrderStep2
+                final typeAttribute = product.attributes!
+                    .where(
+                      (attr) =>
+                          attr.name != null && attr.name!.contains("Hình thức"),
+                    )
+                    .firstOrNull;
+
+                final choiceAttribute = product.attributes!
+                    .where(
+                      (attr) =>
+                          attr.name != null && attr.name!.contains("Lựa chọn"),
+                    )
+                    .firstOrNull;
+
                 return BlocBuilder<SelectBloc<int>, SelectState<int>>(
                   bloc: selectRadioBloc,
                   builder: (context, radioState) {
                     return BlocBuilder<SelectBloc<int>, SelectState<int>>(
                       bloc: selectDropdownBloc,
                       builder: (context, dropdownState) {
-                        final selectedType = radioState.value;
-                        final selectedChoice = dropdownState.value;
+                        // final selectedType = radioState.value;
+                        // final selectedChoice = dropdownState.value;
 
+                        // final validChoices = product.variations!
+                        //     .where(
+                        //       (v) => v.attributeVariations.any(
+                        //         (a) => a.id == selectedType,
+                        //       ),
+                        //     )
+                        //     .map(
+                        //       (v) => v.attributeVariations
+                        //           .firstWhere(
+                        //             (a) => a.attributeId == choiceAttribute.id,
+                        //           )
+                        //           .id,
+                        //     )
+                        //     .toSet()
+                        //     .toList();
+
+                        // final filteredChoiceItems = {
+                        //   for (var c in choiceAttribute.variations)
+                        //     if (validChoices.contains(c.id)) c.id!: c.name!,
+                        // };
+
+                        // final safeSelectedChoice =
+                        //     validChoices.contains(selectedChoice)
+                        //     ? selectedChoice
+                        //     : (validChoices.isNotEmpty
+                        //           ? validChoices.first
+                        //           : null);
+
+                        // if (safeSelectedChoice != selectedChoice &&
+                        //     safeSelectedChoice != null) {
+                        //   WidgetsBinding.instance.addPostFrameCallback((_) {
+                        //     selectDropdownBloc.add(
+                        //       Select(value: safeSelectedChoice),
+                        //     );
+                        //   });
+                        // }
+
+                        // final selectedVariation = product.variations!
+                        //     .firstWhere((v) {
+                        //       final ids = v.attributeVariations
+                        //           .map((a) => a.id)
+                        //           .toList();
+                        //       return ids.contains(selectedType) &&
+                        //           ids.contains(selectedChoice);
+                        //     }, orElse: () => product.variations!.first);
+                        final selectedType = radioState.value ?? 0;
+                        final selectedChoice = dropdownState.value ?? 0;
+
+                        // Kiểm tra variations null hoặc empty
+                        if (product.variations == null ||
+                            product.variations!.isEmpty) {
+                          return Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(16.w),
+                              child: Text(
+                                'Sản phẩm không có biến thể',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          );
+                        }
+
+                        // Logic lọc validChoices giống NewOrderStep2
                         final validChoices = product.variations!
                             .where(
-                              (v) => v.attributeVariations.any(
-                                (a) => a.id == selectedType,
-                              ),
+                              (v) =>
+                                  v.attributeVariations.isNotEmpty &&
+                                  v.attributeVariations.any(
+                                    (a) => a.id == selectedType,
+                                  ),
                             )
-                            .map(
+                            .expand(
                               (v) => v.attributeVariations
-                                  .firstWhere(
-                                    (a) => a.attributeId == choiceAttribute.id,
+                                  .where(
+                                    (a) => a.attributeId == choiceAttribute?.id,
                                   )
-                                  .id,
+                                  .map((a) => a.id)
+                                  .whereType<int>(),
                             )
                             .toSet()
                             .toList();
 
-                        final filteredChoiceItems = {
-                          for (var c in choiceAttribute.variations)
-                            if (validChoices.contains(c.id)) c.id!: c.name!,
-                        };
+                        // Tạo filteredChoiceItems an toàn
+                        final filteredChoiceItems = <int, String>{};
+                        if (choiceAttribute?.variations != null) {
+                          for (var c in choiceAttribute!.variations) {
+                            if (c.id != null &&
+                                c.name != null &&
+                                validChoices.contains(c.id)) {
+                              filteredChoiceItems[c.id!] = c.name!;
+                            }
+                          }
+                        }
 
+                        // Đảm bảo selectedChoice hợp lệ
                         final safeSelectedChoice =
                             validChoices.contains(selectedChoice)
                             ? selectedChoice
@@ -158,6 +281,7 @@ class _ProductDetailMobileState extends State<ProductDetailMobile> {
                                   ? validChoices.first
                                   : null);
 
+                        // Tự động cập nhật nếu selectedChoice không hợp lệ
                         if (safeSelectedChoice != selectedChoice &&
                             safeSelectedChoice != null) {
                           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -167,13 +291,18 @@ class _ProductDetailMobileState extends State<ProductDetailMobile> {
                           });
                         }
 
+                        // Tìm variation với logic an toàn
                         final selectedVariation = product.variations!
                             .firstWhere((v) {
+                              if (v.attributeVariations.isEmpty) return false;
                               final ids = v.attributeVariations
                                   .map((a) => a.id)
+                                  .whereType<int>()
                                   .toList();
                               return ids.contains(selectedType) &&
-                                  ids.contains(selectedChoice);
+                                  ids.contains(
+                                    safeSelectedChoice ?? selectedChoice,
+                                  );
                             }, orElse: () => product.variations!.first);
 
                         return SafeArea(
@@ -196,17 +325,21 @@ class _ProductDetailMobileState extends State<ProductDetailMobile> {
                                     selectedVariation.promotionPrice ?? 0,
                                   ),
                                 ),
-                                ProductRadioSelector(
-                                  name: 'Hình thức',
-                                  selectRadioBloc: selectRadioBloc,
-                                  listChoices: typeAttribute.variations,
-                                ),
-                                ProductDropdownSelector(
-                                  name: 'Lựa chọn',
-                                  selectBloc: selectDropdownBloc,
-                                  items: filteredChoiceItems,
-                                  value: safeSelectedChoice,
-                                ),
+                                if (typeAttribute != null &&
+                                    typeAttribute.variations.isNotEmpty)
+                                  ProductRadioSelector(
+                                    name: 'Hình thức',
+                                    selectRadioBloc: selectRadioBloc,
+                                    listChoices: typeAttribute.variations,
+                                  ),
+                                if (choiceAttribute != null &&
+                                    filteredChoiceItems.isNotEmpty)
+                                  ProductDropdownSelector(
+                                    name: 'Lựa chọn',
+                                    selectBloc: selectDropdownBloc,
+                                    items: filteredChoiceItems,
+                                    value: safeSelectedChoice,
+                                  ),
                                 ProductInfoSection(
                                   name: 'Hoa hồng cho CTV',
                                   value: buildCommissionText(

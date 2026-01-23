@@ -1,3 +1,4 @@
+import 'package:app_smartedu_3220/core/utils/pick_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -8,10 +9,12 @@ import 'title_and_input_cus.dart';
 
 class BirthdayField extends StatefulWidget {
   final TextEditingController controller;
+  final bool isEnabled;
 
   const BirthdayField({
     super.key,
     required this.controller,
+    this.isEnabled = true,
   });
 
   @override
@@ -30,11 +33,20 @@ class _BirthdayFieldState extends State<BirthdayField> {
   }
 
   Future<void> _pickDate() async {
-    final picked = await showDatePicker(
+    // final picked = await showDatePicker(
+    //   context: context,
+    //   firstDate: DateTime(1900),
+    //   lastDate: DateTime.now(),
+    //   initialDate: _getInitialDate(),
+    // );
+
+    final picked = await pickDate(
       context: context,
+      initialDate: widget.controller.text.isNotEmpty
+          ? DateFormat('dd/MM/yyyy').parse(widget.controller.text.trim())
+          : DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
-      initialDate: _getInitialDate(),
     );
 
     if (picked != null) {
@@ -48,6 +60,7 @@ class _BirthdayFieldState extends State<BirthdayField> {
   Widget build(BuildContext context) {
     return TitleAndContentCus(
       title: 'Ngày sinh',
+      isRequired: true,
       input: CustomInputField(
         controller: widget.controller,
         readOnly: true,
@@ -57,14 +70,14 @@ class _BirthdayFieldState extends State<BirthdayField> {
           fontSize: 17.sp,
           fontWeight: FontWeight.w400,
         ),
-        onTap: _pickDate,
+        onTap: widget.isEnabled ? _pickDate : null,
         suffixIcon: IconButton(
           icon: Icon(
             Icons.edit_calendar,
             color: IconColors.iconDefaultSecondary,
             size: 22.w,
           ),
-          onPressed: _pickDate,
+          onPressed: widget.isEnabled ? _pickDate : null,
         ),
       ),
     );

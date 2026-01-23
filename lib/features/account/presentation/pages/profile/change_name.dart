@@ -12,8 +12,8 @@ class ChangeNamePage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ChangeNameMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ChangeNameMobile(),
+          desktop: ChangeNameMobile(),
         ),
       ),
     );

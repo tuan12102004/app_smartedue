@@ -12,8 +12,8 @@ class NotificationPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: NotificationMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: NotificationMobile(),
+          desktop: NotificationMobile(),
         ),
       ),
     );

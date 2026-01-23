@@ -29,7 +29,9 @@ class CustomBottomButton extends StatelessWidget {
         minimum: EdgeInsets.all(16.w),
         child: SizedBox(
           width: double.infinity,
-          height: kBottomNavigationBarHeight,
+          height: MediaQuery.of(context).size.width > 450
+              ? MediaQuery.of(context).size.height * 0.12
+              : kBottomNavigationBarHeight,
           child: child,
         ),
       ),

@@ -14,7 +14,7 @@ class UpdateProfileCustomerParams {
   final int gender;
   final String phone;
   final String email;
-  final String customerType;
+  final List<int> customerCategories;
   final String customerTypeChange;
   final int wardId;
   final int schoolId;
@@ -33,7 +33,7 @@ class UpdateProfileCustomerParams {
     required this.gender,
     required this.phone,
     required this.email,
-    required this.customerType,
+    required this.customerCategories,
     required this.customerTypeChange,
     required this.schoolId,
     required this.wardId,
@@ -63,7 +63,7 @@ class UpdateProfileCustomerUsecase
       phone: param.phone,
       email: param.email,
       schoolId: param.schoolId,
-      customerType: param.customerType,
+      customerCategories: param.customerCategories,
       customerTypeChange: param.customerTypeChange,
       wardId: param.wardId,
       provinceId: param.provinceId,

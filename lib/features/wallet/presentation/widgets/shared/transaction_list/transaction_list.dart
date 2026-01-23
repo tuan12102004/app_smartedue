@@ -24,7 +24,11 @@ class TransactionList extends StatelessWidget {
     final Map<DateTime, List<TransactionEntity>> grouped = {};
 
     for (final transaction in transactions) {
-      if (transaction.createdAt == null) continue;
+      if (transaction.createdAt == null ||
+          (transaction.status != null &&
+              transaction.status!.contains('cancelled'))) {
+        continue;
+      }
 
       final DateTime parsed = DateTime.parse(transaction.createdAt!);
       final DateTime keyDate = DateTime(parsed.year, parsed.month, parsed.day);

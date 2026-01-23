@@ -12,8 +12,8 @@ class ProductListPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ProductListMobile(),
-          desktop: Placeholder(),
-          tablet: Placeholder(),
+          desktop: ProductListMobile(),
+          tablet: ProductListMobile(),
         ),
       ),
     );

@@ -1,11 +1,8 @@
 import 'package:app_smartedu_3220/common/blocs/paginator/paginator_bloc.dart';
-import 'package:app_smartedu_3220/common/blocs/permission/permission_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
-import 'package:app_smartedu_3220/common/enums/dialog_type.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/usecase/usecase.dart';
-import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/account/presentation/blocs/profile/profile_bloc.dart';
 import 'package:app_smartedu_3220/features/customer/presentation/page/customer_list/customer_page.dart';
 import 'package:app_smartedu_3220/features/post/domain/entity/post_entity.dart';
@@ -96,79 +93,6 @@ class _NavigationPageState extends State<NavigationPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<PermissionBloc>()..add(CheckPermissions()),
-      child: BlocConsumer<PermissionBloc, PermissionState>(
-        listenWhen: (prev, curr) => prev != curr,
-        listener: (context, state) {
-          state.maybeWhen(
-            denied: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  showAppDialog(
-                    context,
-                    title: 'Cần quyền truy cập',
-                    content:
-                        'Ứng dụng cần quyền truy cập camera và thư viện ảnh để hoạt động. Vui lòng cấp quyền.',
-                    type: DialogType.ok,
-                    confirmText: 'Cấp quyền',
-                    onConfirm: () {
-                      context.read<PermissionBloc>().add(RequestPermissions());
-                    },
-                  );
-                }
-              });
-            },
-            permanentlyDenied: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  showAppDialog(
-                    context,
-                    title: 'Quyền bị từ chối vĩnh viễn',
-                    content:
-                        'Quyền truy cập đã bị từ chối vĩnh viễn. Vui lòng vào Settings để cấp quyền camera và thư viện ảnh.',
-                    type: DialogType.okCancel,
-                    confirmText: 'Mở Settings',
-                    cancelText: 'Hủy',
-                    onConfirm: () {
-                      context.read<PermissionBloc>().add(OpenAppSettings());
-                    },
-                  );
-                }
-              });
-            },
-            failure: (failure) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  showAppDialog(
-                    context,
-                    title: 'Lỗi quyền truy cập',
-                    content: failure.err,
-                    type: DialogType.ok,
-                  );
-                }
-              });
-            },
-            orElse: () {},
-          );
-        },
-        builder: (context, state) {
-          return state.maybeWhen(
-            granted: () {
-              return _buildMainScaffold(context);
-            },
-            orElse: () {
-              return const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildMainScaffold(BuildContext context) {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => _selectBloc),

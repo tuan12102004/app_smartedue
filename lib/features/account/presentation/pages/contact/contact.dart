@@ -12,8 +12,8 @@ class ContactPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ContactMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ContactMobile(),
+          desktop: ContactMobile(),
         ),
       ),
     );

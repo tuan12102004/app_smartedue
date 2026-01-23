@@ -1,3 +1,6 @@
+import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
+import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/features/account/presentation/blocs/profile/profile_bloc.dart';
 import 'package:app_smartedu_3220/features/wallet/presentation/widgets/wallet_widget_module.dart';
@@ -19,13 +22,27 @@ class _BeneficiaryInfoMobileState extends State<BeneficiaryInfoMobile> {
     return BlocProvider.value(
       value: sl<ProfileBloc>(),
       child: Scaffold(
-        appBar: WalletAppBar(
-          label: 'Thông tin thụ hưởng',
-          showTrailing: true,
-          showEditAction: true,
-          onEditPressed: () {
-            context.push('/wallet/infomation/edit');
-          },
+        appBar: CustomAppbar(
+          visibleBottom: false,
+          title: Text(
+            'Thông tin thụ hưởng',
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: Colors.black,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          actions: [
+            CustomAdaptiveTapEffect(
+              onPressed: () {
+                context.push('/wallet/infomation/edit');
+              },
+              child: Icon(
+                Icons.edit,
+                color: IconColors.iconNavigationBarEnabled,
+                size: 20.w,
+              ),
+            ),
+          ],
         ),
         body: SafeArea(
           child: BlocBuilder<ProfileBloc, ProfileState>(

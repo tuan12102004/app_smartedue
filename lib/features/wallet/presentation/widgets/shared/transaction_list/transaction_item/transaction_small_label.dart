@@ -15,8 +15,6 @@ class TransactionSmallLabel extends StatelessWidget {
         color: TextColors.textDefaultSecondary,
         fontSize: 13.sp,
         fontWeight: FontWeight.w400,
-        height: (18 / 13).sp,
-        letterSpacing: -0.08.sp,
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'package:app_smartedu_3220/core/errors/server_exception.dart';
 import 'package:app_smartedu_3220/core/network/dio_client.dart';
 import 'package:app_smartedu_3220/features/auth/data/models/email_phone_exist/email_phone_exist_model.dart';
 import 'package:app_smartedu_3220/features/auth/data/models/login_model/login_model.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:injectable/injectable.dart';
 
 abstract interface class AuthRemoteDatasource {
@@ -35,6 +36,8 @@ abstract interface class AuthRemoteDatasource {
     required String password,
     required String passwordConfirm,
   });
+
+  Future<bool> updateDeviceToken();
 }
 
 @Injectable(as: AuthRemoteDatasource)
@@ -216,6 +219,33 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       }
 
       return res.data['message'] as String;
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(
+        err: e.toString(),
+        type: ServerExceptionType.systemError,
+      );
+    }
+  }
+
+  @override
+  Future<bool> updateDeviceToken() async {
+    try {
+      final String? deviceToken = await FirebaseMessaging.instance.getToken();
+      print(deviceToken);
+
+      final res = await dioClient.request(
+        ApiUrls.updateDeviceToken,
+        DioMethod.put,
+        data: {"device_token": deviceToken},
+      );
+
+      if (res.statusCode != 200) {
+        throw ServerException(err: '', type: ServerExceptionType.systemError);
+      }
+
+      return true;
     } on ServerException {
       rethrow;
     } catch (e) {

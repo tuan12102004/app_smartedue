@@ -91,8 +91,6 @@ class WithdrawInputField extends StatelessWidget {
       color: TextColors.textDefaultQuaternary,
       fontSize: 17.sp,
       fontWeight: FontWeight.w400,
-      height: (22 / 17).sp,
-      letterSpacing: -0.43.sp,
     );
   }
 
@@ -101,8 +99,6 @@ class WithdrawInputField extends StatelessWidget {
       color: TextColors.textDefaultPrimary,
       fontSize: 17.sp,
       fontWeight: FontWeight.w400,
-      height: (22 / 17).sp,
-      letterSpacing: -0.43.sp,
     );
   }
 
@@ -111,8 +107,6 @@ class WithdrawInputField extends StatelessWidget {
       color: TextColors.textInputFieldWrongMessage,
       fontSize: 12.sp,
       fontWeight: FontWeight.w400,
-      height: (16 / 12).sp,
-      letterSpacing: 0,
     );
   }
 }

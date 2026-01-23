@@ -12,8 +12,8 @@ class HomePage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: HomeMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: HomeMobile(),
+          desktop: HomeMobile(),
         ),
       ),
     );

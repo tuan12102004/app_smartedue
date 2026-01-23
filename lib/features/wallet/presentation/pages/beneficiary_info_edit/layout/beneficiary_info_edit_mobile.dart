@@ -1,5 +1,6 @@
 import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
 import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/core/utils/util_methods.dart';
 import 'package:app_smartedu_3220/features/account/presentation/blocs/profile/profile_bloc.dart';
@@ -53,10 +54,10 @@ class _BeneficiaryInfoEditMobileState extends State<BeneficiaryInfoEditMobile> {
 
   @override
   void dispose() {
-    _dropDownBloc.close();
-    _markChangeBloc.close();
-    _walletBloc.close();
-    _profileBloc.close();
+    // _dropDownBloc.close();
+    // _markChangeBloc.close();
+    // _walletBloc.close();
+    // _profileBloc.close();
     _creditNumberController.dispose();
     _nameController.dispose();
     super.dispose();
@@ -110,7 +111,16 @@ class _BeneficiaryInfoEditMobileState extends State<BeneficiaryInfoEditMobile> {
         child: BlocBuilder<SelectBloc<int>, SelectState<int>>(
           builder: (context, selectState) {
             return Scaffold(
-              appBar: WalletAppBar(label: 'Chỉnh sửa', showTrailing: false),
+              appBar: CustomAppbar(
+                visibleBottom: false,
+                title: Text(
+                  'Chỉnh sửa',
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
               body: SafeArea(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.all(16.r),

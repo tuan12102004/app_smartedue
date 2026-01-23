@@ -12,8 +12,8 @@ class ChangePhonePage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: ChangePhoneMobile(),
-          tablet: Placeholder(),
-          desktop: Placeholder(),
+          tablet: ChangePhoneMobile(),
+          desktop: ChangePhoneMobile(),
         ),
       ),
     );

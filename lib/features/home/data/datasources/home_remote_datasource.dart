@@ -46,9 +46,12 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
               slider.plainKey != null && slider.plainKey!.contains("home"),
         );
       } else {
-        throw ServerException(
-          err: 'Null',
-          type: ServerExceptionType.systemError,
+        return SliderModel(
+          id: null,
+          name: null,
+          desc: null,
+          plainKey: null,
+          items: [],
         );
       }
 

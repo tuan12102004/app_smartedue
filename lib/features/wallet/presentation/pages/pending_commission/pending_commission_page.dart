@@ -11,8 +11,8 @@ class PendingCommissionPage extends StatelessWidget {
     return UnfocusWidget(
       child: ResponsiveLayout(
         mobile: PendingCommissionMobile(),
-        tablet: const Placeholder(),
-        desktop: const Placeholder(),
+        tablet: PendingCommissionMobile(),
+        desktop: PendingCommissionMobile(),
       ),
     );
   }

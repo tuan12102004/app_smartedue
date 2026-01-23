@@ -12,8 +12,8 @@ class PostListPage extends StatelessWidget {
       body: UnfocusWidget(
         child: ResponsiveLayout(
           mobile: PostListMobile(),
-          desktop: Placeholder(),
-          tablet: Placeholder(),
+          desktop: PostListMobile(),
+          tablet: PostListMobile(),
         ),
       ),
     );
