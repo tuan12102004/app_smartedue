@@ -40,7 +40,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onLogin(Login event, Emitter<AuthState> emit) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(isLoading: true, unActiveAccount: false));
 
     final result = await loginUsecase(
       LoginParams(phone: event.phone, password: event.password),
@@ -66,6 +66,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             state.copyWith(
               isLoading: false,
               accessToken: null,
+              unActiveAccount: true,
               failure: Failure(err: "Vui lòng chờ admin xác nhận tài khoản."),
             ),
           );

@@ -103,7 +103,9 @@ class _LoginMobileState extends State<LoginMobile> {
         if (sl<DialogObserverBloc>().state.dialogQuantity > 0) {
           context.pop();
         }
-        context.pop();
+        if (!state.unActiveAccount) {
+          context.pop();
+        }
         showAppToast(
           context,
           des: state.failure!.err,

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthState implements DiagnosticableTreeMixin {
 
- bool get isLoading; bool get emailExist; bool get phoneExist; bool get updateTokenSuccess; String? get accessToken; String? get resultSignUp; String? get resultForgotPass; Failure? get failure;
+ bool get isLoading; bool get emailExist; bool get phoneExist; bool get updateTokenSuccess; bool get unActiveAccount; String? get accessToken; String? get resultSignUp; String? get resultForgotPass; Failure? get failure;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,21 +26,21 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('updateTokenSuccess', updateTokenSuccess))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('updateTokenSuccess', updateTokenSuccess))..add(DiagnosticsProperty('unActiveAccount', unActiveAccount))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.updateTokenSuccess, updateTokenSuccess) || other.updateTokenSuccess == updateTokenSuccess)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.updateTokenSuccess, updateTokenSuccess) || other.updateTokenSuccess == updateTokenSuccess)&&(identical(other.unActiveAccount, unActiveAccount) || other.unActiveAccount == unActiveAccount)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,updateTokenSuccess,accessToken,resultSignUp,resultForgotPass,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,updateTokenSuccess,unActiveAccount,accessToken,resultSignUp,resultForgotPass,failure);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, updateTokenSuccess: $updateTokenSuccess, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
+  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, updateTokenSuccess: $updateTokenSuccess, unActiveAccount: $unActiveAccount, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, bool emailExist, bool phoneExist, bool updateTokenSuccess, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
+ bool isLoading, bool emailExist, bool phoneExist, bool updateTokenSuccess, bool unActiveAccount, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
 });
 
 
@@ -68,12 +68,13 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? updateTokenSuccess = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? updateTokenSuccess = null,Object? unActiveAccount = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,emailExist: null == emailExist ? _self.emailExist : emailExist // ignore: cast_nullable_to_non_nullable
 as bool,phoneExist: null == phoneExist ? _self.phoneExist : phoneExist // ignore: cast_nullable_to_non_nullable
 as bool,updateTokenSuccess: null == updateTokenSuccess ? _self.updateTokenSuccess : updateTokenSuccess // ignore: cast_nullable_to_non_nullable
+as bool,unActiveAccount: null == unActiveAccount ? _self.unActiveAccount : unActiveAccount // ignore: cast_nullable_to_non_nullable
 as bool,accessToken: freezed == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String?,resultSignUp: freezed == resultSignUp ? _self.resultSignUp : resultSignUp // ignore: cast_nullable_to_non_nullable
 as String?,resultForgotPass: freezed == resultForgotPass ? _self.resultForgotPass : resultForgotPass // ignore: cast_nullable_to_non_nullable
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  bool unActiveAccount,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.unActiveAccount,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTo
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  bool unActiveAccount,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);}
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.unActiveAccount,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -198,10 +199,10 @@ return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTo
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  bool emailExist,  bool phoneExist,  bool updateTokenSuccess,  bool unActiveAccount,  String? accessToken,  String? resultSignUp,  String? resultForgotPass,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
+return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTokenSuccess,_that.unActiveAccount,_that.accessToken,_that.resultSignUp,_that.resultForgotPass,_that.failure);case _:
   return null;
 
 }
@@ -213,13 +214,14 @@ return $default(_that.isLoading,_that.emailExist,_that.phoneExist,_that.updateTo
 
 
 class _AuthState with DiagnosticableTreeMixin implements AuthState {
-  const _AuthState({this.isLoading = false, this.emailExist = false, this.phoneExist = false, this.updateTokenSuccess = false, this.accessToken, this.resultSignUp, this.resultForgotPass, this.failure});
+  const _AuthState({this.isLoading = false, this.emailExist = false, this.phoneExist = false, this.updateTokenSuccess = false, this.unActiveAccount = false, this.accessToken, this.resultSignUp, this.resultForgotPass, this.failure});
   
 
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool emailExist;
 @override@JsonKey() final  bool phoneExist;
 @override@JsonKey() final  bool updateTokenSuccess;
+@override@JsonKey() final  bool unActiveAccount;
 @override final  String? accessToken;
 @override final  String? resultSignUp;
 @override final  String? resultForgotPass;
@@ -236,21 +238,21 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('updateTokenSuccess', updateTokenSuccess))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('emailExist', emailExist))..add(DiagnosticsProperty('phoneExist', phoneExist))..add(DiagnosticsProperty('updateTokenSuccess', updateTokenSuccess))..add(DiagnosticsProperty('unActiveAccount', unActiveAccount))..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('resultSignUp', resultSignUp))..add(DiagnosticsProperty('resultForgotPass', resultForgotPass))..add(DiagnosticsProperty('failure', failure));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.updateTokenSuccess, updateTokenSuccess) || other.updateTokenSuccess == updateTokenSuccess)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.emailExist, emailExist) || other.emailExist == emailExist)&&(identical(other.phoneExist, phoneExist) || other.phoneExist == phoneExist)&&(identical(other.updateTokenSuccess, updateTokenSuccess) || other.updateTokenSuccess == updateTokenSuccess)&&(identical(other.unActiveAccount, unActiveAccount) || other.unActiveAccount == unActiveAccount)&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.resultSignUp, resultSignUp) || other.resultSignUp == resultSignUp)&&(identical(other.resultForgotPass, resultForgotPass) || other.resultForgotPass == resultForgotPass)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,updateTokenSuccess,accessToken,resultSignUp,resultForgotPass,failure);
+int get hashCode => Object.hash(runtimeType,isLoading,emailExist,phoneExist,updateTokenSuccess,unActiveAccount,accessToken,resultSignUp,resultForgotPass,failure);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, updateTokenSuccess: $updateTokenSuccess, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
+  return 'AuthState(isLoading: $isLoading, emailExist: $emailExist, phoneExist: $phoneExist, updateTokenSuccess: $updateTokenSuccess, unActiveAccount: $unActiveAccount, accessToken: $accessToken, resultSignUp: $resultSignUp, resultForgotPass: $resultForgotPass, failure: $failure)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, bool emailExist, bool phoneExist, bool updateTokenSuccess, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
+ bool isLoading, bool emailExist, bool phoneExist, bool updateTokenSuccess, bool unActiveAccount, String? accessToken, String? resultSignUp, String? resultForgotPass, Failure? failure
 });
 
 
@@ -278,12 +280,13 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? updateTokenSuccess = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? emailExist = null,Object? phoneExist = null,Object? updateTokenSuccess = null,Object? unActiveAccount = null,Object? accessToken = freezed,Object? resultSignUp = freezed,Object? resultForgotPass = freezed,Object? failure = freezed,}) {
   return _then(_AuthState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,emailExist: null == emailExist ? _self.emailExist : emailExist // ignore: cast_nullable_to_non_nullable
 as bool,phoneExist: null == phoneExist ? _self.phoneExist : phoneExist // ignore: cast_nullable_to_non_nullable
 as bool,updateTokenSuccess: null == updateTokenSuccess ? _self.updateTokenSuccess : updateTokenSuccess // ignore: cast_nullable_to_non_nullable
+as bool,unActiveAccount: null == unActiveAccount ? _self.unActiveAccount : unActiveAccount // ignore: cast_nullable_to_non_nullable
 as bool,accessToken: freezed == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String?,resultSignUp: freezed == resultSignUp ? _self.resultSignUp : resultSignUp // ignore: cast_nullable_to_non_nullable
 as String?,resultForgotPass: freezed == resultForgotPass ? _self.resultForgotPass : resultForgotPass // ignore: cast_nullable_to_non_nullable
