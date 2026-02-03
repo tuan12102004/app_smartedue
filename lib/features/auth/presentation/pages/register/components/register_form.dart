@@ -54,6 +54,12 @@ class RegisterForm extends StatelessWidget {
               keyboardType: TextInputType.text,
               textInputAction: TextInputAction.next,
               controller: fullNameCon,
+              validator: (val) {
+                if (val != null && (val.length < 2 || val.length > 50)) {
+                  return 'Họ tên phải có từ 2 đến 50 ký tự';
+                }
+                return null;
+              },
             ),
 
             BlocBuilder<SelectBloc<int>, SelectState<int>>(
@@ -113,6 +119,16 @@ class RegisterForm extends StatelessWidget {
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               inputFormatters: [TextFormatter.phoneFormat],
+              validator: (val) {
+                if (val != null) {
+                  final phone = val.trim().replaceAll(" ", "");
+                  final regex = RegExp(r'^0[3|5|7|8|9][0-9]{8}$');
+                  if (!regex.hasMatch(phone)) {
+                    return 'Số điện thoại không đúng định dạng';
+                  }
+                }
+                return null;
+              },
             ),
 
             CustomInputField(
@@ -140,6 +156,12 @@ class RegisterForm extends StatelessWidget {
               paswordNode: passFocus,
               onEditingComplete: () =>
                   FocusScope.of(context).requestFocus(confirmPassFocus),
+              validator: (value) {
+                if (value != null && (value.length < 6 || value.length > 20)) {
+                  return 'Mật khẩu phải có từ 6 đến 20 ký tự';
+                }
+                return null;
+              },
             ),
 
             CustomPassField(
