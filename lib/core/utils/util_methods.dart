@@ -432,6 +432,28 @@ void onLogout(
   );
 }
 
+// Delete account
+void onDeleteAccount(
+  BuildContext context, {
+  DialogType type = DialogType.okCancel,
+}) async {
+  await showAppDialog(
+    context,
+    title: 'Xóa tài khoản',
+    content: 'Bạn muốn xóa tài khoản?',
+    cancelColor: TextColors.textBrandSecondary,
+    confirmColor: TextColors.textBrandPrimary,
+    onConfirm: () async {
+      sl<SharedPrefsService>().clearLocalData();
+      await resetDi();
+      if (context.mounted) {
+        context.go('/auth/login');
+      }
+    },
+    type: type,
+  );
+}
+
 Future<void> openLink({
   required BuildContext context,
   required String link,

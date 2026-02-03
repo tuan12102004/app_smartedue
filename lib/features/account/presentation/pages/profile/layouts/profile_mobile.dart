@@ -1,4 +1,5 @@
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_button.dart';
+import 'package:app_smartedu_3220/common/widgets/custom_adaptive_tap_effect.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/consts/app_colors.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
@@ -200,6 +201,18 @@ class ProfileMobile extends StatelessWidget {
                             color: IconColors.iconDefaultPrimary,
                           ),
                         ],
+                      ),
+                    ),
+
+                    CustomAdaptiveTapEffect(
+                      onPressed: () {
+                        onDeleteAccount(context);
+                      },
+                      child: Text(
+                        'Xóa tài khoản',
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          color: TextColors.textErrorPrimary,
+                        ),
                       ),
                     ),
 
