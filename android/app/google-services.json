@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:165561437449:android:0fa0b5634b3077c29a97d8",
+        "mobilesdk_app_id": "1:165561437449:android:cce5713ed43dc5859a97d8",
         "android_client_info": {
-          "package_name": "com.mvvtech.smartedu.app_smartedu_3220"
+          "package_name": "com.mvvtech.smartedu"
         }
       },
       "oauth_client": [],

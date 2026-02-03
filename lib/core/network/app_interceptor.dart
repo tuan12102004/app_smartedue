@@ -43,7 +43,8 @@ class AppInterceptor extends Interceptor {
         return handler.reject(
           DioException(
             requestOptions: options,
-            type: DioExceptionType.expiredToken,
+            type: DioExceptionType.unknown,
+            error: 'expiredToken',
           ),
         );
       } else {

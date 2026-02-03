@@ -63,7 +63,7 @@ class DioClient {
         }
       }
 
-      if (errType == DioExceptionType.expiredToken) {
+      if (errType == DioExceptionType.unknown && e.error == 'expiredToken') {
         // If token is expired
         throw ServerException(err: "", type: ServerExceptionType.expiredToken);
       } else if (errType == DioExceptionType.connectionError) {

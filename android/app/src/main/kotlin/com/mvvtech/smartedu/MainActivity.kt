@@ -1,4 +1,4 @@
-package com.mvvtech.smartedu.app_smartedu_3220
+package com.mvvtech.smartedu
 
 import io.flutter.embedding.android.FlutterActivity
 

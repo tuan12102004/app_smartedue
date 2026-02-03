@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBwhtIelf2ty0NP-w7Hgh7PUEeXZAMmG6U',
-    appId: '1:165561437449:android:0fa0b5634b3077c29a97d8',
+    appId: '1:165561437449:android:cce5713ed43dc5859a97d8',
     messagingSenderId: '165561437449',
     projectId: 'eduviettel-72c3f',
     storageBucket: 'eduviettel-72c3f.firebasestorage.app',
@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBWb_KXtpSYLF0mCN_lg067EMiMpIDUZFM',
-    appId: '1:165561437449:ios:24b74c24b6e6d3f19a97d8',
+    appId: '1:165561437449:ios:f12df7310e31eb969a97d8',
     messagingSenderId: '165561437449',
     projectId: 'eduviettel-72c3f',
     storageBucket: 'eduviettel-72c3f.firebasestorage.app',
-    iosBundleId: 'com.mvvtech.smartedu.appSmartedu3220',
+    iosBundleId: 'com.mvvtech.smartedu',
   );
+
 }
