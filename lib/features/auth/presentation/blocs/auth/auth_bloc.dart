@@ -110,8 +110,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         passwordConfirm: event.passwordConfirm,
         fullname: event.fullname,
         phone: event.phone,
-        birthday: event.birthday,
-        gender: event.gender,
+        // birthday: event.birthday,
+        // gender: event.gender,
       ),
     );
 

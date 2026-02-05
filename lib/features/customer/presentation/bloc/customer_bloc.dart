@@ -160,9 +160,9 @@ class CustomerBloc extends Bloc<CustomerEvent, CustomerState> {
       final result = await addNewCustomerUsecase.call(
         AddNewCustomerParam(
           fullname: event.fullname,
-          birthday: event.birthday,
+          // birthday: event.birthday,
           unitCode: event.unitCode,
-          gender: event.gender,
+          // gender: event.gender,
           phone: event.phone,
           email: event.email,
           customerCategories: event.customerCategories,

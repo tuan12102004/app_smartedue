@@ -22,8 +22,8 @@ abstract interface class CustomerRemoteDatasource {
 
   Future<int> addNewCustomer({
     required String fullname,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
     required String phone,
     required String email,
     required List<int> customerCategories,
@@ -80,8 +80,8 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
   @override
   Future<int> addNewCustomer({
     required String fullname,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
     required String phone,
     required String email,
     required List<int> customerCategories,
@@ -98,8 +98,8 @@ class CustomerRemoteDatasourceIml implements CustomerRemoteDatasource {
     try {
       final formData = FormData.fromMap({
         'fullname': fullname,
-        'birthday': birthday,
-        'gender': gender,
+        // 'birthday': birthday,
+        // 'gender': gender,
         'phone': phone,
         'email': email,
         'address': null,

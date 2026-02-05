@@ -18,8 +18,8 @@ sealed class AuthEvent with _$AuthEvent {
     required String passwordConfirm,
     required String fullname,
     required String phone,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
   }) = SignUp;
 
   const factory AuthEvent.forgotPass({

@@ -27,8 +27,8 @@ abstract interface class AuthRemoteDatasource {
     required String passwordConfirm,
     required String fullname,
     required String phone,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
   });
 
   Future<String> forgotPass({
@@ -139,8 +139,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required String passwordConfirm,
     required String fullname,
     required String phone,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
   }) async {
     try {
       final res = await dioClient.request(
@@ -152,8 +152,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
           "password_confirmation": passwordConfirm,
           "fullname": fullname,
           "phone": phone.replaceAll(" ", ""),
-          "birthday": birthday,
-          "gender": gender,
+          // "birthday": birthday,
+          // "gender": gender,
         },
       );
 

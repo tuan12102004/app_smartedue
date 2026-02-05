@@ -293,49 +293,57 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i568.DioClient>(() => registerModule.dioClient);
     gh.lazySingleton<_i198.CartBloc>(() => _i198.CartBloc());
-    gh.lazySingleton<_i64.SharedPrefsService>(
-      () => registerModule.sharedPrefsService(gh<_i460.SharedPreferences>()),
-    );
-    gh.factory<_i785.AuthRemoteDatasource>(
-      () => _i785.AuthRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
-    );
     gh.lazySingleton<_i476.GetAllAreRemoteDatasource>(
       () =>
           _i476.GetAllAreRemoteDatasourceIml(dioClient: gh<_i568.DioClient>()),
     );
-    gh.factory<_i785.WalletRemoteDatasource>(
-      () => _i785.WalletRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    gh.factory<_i785.AuthRemoteDatasource>(
+      () => _i785.AuthRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
     );
     gh.lazySingleton<_i979.GetAllSchoolRemoteDatasource>(
       () => _i979.GetAllSchoolRemoteDatasourceIml(
         dioClient: gh<_i568.DioClient>(),
       ),
     );
+    gh.factory<_i785.WalletRemoteDatasource>(
+      () => _i785.WalletRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    );
     gh.factory<_i307.NotiRemoteDatasource>(
       () => _i307.NotiRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    );
+    gh.lazySingleton<_i599.GetAllSchoolRepository>(
+      () => _i1072.GetAllSchoolRepositoryIml(
+        getAllSchoolRemoteDatasource: gh<_i979.GetAllSchoolRemoteDatasource>(),
+      ),
     );
     gh.lazySingleton<_i377.ProvinceAndWardRemoteDatasource>(
       () => _i377.ProvinceAndWardRemoteDatasourceIml(
         dioClient: gh<_i568.DioClient>(),
       ),
     );
-    gh.factory<_i971.OrderRemoteDatasource>(
-      () => _i971.OrderRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
-    );
     gh.factory<_i545.HomeRemoteDatasource>(
       () => _i545.HomeRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
     );
-    gh.factory<_i380.NotiRepository>(
-      () => _i119.NotiRepositoryImpl(
-        notiRemoteDatasource: gh<_i307.NotiRemoteDatasource>(),
+    gh.factory<_i971.OrderRemoteDatasource>(
+      () => _i971.OrderRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    );
+    gh.lazySingleton<_i856.GetAllAreaRepository>(
+      () => _i338.GetAllAreaRepositoryIml(
+        getAllAreRemoteDatasource: gh<_i476.GetAllAreRemoteDatasource>(),
       ),
     );
     gh.factory<_i630.CustomerRemoteDatasource>(
       () => _i630.CustomerRemoteDatasourceIml(dioClient: gh<_i568.DioClient>()),
     );
-    gh.lazySingleton<_i599.GetAllSchoolRepository>(
-      () => _i1072.GetAllSchoolRepositoryIml(
-        getAllSchoolRemoteDatasource: gh<_i979.GetAllSchoolRemoteDatasource>(),
+    gh.lazySingleton<_i392.ProvinceAndWardRepository>(
+      () => _i440.ProvinceAndWardRepositoryIml(
+        provinceAndWardRemoteDatasource:
+            gh<_i377.ProvinceAndWardRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i380.NotiRepository>(
+      () => _i119.NotiRepositoryImpl(
+        notiRemoteDatasource: gh<_i307.NotiRemoteDatasource>(),
       ),
     );
     gh.factory<_i646.PostRemoteDatasource>(
@@ -344,17 +352,165 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i617.GeneralRemoteDatasource>(
       () => _i617.GeneralRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
     );
+    gh.factory<_i102.ProductRemoteDatasource>(
+      () => _i102.ProductRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    );
+    gh.lazySingleton<_i64.SharedPrefsService>(
+      () => registerModule.sharedPrefsService(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i862.ProfileRemoteDatasource>(
+      () => _i862.ProfileRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    );
+    gh.lazySingleton<_i234.GetAllSchoolUsecase>(
+      () => _i234.GetAllSchoolUsecase(
+        getAllSchoolRepository: gh<_i599.GetAllSchoolRepository>(),
+      ),
+    );
+    gh.factory<_i410.DeleteNotiUsecase>(
+      () => _i410.DeleteNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
+    );
+    gh.factory<_i65.GetAllNotiUsecase>(
+      () => _i65.GetAllNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
+    );
+    gh.factory<_i815.GetDetailNotiUsecase>(
+      () => _i815.GetDetailNotiUsecase(
+        notiRepository: gh<_i380.NotiRepository>(),
+      ),
+    );
+    gh.factory<_i70.ReadAllNotiUsecase>(
+      () => _i70.ReadAllNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
+    );
+    gh.factory<_i1062.ReadNotiUsecase>(
+      () => _i1062.ReadNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
+    );
+    gh.lazySingleton<_i366.GetAllAreaUsecase>(
+      () => _i366.GetAllAreaUsecase(
+        getAllAreaRepository: gh<_i856.GetAllAreaRepository>(),
+      ),
+    );
+    gh.factory<_i420.GetAllProvinceUsecase>(
+      () => _i420.GetAllProvinceUsecase(
+        provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
+      ),
+    );
+    gh.factory<_i157.GetAllWardUsecase>(
+      () => _i157.GetAllWardUsecase(
+        provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
+      ),
+    );
+    gh.factory<_i691.ProductRepository>(
+      () => _i103.ProductRepositoryImpl(
+        productRemoteDatasource: gh<_i102.ProductRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i653.GeneralRepository>(
+      () => _i955.GeneralRepositoryImpl(
+        generalRemoteDatasource: gh<_i617.GeneralRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i240.HomeRepository>(
+      () => _i203.HomeRepositoryImpl(
+        homeRemoteDatasource: gh<_i545.HomeRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i120.AuthRepository>(
+      () => _i310.AuthRepositoryImpl(
+        authRemoteDatasource: gh<_i785.AuthRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i83.CustomerRepository>(
+      () => _i1045.CustomerRepositoryIml(
+        customerRemoteDatasource: gh<_i630.CustomerRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i973.ProfileRepository>(
+      () => _i1058.ProfileRepositoryImpl(
+        profileRemoteDatasource: gh<_i862.ProfileRemoteDatasource>(),
+      ),
+    );
+    gh.factory<_i123.WalletRepository>(
+      () => _i722.WalletRepositoryImpl(
+        walletRemoteDatasource: gh<_i785.WalletRemoteDatasource>(),
+      ),
+    );
     gh.factory<_i797.OrderRepository>(
       () => _i205.OrderRepositoryImpl(
         orderRemoteDatasource: gh<_i971.OrderRemoteDatasource>(),
       ),
     );
-    gh.factory<_i102.ProductRemoteDatasource>(
-      () => _i102.ProductRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
+    gh.factory<_i1068.PostRepository>(
+      () => _i106.PostRepositoryImpl(
+        postRemoteDatasource: gh<_i646.PostRemoteDatasource>(),
+      ),
     );
-    gh.factory<_i120.AuthRepository>(
-      () => _i310.AuthRepositoryImpl(
-        authRemoteDatasource: gh<_i785.AuthRemoteDatasource>(),
+    gh.factory<_i547.GetProductFeaturedUsecase>(
+      () => _i547.GetProductFeaturedUsecase(
+        homeRepository: gh<_i240.HomeRepository>(),
+      ),
+    );
+    gh.factory<_i842.GetSlidersUsecase>(
+      () => _i842.GetSlidersUsecase(homeRepository: gh<_i240.HomeRepository>()),
+    );
+    gh.factory<_i236.GetStatisticUsecase>(
+      () =>
+          _i236.GetStatisticUsecase(homeRepository: gh<_i240.HomeRepository>()),
+    );
+    gh.factory<_i343.GetAllBanksUsecase>(
+      () => _i343.GetAllBanksUsecase(
+        walletRepository: gh<_i123.WalletRepository>(),
+      ),
+    );
+    gh.factory<_i588.GetBalanceUsecase>(
+      () => _i588.GetBalanceUsecase(
+        walletRepository: gh<_i123.WalletRepository>(),
+      ),
+    );
+    gh.factory<_i803.GetListTransactionsUsecase>(
+      () => _i803.GetListTransactionsUsecase(
+        walletRepository: gh<_i123.WalletRepository>(),
+      ),
+    );
+    gh.factory<_i813.RequestWithdrawUsecase>(
+      () => _i813.RequestWithdrawUsecase(
+        walletRepository: gh<_i123.WalletRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i737.NotiBloc>(
+      () => _i737.NotiBloc(
+        readAllNotiUsecase: gh<_i70.ReadAllNotiUsecase>(),
+        getDetailNotiUsecase: gh<_i815.GetDetailNotiUsecase>(),
+        readNotiUsecase: gh<_i1062.ReadNotiUsecase>(),
+        deleteNotiUsecase: gh<_i410.DeleteNotiUsecase>(),
+      ),
+    );
+    gh.factory<_i1019.ChangePasswordUsecase>(
+      () => _i1019.ChangePasswordUsecase(
+        profileRepository: gh<_i973.ProfileRepository>(),
+      ),
+    );
+    gh.factory<_i585.GetDetailUserUsecase>(
+      () => _i585.GetDetailUserUsecase(
+        profileRepository: gh<_i973.ProfileRepository>(),
+      ),
+    );
+    gh.factory<_i700.UpdateUserUsecase>(
+      () => _i700.UpdateUserUsecase(
+        profileRepository: gh<_i973.ProfileRepository>(),
+      ),
+    );
+    gh.factory<_i312.GetDetailPostUsecase>(
+      () => _i312.GetDetailPostUsecase(
+        postRepository: gh<_i1068.PostRepository>(),
+      ),
+    );
+    gh.factory<_i398.GetPostsUsecase>(
+      () => _i398.GetPostsUsecase(postRepository: gh<_i1068.PostRepository>()),
+    );
+    gh.factory<_i186.HomeBloc>(
+      () => _i186.HomeBloc(
+        getSlidersUsecase: gh<_i842.GetSlidersUsecase>(),
+        getStatisticUsecase: gh<_i236.GetStatisticUsecase>(),
+        getProductFeaturedUsecase: gh<_i547.GetProductFeaturedUsecase>(),
       ),
     );
     gh.factory<_i64.CheckEmailPhoneExistUsecase>(
@@ -382,188 +538,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1067.VerifyOtpUsecase>(
       () => _i1067.VerifyOtpUsecase(authRepository: gh<_i120.AuthRepository>()),
     );
-    gh.factory<_i862.ProfileRemoteDatasource>(
-      () => _i862.ProfileRemoteDatasourceImpl(dioClient: gh<_i568.DioClient>()),
-    );
-    gh.factory<_i1068.PostRepository>(
-      () => _i106.PostRepositoryImpl(
-        postRemoteDatasource: gh<_i646.PostRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i691.ProductRepository>(
-      () => _i103.ProductRepositoryImpl(
-        productRemoteDatasource: gh<_i102.ProductRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i966.OtpBloc>(
-      () => _i966.OtpBloc(
-        sendOtpUsecase: gh<_i390.SendOtpUsecase>(),
-        verifyOtpUsecase: gh<_i1067.VerifyOtpUsecase>(),
-      ),
-    );
-    gh.lazySingleton<_i856.GetAllAreaRepository>(
-      () => _i338.GetAllAreaRepositoryIml(
-        getAllAreRemoteDatasource: gh<_i476.GetAllAreRemoteDatasource>(),
-      ),
-    );
-    gh.lazySingleton<_i392.ProvinceAndWardRepository>(
-      () => _i440.ProvinceAndWardRepositoryIml(
-        provinceAndWardRemoteDatasource:
-            gh<_i377.ProvinceAndWardRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i973.ProfileRepository>(
-      () => _i1058.ProfileRepositoryImpl(
-        profileRemoteDatasource: gh<_i862.ProfileRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i1019.ChangePasswordUsecase>(
-      () => _i1019.ChangePasswordUsecase(
-        profileRepository: gh<_i973.ProfileRepository>(),
-      ),
-    );
-    gh.factory<_i585.GetDetailUserUsecase>(
-      () => _i585.GetDetailUserUsecase(
-        profileRepository: gh<_i973.ProfileRepository>(),
-      ),
-    );
-    gh.factory<_i700.UpdateUserUsecase>(
-      () => _i700.UpdateUserUsecase(
-        profileRepository: gh<_i973.ProfileRepository>(),
-      ),
-    );
-    gh.factory<_i312.GetDetailPostUsecase>(
-      () => _i312.GetDetailPostUsecase(
-        postRepository: gh<_i1068.PostRepository>(),
-      ),
-    );
-    gh.factory<_i398.GetPostsUsecase>(
-      () => _i398.GetPostsUsecase(postRepository: gh<_i1068.PostRepository>()),
-    );
-    gh.factory<_i240.HomeRepository>(
-      () => _i203.HomeRepositoryImpl(
-        homeRemoteDatasource: gh<_i545.HomeRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i123.WalletRepository>(
-      () => _i722.WalletRepositoryImpl(
-        walletRemoteDatasource: gh<_i785.WalletRemoteDatasource>(),
-      ),
-    );
-    gh.lazySingleton<_i234.GetAllSchoolUsecase>(
-      () => _i234.GetAllSchoolUsecase(
-        getAllSchoolRepository: gh<_i599.GetAllSchoolRepository>(),
-      ),
-    );
-    gh.factory<_i989.AddNewOrderUsecase>(
-      () => _i989.AddNewOrderUsecase(
-        orderRepository: gh<_i797.OrderRepository>(),
-      ),
-    );
-    gh.factory<_i1012.GetOrderDetailUsecase>(
-      () => _i1012.GetOrderDetailUsecase(
-        orderRepository: gh<_i797.OrderRepository>(),
-      ),
-    );
-    gh.factory<_i27.GetOrderListUsecase>(
-      () => _i27.GetOrderListUsecase(
-        orderRepository: gh<_i797.OrderRepository>(),
-      ),
-    );
-    gh.factory<_i386.AuthBloc>(
-      () => _i386.AuthBloc(
-        loginUsecase: gh<_i291.LoginUsecase>(),
-        checkEmailPhoneExistUsecase: gh<_i64.CheckEmailPhoneExistUsecase>(),
-        signUpUsecase: gh<_i853.SignUpUsecase>(),
-        forgotPassUsecase: gh<_i771.ForgotPassUsecase>(),
-        updateDeviceTokenUsecase: gh<_i564.UpdateDeviceTokenUsecase>(),
-      ),
-    );
-    gh.factory<_i93.GetAllCatalogUsecase>(
-      () => _i93.GetAllCatalogUsecase(
-        productRepository: gh<_i691.ProductRepository>(),
-      ),
-    );
-    gh.factory<_i325.GetProductByCatalogUsecase>(
-      () => _i325.GetProductByCatalogUsecase(
-        productRepository: gh<_i691.ProductRepository>(),
-      ),
-    );
-    gh.factory<_i1059.GetProductDetailUsecase>(
-      () => _i1059.GetProductDetailUsecase(
-        productRepository: gh<_i691.ProductRepository>(),
-      ),
-    );
-    gh.factory<_i653.GeneralRepository>(
-      () => _i955.GeneralRepositoryImpl(
-        generalRemoteDatasource: gh<_i617.GeneralRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i420.GetAllProvinceUsecase>(
-      () => _i420.GetAllProvinceUsecase(
-        provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
-      ),
-    );
-    gh.factory<_i157.GetAllWardUsecase>(
-      () => _i157.GetAllWardUsecase(
-        provinceAndWardRepository: gh<_i392.ProvinceAndWardRepository>(),
-      ),
-    );
-    gh.factory<_i410.DeleteNotiUsecase>(
-      () => _i410.DeleteNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
-    );
-    gh.factory<_i65.GetAllNotiUsecase>(
-      () => _i65.GetAllNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
-    );
-    gh.factory<_i815.GetDetailNotiUsecase>(
-      () => _i815.GetDetailNotiUsecase(
-        notiRepository: gh<_i380.NotiRepository>(),
-      ),
-    );
-    gh.factory<_i70.ReadAllNotiUsecase>(
-      () => _i70.ReadAllNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
-    );
-    gh.factory<_i1062.ReadNotiUsecase>(
-      () => _i1062.ReadNotiUsecase(notiRepository: gh<_i380.NotiRepository>()),
-    );
-    gh.factory<_i83.CustomerRepository>(
-      () => _i1045.CustomerRepositoryIml(
-        customerRemoteDatasource: gh<_i630.CustomerRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i457.PostBloc>(
-      () => _i457.PostBloc(
-        getDetailPostUsecase: gh<_i312.GetDetailPostUsecase>(),
-      ),
-    );
-    gh.factory<_i343.GetAllBanksUsecase>(
-      () => _i343.GetAllBanksUsecase(
-        walletRepository: gh<_i123.WalletRepository>(),
-      ),
-    );
-    gh.factory<_i588.GetBalanceUsecase>(
-      () => _i588.GetBalanceUsecase(
-        walletRepository: gh<_i123.WalletRepository>(),
-      ),
-    );
-    gh.factory<_i803.GetListTransactionsUsecase>(
-      () => _i803.GetListTransactionsUsecase(
-        walletRepository: gh<_i123.WalletRepository>(),
-      ),
-    );
-    gh.factory<_i813.RequestWithdrawUsecase>(
-      () => _i813.RequestWithdrawUsecase(
-        walletRepository: gh<_i123.WalletRepository>(),
-      ),
-    );
-    gh.factory<_i545.CheckEmailPhoneUseCase>(
-      () => _i545.CheckEmailPhoneUseCase(gh<_i83.CustomerRepository>()),
-    );
-    gh.lazySingleton<_i366.GetAllAreaUsecase>(
-      () => _i366.GetAllAreaUsecase(
-        getAllAreaRepository: gh<_i856.GetAllAreaRepository>(),
-      ),
-    );
     gh.factory<_i581.GetSettingGeneralUsecase>(
       () => _i581.GetSettingGeneralUsecase(
         generalRepository: gh<_i653.GeneralRepository>(),
@@ -579,9 +553,19 @@ extension GetItInjectableX on _i174.GetIt {
         generalRepository: gh<_i653.GeneralRepository>(),
       ),
     );
-    gh.factory<_i432.ProductBloc>(
-      () => _i432.ProductBloc(
-        getProductDetailUsecase: gh<_i1059.GetProductDetailUsecase>(),
+    gh.factory<_i93.GetAllCatalogUsecase>(
+      () => _i93.GetAllCatalogUsecase(
+        productRepository: gh<_i691.ProductRepository>(),
+      ),
+    );
+    gh.factory<_i325.GetProductByCatalogUsecase>(
+      () => _i325.GetProductByCatalogUsecase(
+        productRepository: gh<_i691.ProductRepository>(),
+      ),
+    );
+    gh.factory<_i1059.GetProductDetailUsecase>(
+      () => _i1059.GetProductDetailUsecase(
+        productRepository: gh<_i691.ProductRepository>(),
       ),
     );
     gh.factory<_i986.AddNewCustomerUsecase>(
@@ -614,17 +598,50 @@ extension GetItInjectableX on _i174.GetIt {
         customerRepository: gh<_i83.CustomerRepository>(),
       ),
     );
-    gh.factory<_i547.GetProductFeaturedUsecase>(
-      () => _i547.GetProductFeaturedUsecase(
-        homeRepository: gh<_i240.HomeRepository>(),
+    gh.factory<_i457.PostBloc>(
+      () => _i457.PostBloc(
+        getDetailPostUsecase: gh<_i312.GetDetailPostUsecase>(),
       ),
     );
-    gh.factory<_i842.GetSlidersUsecase>(
-      () => _i842.GetSlidersUsecase(homeRepository: gh<_i240.HomeRepository>()),
+    gh.factory<_i545.CheckEmailPhoneUseCase>(
+      () => _i545.CheckEmailPhoneUseCase(gh<_i83.CustomerRepository>()),
     );
-    gh.factory<_i236.GetStatisticUsecase>(
-      () =>
-          _i236.GetStatisticUsecase(homeRepository: gh<_i240.HomeRepository>()),
+    gh.factory<_i989.AddNewOrderUsecase>(
+      () => _i989.AddNewOrderUsecase(
+        orderRepository: gh<_i797.OrderRepository>(),
+      ),
+    );
+    gh.factory<_i1012.GetOrderDetailUsecase>(
+      () => _i1012.GetOrderDetailUsecase(
+        orderRepository: gh<_i797.OrderRepository>(),
+      ),
+    );
+    gh.factory<_i27.GetOrderListUsecase>(
+      () => _i27.GetOrderListUsecase(
+        orderRepository: gh<_i797.OrderRepository>(),
+      ),
+    );
+    gh.factory<_i966.OtpBloc>(
+      () => _i966.OtpBloc(
+        sendOtpUsecase: gh<_i390.SendOtpUsecase>(),
+        verifyOtpUsecase: gh<_i1067.VerifyOtpUsecase>(),
+      ),
+    );
+    gh.lazySingleton<_i944.WalletBloc>(
+      () => _i944.WalletBloc(
+        getAllBanksUsecase: gh<_i343.GetAllBanksUsecase>(),
+        getBalanceUsecase: gh<_i588.GetBalanceUsecase>(),
+        requestWithdrawUsecase: gh<_i813.RequestWithdrawUsecase>(),
+      ),
+    );
+    gh.factory<_i386.AuthBloc>(
+      () => _i386.AuthBloc(
+        loginUsecase: gh<_i291.LoginUsecase>(),
+        checkEmailPhoneExistUsecase: gh<_i64.CheckEmailPhoneExistUsecase>(),
+        signUpUsecase: gh<_i853.SignUpUsecase>(),
+        forgotPassUsecase: gh<_i771.ForgotPassUsecase>(),
+        updateDeviceTokenUsecase: gh<_i564.UpdateDeviceTokenUsecase>(),
+      ),
     );
     gh.lazySingleton<_i848.ProfileBloc>(
       () => _i848.ProfileBloc(
@@ -633,16 +650,21 @@ extension GetItInjectableX on _i174.GetIt {
         updateUserUsecase: gh<_i700.UpdateUserUsecase>(),
       ),
     );
-    gh.factory<_i1034.OrderBloc>(
-      () => _i1034.OrderBloc(
-        getOrderDetailUsecase: gh<_i1012.GetOrderDetailUsecase>(),
-        addNewOrderUsecase: gh<_i989.AddNewOrderUsecase>(),
+    gh.factory<_i432.ProductBloc>(
+      () => _i432.ProductBloc(
+        getProductDetailUsecase: gh<_i1059.GetProductDetailUsecase>(),
       ),
     );
     gh.factory<_i430.GeneralBloc>(
       () => _i430.GeneralBloc(
         getSettingGeneralUsecase: gh<_i581.GetSettingGeneralUsecase>(),
         getSupportDetailUsecase: gh<_i222.GetSupportDetailUsecase>(),
+      ),
+    );
+    gh.factory<_i1034.OrderBloc>(
+      () => _i1034.OrderBloc(
+        getOrderDetailUsecase: gh<_i1012.GetOrderDetailUsecase>(),
+        addNewOrderUsecase: gh<_i989.AddNewOrderUsecase>(),
       ),
     );
     gh.factory<_i841.CustomerBloc>(
@@ -657,28 +679,6 @@ extension GetItInjectableX on _i174.GetIt {
         checkEmailPhoneUseCase: gh<_i545.CheckEmailPhoneUseCase>(),
         searchCustomerUsecase: gh<_i560.SearchCustomerUsecase>(),
         getCustomerCategoriesUsecase: gh<_i342.GetCustomerCategoriesUsecase>(),
-      ),
-    );
-    gh.factory<_i186.HomeBloc>(
-      () => _i186.HomeBloc(
-        getSlidersUsecase: gh<_i842.GetSlidersUsecase>(),
-        getStatisticUsecase: gh<_i236.GetStatisticUsecase>(),
-        getProductFeaturedUsecase: gh<_i547.GetProductFeaturedUsecase>(),
-      ),
-    );
-    gh.lazySingleton<_i737.NotiBloc>(
-      () => _i737.NotiBloc(
-        readAllNotiUsecase: gh<_i70.ReadAllNotiUsecase>(),
-        getDetailNotiUsecase: gh<_i815.GetDetailNotiUsecase>(),
-        readNotiUsecase: gh<_i1062.ReadNotiUsecase>(),
-        deleteNotiUsecase: gh<_i410.DeleteNotiUsecase>(),
-      ),
-    );
-    gh.lazySingleton<_i944.WalletBloc>(
-      () => _i944.WalletBloc(
-        getAllBanksUsecase: gh<_i343.GetAllBanksUsecase>(),
-        getBalanceUsecase: gh<_i588.GetBalanceUsecase>(),
-        requestWithdrawUsecase: gh<_i813.RequestWithdrawUsecase>(),
       ),
     );
     return this;

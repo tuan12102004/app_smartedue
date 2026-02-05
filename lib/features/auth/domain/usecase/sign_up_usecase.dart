@@ -18,8 +18,8 @@ class SignUpUsecase implements Usecase<String, SignUpParam> {
       passwordConfirm: param.passwordConfirm,
       fullname: param.fullname,
       phone: param.phone,
-      birthday: param.birthday,
-      gender: param.gender,
+      // birthday: param.birthday,
+      // gender: param.gender,
     );
   }
 }
@@ -30,8 +30,8 @@ class SignUpParam {
   final String passwordConfirm;
   final String fullname;
   final String phone;
-  final String birthday;
-  final int gender;
+  // final String birthday;
+  // final int gender;
 
   SignUpParam({
     required this.email,
@@ -39,7 +39,7 @@ class SignUpParam {
     required this.passwordConfirm,
     required this.fullname,
     required this.phone,
-    required this.birthday,
-    required this.gender,
+    // required this.birthday,
+    // required this.gender,
   });
 }

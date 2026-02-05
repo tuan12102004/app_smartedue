@@ -1,7 +1,5 @@
 import 'package:app_smartedu_3220/common/blocs/dialog_observer/dialog_observer_bloc.dart';
-import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_adaptive_button.dart';
-import 'package:app_smartedu_3220/common/widgets/custom_dropdown.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_input_field.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_pass_field.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
@@ -12,13 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:toastification/toastification.dart';
 
 class RegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController fullNameCon;
-  final TextEditingController birthDayCon;
+  // final TextEditingController birthDayCon;
   final TextEditingController phoneCon;
   final TextEditingController emailCon;
   final TextEditingController passCon;
@@ -30,7 +27,7 @@ class RegisterForm extends StatelessWidget {
     super.key,
     required this.formKey,
     required this.fullNameCon,
-    required this.birthDayCon,
+    // required this.birthDayCon,
     required this.phoneCon,
     required this.emailCon,
     required this.passCon,
@@ -62,57 +59,56 @@ class RegisterForm extends StatelessWidget {
               },
             ),
 
-            BlocBuilder<SelectBloc<int>, SelectState<int>>(
-              bloc: context.read<SelectBloc<int>>(),
-              builder: (context, selectState) {
-                return FormField<int>(
-                  initialValue: selectState.value,
-                  validator: (value) =>
-                      value == null ? 'Vui lòng chọn giới tính' : null,
-                  builder: (field) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomDropdown<int>(
-                        value: selectState.value,
-                        items: {1: 'Nam', 2: 'Nữ'},
-                        onChanged: (value) {
-                          context.read<SelectBloc<int>>().add(
-                            Select(value: value ?? 1),
-                          );
-                          field.didChange(value);
-                        },
-                        hintText: 'Giới tính',
-                        borderButton: field.hasError
-                            ? Border.all(width: 0.5.w, color: Colors.red)
-                            : null,
-                      ),
-                      if (field.hasError)
-                        Padding(
-                          padding: EdgeInsets.only(left: 12.w, top: 6.h),
-                          child: Text(
-                            field.errorText ?? "",
-                            style: Theme.of(context).textTheme.bodySmall!
-                                .copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  letterSpacing: 0.4,
-                                  color: Colors.red,
-                                ),
-                          ),
-                        ),
-                    ],
-                  ),
-                );
-              },
-            ),
+            // BlocBuilder<SelectBloc<int>, SelectState<int>>(
+            //   bloc: context.read<SelectBloc<int>>(),
+            //   builder: (context, selectState) {
+            //     return FormField<int>(
+            //       initialValue: selectState.value,
+            //       validator: (value) =>
+            //           value == null ? 'Vui lòng chọn giới tính' : null,
+            //       builder: (field) => Column(
+            //         crossAxisAlignment: CrossAxisAlignment.start,
+            //         children: [
+            //           CustomDropdown<int>(
+            //             value: selectState.value,
+            //             items: {1: 'Nam', 2: 'Nữ'},
+            //             onChanged: (value) {
+            //               context.read<SelectBloc<int>>().add(
+            //                 Select(value: value ?? 1),
+            //               );
+            //               field.didChange(value);
+            //             },
+            //             hintText: 'Giới tính',
+            //             borderButton: field.hasError
+            //                 ? Border.all(width: 0.5.w, color: Colors.red)
+            //                 : null,
+            //           ),
+            //           if (field.hasError)
+            //             Padding(
+            //               padding: EdgeInsets.only(left: 12.w, top: 6.h),
+            //               child: Text(
+            //                 field.errorText ?? "",
+            //                 style: Theme.of(context).textTheme.bodySmall!
+            //                     .copyWith(
+            //                       fontWeight: FontWeight.w400,
+            //                       letterSpacing: 0.4,
+            //                       color: Colors.red,
+            //                     ),
+            //               ),
+            //             ),
+            //         ],
+            //       ),
+            //     );
+            //   },
+            // ),
 
-            CustomInputField(
-              controller: birthDayCon,
-              hintText: 'Ngày sinh',
-              readOnly: true,
-              onTap: () async => await _onPickDate(context),
-              suffixIcon: Icon(Icons.edit_calendar, size: 22.sp),
-            ),
-
+            // CustomInputField(
+            //   controller: birthDayCon,
+            //   hintText: 'Ngày sinh',
+            //   readOnly: true,
+            //   onTap: () async => await _onPickDate(context),
+            //   suffixIcon: Icon(Icons.edit_calendar, size: 22.sp),
+            // ),
             CustomInputField(
               controller: phoneCon,
               hintText: 'Số điện thoại',
@@ -199,21 +195,21 @@ class RegisterForm extends StatelessWidget {
     );
   }
 
-  Future<void> _onPickDate(BuildContext context) async {
-    final pickedDate = await pickDate(
-      context: context,
-      lastDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      initialDate: birthDayCon.text.isNotEmpty
-          ? DateFormat('dd/MM/yyyy').parse(birthDayCon.text.trim())
-          : null,
-    );
-    if (pickedDate != null) {
-      birthDayCon.value = TextEditingValue(
-        text: DateFormat('yyyy-MM-dd').format(pickedDate),
-      );
-    }
-  }
+  // Future<void> _onPickDate(BuildContext context) async {
+  //   final pickedDate = await pickDate(
+  //     context: context,
+  //     lastDate: DateTime.now(),
+  //     firstDate: DateTime(1900),
+  //     initialDate: birthDayCon.text.isNotEmpty
+  //         ? DateFormat('dd/MM/yyyy').parse(birthDayCon.text.trim())
+  //         : null,
+  //   );
+  //   if (pickedDate != null) {
+  //     birthDayCon.value = TextEditingValue(
+  //       text: DateFormat('yyyy-MM-dd').format(pickedDate),
+  //     );
+  //   }
+  // }
 
   void _onListenToTheEventWhenCheckEmailPhone(
     BuildContext context,
@@ -273,8 +269,8 @@ class RegisterForm extends StatelessWidget {
                   passwordConfirm: confirmPassCon.text.trim(),
                   fullname: fullNameCon.text.trim(),
                   phone: phoneCon.text.trim(),
-                  birthday: birthDayCon.text.trim(),
-                  gender: context.read<SelectBloc<int>>().state.value ?? 0,
+                  // birthday: birthDayCon.text.trim(),
+                  // gender: context.read<SelectBloc<int>>().state.value ?? 0,
                 ),
               );
             },

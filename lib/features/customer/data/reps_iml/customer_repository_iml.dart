@@ -21,8 +21,8 @@ class CustomerRepositoryIml implements CustomerRepository {
   @override
   Future<Either<Failure, int>> addNewCustomer({
     required String fullname,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
     required String phone,
     required String email,
     required List<int> customerCategories,
@@ -39,8 +39,8 @@ class CustomerRepositoryIml implements CustomerRepository {
     try {
       final result = await customerRemoteDatasource.addNewCustomer(
         fullname: fullname,
-        birthday: birthday,
-        gender: gender,
+        // birthday: birthday,
+        // gender: gender,
         phone: phone,
         unitCode: unitCode,
         email: email,

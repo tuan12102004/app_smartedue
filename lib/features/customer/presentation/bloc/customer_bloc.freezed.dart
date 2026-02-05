@@ -155,7 +155,7 @@ return resetCustomerDetail(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int limit,  int page)?  fetchSchools,TResult Function()?  fetchProvinces,TResult Function( int provinceId)?  fetchWards,TResult Function( int limit,  int page)?  fetchAreas,TResult Function()?  fetchCustomerCategories,TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)?  addNewCustomer,TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult Function( int id)?  getDetailCustomer,TResult Function()?  resetSearch,TResult Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult Function()?  resetEmailPhoneStatus,TResult Function( String phone)?  searchCustomerByPhone,TResult Function()?  resetCustomerDetail,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int limit,  int page)?  fetchSchools,TResult Function()?  fetchProvinces,TResult Function( int provinceId)?  fetchWards,TResult Function( int limit,  int page)?  fetchAreas,TResult Function()?  fetchCustomerCategories,TResult Function( String fullname,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)?  addNewCustomer,TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult Function( int id)?  getDetailCustomer,TResult Function()?  resetSearch,TResult Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult Function()?  resetEmailPhoneStatus,TResult Function( String phone)?  searchCustomerByPhone,TResult Function()?  resetCustomerDetail,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
 return fetchSchools(_that.limit,_that.page);case FetchProvinces() when fetchProvinces != null:
@@ -163,7 +163,7 @@ return fetchProvinces();case FetchWards() when fetchWards != null:
 return fetchWards(_that.provinceId);case FetchAreas() when fetchAreas != null:
 return fetchAreas(_that.limit,_that.page);case FetchCustomerCategories() when fetchCustomerCategories != null:
 return fetchCustomerCategories();case AddNewCustomer() when addNewCustomer != null:
-return addNewCustomer(_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer() when updateProfileCustomer != null:
+return addNewCustomer(_that.fullname,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer() when updateProfileCustomer != null:
 return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerTypeChange,_that.customerCategories,_that.wardId,_that.provinceId,_that.schoolId,_that.areaId,_that.position,_that.unitCode,_that.notes,_that.customerRequirements,_that.avatar,_that.oldAvatar);case GetDetailCustomer() when getDetailCustomer != null:
 return getDetailCustomer(_that.id);case ResetSearch() when resetSearch != null:
 return resetSearch();case CheckEmailPhone() when checkEmailPhone != null:
@@ -188,7 +188,7 @@ return resetCustomerDetail();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int limit,  int page)  fetchSchools,required TResult Function()  fetchProvinces,required TResult Function( int provinceId)  fetchWards,required TResult Function( int limit,  int page)  fetchAreas,required TResult Function()  fetchCustomerCategories,required TResult Function( String fullname,  String birthday,  int gender,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)  addNewCustomer,required TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)  updateProfileCustomer,required TResult Function( int id)  getDetailCustomer,required TResult Function()  resetSearch,required TResult Function( String? email,  String? phone,  String type)  checkEmailPhone,required TResult Function()  resetEmailPhoneStatus,required TResult Function( String phone)  searchCustomerByPhone,required TResult Function()  resetCustomerDetail,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int limit,  int page)  fetchSchools,required TResult Function()  fetchProvinces,required TResult Function( int provinceId)  fetchWards,required TResult Function( int limit,  int page)  fetchAreas,required TResult Function()  fetchCustomerCategories,required TResult Function( String fullname,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)  addNewCustomer,required TResult Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)  updateProfileCustomer,required TResult Function( int id)  getDetailCustomer,required TResult Function()  resetSearch,required TResult Function( String? email,  String? phone,  String type)  checkEmailPhone,required TResult Function()  resetEmailPhoneStatus,required TResult Function( String phone)  searchCustomerByPhone,required TResult Function()  resetCustomerDetail,}) {final _that = this;
 switch (_that) {
 case FetchSchools():
 return fetchSchools(_that.limit,_that.page);case FetchProvinces():
@@ -196,7 +196,7 @@ return fetchProvinces();case FetchWards():
 return fetchWards(_that.provinceId);case FetchAreas():
 return fetchAreas(_that.limit,_that.page);case FetchCustomerCategories():
 return fetchCustomerCategories();case AddNewCustomer():
-return addNewCustomer(_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer():
+return addNewCustomer(_that.fullname,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer():
 return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerTypeChange,_that.customerCategories,_that.wardId,_that.provinceId,_that.schoolId,_that.areaId,_that.position,_that.unitCode,_that.notes,_that.customerRequirements,_that.avatar,_that.oldAvatar);case GetDetailCustomer():
 return getDetailCustomer(_that.id);case ResetSearch():
 return resetSearch();case CheckEmailPhone():
@@ -220,7 +220,7 @@ return resetCustomerDetail();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int limit,  int page)?  fetchSchools,TResult? Function()?  fetchProvinces,TResult? Function( int provinceId)?  fetchWards,TResult? Function( int limit,  int page)?  fetchAreas,TResult? Function()?  fetchCustomerCategories,TResult? Function( String fullname,  String birthday,  int gender,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)?  addNewCustomer,TResult? Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult? Function( int id)?  getDetailCustomer,TResult? Function()?  resetSearch,TResult? Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult? Function()?  resetEmailPhoneStatus,TResult? Function( String phone)?  searchCustomerByPhone,TResult? Function()?  resetCustomerDetail,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int limit,  int page)?  fetchSchools,TResult? Function()?  fetchProvinces,TResult? Function( int provinceId)?  fetchWards,TResult? Function( int limit,  int page)?  fetchAreas,TResult? Function()?  fetchCustomerCategories,TResult? Function( String fullname,  String phone,  String email,  List<int> customerCategories,  String unitCode,  int wardId,  int provinceId,  int areaId,  int schoolId,  String position,  String notes,  String customerRequirements,  File? avatar)?  addNewCustomer,TResult? Function( int id,  String fullname,  String birthday,  int gender,  String phone,  String email,  String customerTypeChange,  List<int> customerCategories,  int wardId,  int provinceId,  int schoolId,  int areaId,  String position,  String unitCode,  String notes,  String customerRequirements,  File? avatar,  String? oldAvatar)?  updateProfileCustomer,TResult? Function( int id)?  getDetailCustomer,TResult? Function()?  resetSearch,TResult? Function( String? email,  String? phone,  String type)?  checkEmailPhone,TResult? Function()?  resetEmailPhoneStatus,TResult? Function( String phone)?  searchCustomerByPhone,TResult? Function()?  resetCustomerDetail,}) {final _that = this;
 switch (_that) {
 case FetchSchools() when fetchSchools != null:
 return fetchSchools(_that.limit,_that.page);case FetchProvinces() when fetchProvinces != null:
@@ -228,7 +228,7 @@ return fetchProvinces();case FetchWards() when fetchWards != null:
 return fetchWards(_that.provinceId);case FetchAreas() when fetchAreas != null:
 return fetchAreas(_that.limit,_that.page);case FetchCustomerCategories() when fetchCustomerCategories != null:
 return fetchCustomerCategories();case AddNewCustomer() when addNewCustomer != null:
-return addNewCustomer(_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer() when updateProfileCustomer != null:
+return addNewCustomer(_that.fullname,_that.phone,_that.email,_that.customerCategories,_that.unitCode,_that.wardId,_that.provinceId,_that.areaId,_that.schoolId,_that.position,_that.notes,_that.customerRequirements,_that.avatar);case UpdateProfileCustomer() when updateProfileCustomer != null:
 return updateProfileCustomer(_that.id,_that.fullname,_that.birthday,_that.gender,_that.phone,_that.email,_that.customerTypeChange,_that.customerCategories,_that.wardId,_that.provinceId,_that.schoolId,_that.areaId,_that.position,_that.unitCode,_that.notes,_that.customerRequirements,_that.avatar,_that.oldAvatar);case GetDetailCustomer() when getDetailCustomer != null:
 return getDetailCustomer(_that.id);case ResetSearch() when resetSearch != null:
 return resetSearch();case CheckEmailPhone() when checkEmailPhone != null:
@@ -513,12 +513,12 @@ String toString() {
 
 
 class AddNewCustomer implements CustomerEvent {
-  const AddNewCustomer({required this.fullname, required this.birthday, required this.gender, required this.phone, required this.email, required final  List<int> customerCategories, required this.unitCode, required this.wardId, required this.provinceId, required this.areaId, required this.schoolId, required this.position, required this.notes, required this.customerRequirements, required this.avatar}): _customerCategories = customerCategories;
+  const AddNewCustomer({required this.fullname, required this.phone, required this.email, required final  List<int> customerCategories, required this.unitCode, required this.wardId, required this.provinceId, required this.areaId, required this.schoolId, required this.position, required this.notes, required this.customerRequirements, required this.avatar}): _customerCategories = customerCategories;
   
 
  final  String fullname;
- final  String birthday;
- final  int gender;
+// required String birthday,
+// required int gender,
  final  String phone;
  final  String email;
  final  List<int> _customerCategories;
@@ -548,16 +548,16 @@ $AddNewCustomerCopyWith<AddNewCustomer> get copyWith => _$AddNewCustomerCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddNewCustomer&&(identical(other.fullname, fullname) || other.fullname == fullname)&&(identical(other.birthday, birthday) || other.birthday == birthday)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._customerCategories, _customerCategories)&&(identical(other.unitCode, unitCode) || other.unitCode == unitCode)&&(identical(other.wardId, wardId) || other.wardId == wardId)&&(identical(other.provinceId, provinceId) || other.provinceId == provinceId)&&(identical(other.areaId, areaId) || other.areaId == areaId)&&(identical(other.schoolId, schoolId) || other.schoolId == schoolId)&&(identical(other.position, position) || other.position == position)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.customerRequirements, customerRequirements) || other.customerRequirements == customerRequirements)&&(identical(other.avatar, avatar) || other.avatar == avatar));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddNewCustomer&&(identical(other.fullname, fullname) || other.fullname == fullname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._customerCategories, _customerCategories)&&(identical(other.unitCode, unitCode) || other.unitCode == unitCode)&&(identical(other.wardId, wardId) || other.wardId == wardId)&&(identical(other.provinceId, provinceId) || other.provinceId == provinceId)&&(identical(other.areaId, areaId) || other.areaId == areaId)&&(identical(other.schoolId, schoolId) || other.schoolId == schoolId)&&(identical(other.position, position) || other.position == position)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.customerRequirements, customerRequirements) || other.customerRequirements == customerRequirements)&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fullname,birthday,gender,phone,email,const DeepCollectionEquality().hash(_customerCategories),unitCode,wardId,provinceId,areaId,schoolId,position,notes,customerRequirements,avatar);
+int get hashCode => Object.hash(runtimeType,fullname,phone,email,const DeepCollectionEquality().hash(_customerCategories),unitCode,wardId,provinceId,areaId,schoolId,position,notes,customerRequirements,avatar);
 
 @override
 String toString() {
-  return 'CustomerEvent.addNewCustomer(fullname: $fullname, birthday: $birthday, gender: $gender, phone: $phone, email: $email, customerCategories: $customerCategories, unitCode: $unitCode, wardId: $wardId, provinceId: $provinceId, areaId: $areaId, schoolId: $schoolId, position: $position, notes: $notes, customerRequirements: $customerRequirements, avatar: $avatar)';
+  return 'CustomerEvent.addNewCustomer(fullname: $fullname, phone: $phone, email: $email, customerCategories: $customerCategories, unitCode: $unitCode, wardId: $wardId, provinceId: $provinceId, areaId: $areaId, schoolId: $schoolId, position: $position, notes: $notes, customerRequirements: $customerRequirements, avatar: $avatar)';
 }
 
 
@@ -568,7 +568,7 @@ abstract mixin class $AddNewCustomerCopyWith<$Res> implements $CustomerEventCopy
   factory $AddNewCustomerCopyWith(AddNewCustomer value, $Res Function(AddNewCustomer) _then) = _$AddNewCustomerCopyWithImpl;
 @useResult
 $Res call({
- String fullname, String birthday, int gender, String phone, String email, List<int> customerCategories, String unitCode, int wardId, int provinceId, int areaId, int schoolId, String position, String notes, String customerRequirements, File? avatar
+ String fullname, String phone, String email, List<int> customerCategories, String unitCode, int wardId, int provinceId, int areaId, int schoolId, String position, String notes, String customerRequirements, File? avatar
 });
 
 
@@ -585,12 +585,10 @@ class _$AddNewCustomerCopyWithImpl<$Res>
 
 /// Create a copy of CustomerEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? fullname = null,Object? birthday = null,Object? gender = null,Object? phone = null,Object? email = null,Object? customerCategories = null,Object? unitCode = null,Object? wardId = null,Object? provinceId = null,Object? areaId = null,Object? schoolId = null,Object? position = null,Object? notes = null,Object? customerRequirements = null,Object? avatar = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? fullname = null,Object? phone = null,Object? email = null,Object? customerCategories = null,Object? unitCode = null,Object? wardId = null,Object? provinceId = null,Object? areaId = null,Object? schoolId = null,Object? position = null,Object? notes = null,Object? customerRequirements = null,Object? avatar = freezed,}) {
   return _then(AddNewCustomer(
 fullname: null == fullname ? _self.fullname : fullname // ignore: cast_nullable_to_non_nullable
-as String,birthday: null == birthday ? _self.birthday : birthday // ignore: cast_nullable_to_non_nullable
-as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
-as int,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,customerCategories: null == customerCategories ? _self._customerCategories : customerCategories // ignore: cast_nullable_to_non_nullable
 as List<int>,unitCode: null == unitCode ? _self.unitCode : unitCode // ignore: cast_nullable_to_non_nullable

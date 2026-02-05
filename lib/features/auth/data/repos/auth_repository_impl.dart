@@ -64,8 +64,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String passwordConfirm,
     required String fullname,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
   }) async {
     try {
       final res = await authRemoteDatasource.signUp(
@@ -74,8 +74,8 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
         passwordConfirm: passwordConfirm,
         fullname: fullname,
-        birthday: birthday,
-        gender: gender,
+        // birthday: birthday,
+        // gender: gender,
       );
       return Right(res);
     } on ServerException catch (e) {

@@ -421,12 +421,12 @@ return updateDeviceToken(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String phone,  String password)?  login,TResult Function( String phone,  String email)?  checkEmailPhoneExist,TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)?  signUp,TResult Function( String email,  String password,  String passwordConfirm)?  forgotPass,TResult Function()?  updateDeviceToken,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String phone,  String password)?  login,TResult Function( String phone,  String email)?  checkEmailPhoneExist,TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone)?  signUp,TResult Function( String email,  String password,  String passwordConfirm)?  forgotPass,TResult Function()?  updateDeviceToken,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Login() when login != null:
 return login(_that.phone,_that.password);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
 return checkEmailPhoneExist(_that.phone,_that.email);case SignUp() when signUp != null:
-return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass() when forgotPass != null:
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone);case ForgotPass() when forgotPass != null:
 return forgotPass(_that.email,_that.password,_that.passwordConfirm);case UpdateDeviceToken() when updateDeviceToken != null:
 return updateDeviceToken();case _:
   return orElse();
@@ -446,12 +446,12 @@ return updateDeviceToken();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String phone,  String password)  login,required TResult Function( String phone,  String email)  checkEmailPhoneExist,required TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)  signUp,required TResult Function( String email,  String password,  String passwordConfirm)  forgotPass,required TResult Function()  updateDeviceToken,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String phone,  String password)  login,required TResult Function( String phone,  String email)  checkEmailPhoneExist,required TResult Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone)  signUp,required TResult Function( String email,  String password,  String passwordConfirm)  forgotPass,required TResult Function()  updateDeviceToken,}) {final _that = this;
 switch (_that) {
 case Login():
 return login(_that.phone,_that.password);case CheckEmailPhoneExist():
 return checkEmailPhoneExist(_that.phone,_that.email);case SignUp():
-return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass():
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone);case ForgotPass():
 return forgotPass(_that.email,_that.password,_that.passwordConfirm);case UpdateDeviceToken():
 return updateDeviceToken();}
 }
@@ -467,12 +467,12 @@ return updateDeviceToken();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String phone,  String password)?  login,TResult? Function( String phone,  String email)?  checkEmailPhoneExist,TResult? Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone,  String birthday,  int gender)?  signUp,TResult? Function( String email,  String password,  String passwordConfirm)?  forgotPass,TResult? Function()?  updateDeviceToken,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String phone,  String password)?  login,TResult? Function( String phone,  String email)?  checkEmailPhoneExist,TResult? Function( String email,  String password,  String passwordConfirm,  String fullname,  String phone)?  signUp,TResult? Function( String email,  String password,  String passwordConfirm)?  forgotPass,TResult? Function()?  updateDeviceToken,}) {final _that = this;
 switch (_that) {
 case Login() when login != null:
 return login(_that.phone,_that.password);case CheckEmailPhoneExist() when checkEmailPhoneExist != null:
 return checkEmailPhoneExist(_that.phone,_that.email);case SignUp() when signUp != null:
-return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone,_that.birthday,_that.gender);case ForgotPass() when forgotPass != null:
+return signUp(_that.email,_that.password,_that.passwordConfirm,_that.fullname,_that.phone);case ForgotPass() when forgotPass != null:
 return forgotPass(_that.email,_that.password,_that.passwordConfirm);case UpdateDeviceToken() when updateDeviceToken != null:
 return updateDeviceToken();case _:
   return null;
@@ -634,7 +634,7 @@ as String,
 
 
 class SignUp with DiagnosticableTreeMixin implements AuthEvent {
-  const SignUp({required this.email, required this.password, required this.passwordConfirm, required this.fullname, required this.phone, required this.birthday, required this.gender});
+  const SignUp({required this.email, required this.password, required this.passwordConfirm, required this.fullname, required this.phone});
   
 
  final  String email;
@@ -642,8 +642,6 @@ class SignUp with DiagnosticableTreeMixin implements AuthEvent {
  final  String passwordConfirm;
  final  String fullname;
  final  String phone;
- final  String birthday;
- final  int gender;
 
 /// Create a copy of AuthEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -656,21 +654,21 @@ $SignUpCopyWith<SignUp> get copyWith => _$SignUpCopyWithImpl<SignUp>(this, _$ide
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthEvent.signUp'))
-    ..add(DiagnosticsProperty('email', email))..add(DiagnosticsProperty('password', password))..add(DiagnosticsProperty('passwordConfirm', passwordConfirm))..add(DiagnosticsProperty('fullname', fullname))..add(DiagnosticsProperty('phone', phone))..add(DiagnosticsProperty('birthday', birthday))..add(DiagnosticsProperty('gender', gender));
+    ..add(DiagnosticsProperty('email', email))..add(DiagnosticsProperty('password', password))..add(DiagnosticsProperty('passwordConfirm', passwordConfirm))..add(DiagnosticsProperty('fullname', fullname))..add(DiagnosticsProperty('phone', phone));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUp&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.passwordConfirm, passwordConfirm) || other.passwordConfirm == passwordConfirm)&&(identical(other.fullname, fullname) || other.fullname == fullname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.birthday, birthday) || other.birthday == birthday)&&(identical(other.gender, gender) || other.gender == gender));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignUp&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.passwordConfirm, passwordConfirm) || other.passwordConfirm == passwordConfirm)&&(identical(other.fullname, fullname) || other.fullname == fullname)&&(identical(other.phone, phone) || other.phone == phone));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,email,password,passwordConfirm,fullname,phone,birthday,gender);
+int get hashCode => Object.hash(runtimeType,email,password,passwordConfirm,fullname,phone);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthEvent.signUp(email: $email, password: $password, passwordConfirm: $passwordConfirm, fullname: $fullname, phone: $phone, birthday: $birthday, gender: $gender)';
+  return 'AuthEvent.signUp(email: $email, password: $password, passwordConfirm: $passwordConfirm, fullname: $fullname, phone: $phone)';
 }
 
 
@@ -681,7 +679,7 @@ abstract mixin class $SignUpCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
   factory $SignUpCopyWith(SignUp value, $Res Function(SignUp) _then) = _$SignUpCopyWithImpl;
 @useResult
 $Res call({
- String email, String password, String passwordConfirm, String fullname, String phone, String birthday, int gender
+ String email, String password, String passwordConfirm, String fullname, String phone
 });
 
 
@@ -698,16 +696,14 @@ class _$SignUpCopyWithImpl<$Res>
 
 /// Create a copy of AuthEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,Object? passwordConfirm = null,Object? fullname = null,Object? phone = null,Object? birthday = null,Object? gender = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,Object? passwordConfirm = null,Object? fullname = null,Object? phone = null,}) {
   return _then(SignUp(
 email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,passwordConfirm: null == passwordConfirm ? _self.passwordConfirm : passwordConfirm // ignore: cast_nullable_to_non_nullable
 as String,fullname: null == fullname ? _self.fullname : fullname // ignore: cast_nullable_to_non_nullable
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,birthday: null == birthday ? _self.birthday : birthday // ignore: cast_nullable_to_non_nullable
-as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
-as int,
+as String,
   ));
 }
 

@@ -29,8 +29,8 @@ abstract interface class AuthRepository {
     required String passwordConfirm,
     required String fullname,
     required String phone,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
   });
 
   Future<Either<Failure, String>> forgotPass({

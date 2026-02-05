@@ -1,4 +1,3 @@
-import 'package:app_smartedu_3220/common/blocs/select/select_bloc.dart';
 import 'package:app_smartedu_3220/common/widgets/custom_appbar.dart';
 import 'package:app_smartedu_3220/core/di/service_locator.dart';
 import 'package:app_smartedu_3220/features/auth/presentation/blocs/auth/auth_bloc.dart';
@@ -17,11 +16,11 @@ class RegisterMobile extends StatefulWidget {
 
 class _RegisterMobileState extends State<RegisterMobile> {
   final _authBloc = sl<AuthBloc>();
-  final SelectBloc<int> _genderBloc = sl<SelectBloc<int>>();
+  // final SelectBloc<int> _genderBloc = sl<SelectBloc<int>>();
 
   final _formKey = GlobalKey<FormState>();
   final _fullNameCon = TextEditingController();
-  final _birthDayCon = TextEditingController();
+  // final _birthDayCon = TextEditingController();
   final _phoneCon = TextEditingController();
   final _emailCon = TextEditingController();
   final _passCon = TextEditingController();
@@ -34,12 +33,12 @@ class _RegisterMobileState extends State<RegisterMobile> {
   void dispose() {
     _formKey.currentState?.dispose();
     _phoneCon.dispose();
-    _birthDayCon.dispose();
+    // _birthDayCon.dispose();
     _passCon.dispose();
     _fullNameCon.dispose();
     _emailCon.dispose();
     _confirmPassCon.dispose();
-    _genderBloc.close();
+    // _genderBloc.close();
     _passFocus.dispose();
     _confirmPassFocus.dispose();
     _authBloc.close();
@@ -50,7 +49,7 @@ class _RegisterMobileState extends State<RegisterMobile> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => _genderBloc),
+        // BlocProvider(create: (context) => _genderBloc),
         BlocProvider(create: (context) => _authBloc),
       ],
       child: Scaffold(
@@ -78,7 +77,7 @@ class _RegisterMobileState extends State<RegisterMobile> {
                     child: RegisterForm(
                       formKey: _formKey,
                       fullNameCon: _fullNameCon,
-                      birthDayCon: _birthDayCon,
+                      // birthDayCon: _birthDayCon,
                       phoneCon: _phoneCon,
                       emailCon: _emailCon,
                       passCon: _passCon,

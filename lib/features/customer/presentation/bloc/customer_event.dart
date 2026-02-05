@@ -18,8 +18,8 @@ class CustomerEvent with _$CustomerEvent {
   // Thêm khách hàng mới
   const factory CustomerEvent.addNewCustomer({
     required String fullname,
-    required String birthday,
-    required int gender,
+    // required String birthday,
+    // required int gender,
     required String phone,
     required String email,
     required List<int> customerCategories,

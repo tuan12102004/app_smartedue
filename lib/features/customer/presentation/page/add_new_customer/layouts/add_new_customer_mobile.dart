@@ -47,7 +47,7 @@ class AddNewCustomerModel extends StatefulWidget {
 class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   // ----- Bloc -----
   late final CustomerBloc _customerBloc = sl<CustomerBloc>();
-  final SelectBloc<int> _genderBloc = SelectBloc<int>();
+  // final SelectBloc<int> _genderBloc = SelectBloc<int>();
   final SelectBloc<int?> _cityBloc = SelectBloc<int?>();
   late final PaginatorBloc<SchoolEntity, NoParam> _schoolPaginatorBloc;
   final SelectBloc<int?> _wardBloc = SelectBloc<int?>();
@@ -67,7 +67,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   final _emailCon = TextEditingController();
   final _phoneCon = TextEditingController();
   final _unitCodeCon = TextEditingController();
-  final _birthDayCon = TextEditingController();
+  // final _birthDayCon = TextEditingController();
   final _positionCon = TextEditingController();
   final _cusRequestCon = TextEditingController();
   final _noteCon = TextEditingController();
@@ -158,7 +158,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     _phoneDebounceTimer?.cancel();
 
     // Bloc
-    _genderBloc.close();
+    // _genderBloc.close();
     _cityBloc.close();
     _wardBloc.close();
     _areaBloc.close();
@@ -174,7 +174,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     _emailCon.dispose();
     _phoneCon.dispose();
     _unitCodeCon.dispose();
-    _birthDayCon.dispose();
+    // _birthDayCon.dispose();
     _positionCon.dispose();
     _cusRequestCon.dispose();
     _noteCon.dispose();
@@ -192,7 +192,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider.value(value: _genderBloc),
+        // BlocProvider.value(value: _genderBloc),
         BlocProvider.value(value: _cityBloc),
         BlocProvider.value(value: _wardBloc),
         BlocProvider.value(value: _areaBloc),
@@ -335,11 +335,11 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
                               TextInputType.name,
                               isRequired: true,
                             ),
-                            _buildGenderDropdown(hintTextStyle),
-                            BirthdayField(
-                              controller: _birthDayCon,
-                              isEnabled: isEnabled,
-                            ),
+                            // _buildGenderDropdown(hintTextStyle),
+                            // BirthdayField(
+                            //   controller: _birthDayCon,
+                            //   isEnabled: isEnabled,
+                            // ),
                             _buildInputField(
                               'Email',
                               _emailCon,
@@ -509,31 +509,31 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     );
   }
 
-  Widget _buildGenderDropdown(TextStyle hintStyle) {
-    return BlocBuilder<SelectBloc<int>, SelectState<int>>(
-      builder: (context, state) {
-        return TitleAndContentCus(
-          title: 'Giới tính',
-          isRequired: true,
-          input: CustomDropdown<int>(
-            value: state.value,
-            items: Gender.values.asMap().map(
-              (index, gender) => MapEntry(index, gender.label),
-            ),
-            hintText: 'Giới tính',
-            hintStyle: hintStyle,
-            paddingButton: EdgeInsets.symmetric(
-              vertical: 11.h,
-              horizontal: 16.w,
-            ),
-            onChanged: (val) =>
-                val != null ? _genderBloc.add(Select(value: val)) : null,
-            isEnabled: isEnabled,
-          ),
-        );
-      },
-    );
-  }
+  // Widget _buildGenderDropdown(TextStyle hintStyle) {
+  //   return BlocBuilder<SelectBloc<int>, SelectState<int>>(
+  //     builder: (context, state) {
+  //       return TitleAndContentCus(
+  //         title: 'Giới tính',
+  //         isRequired: true,
+  //         input: CustomDropdown<int>(
+  //           value: state.value,
+  //           items: Gender.values.asMap().map(
+  //             (index, gender) => MapEntry(index, gender.label),
+  //           ),
+  //           hintText: 'Giới tính',
+  //           hintStyle: hintStyle,
+  //           paddingButton: EdgeInsets.symmetric(
+  //             vertical: 11.h,
+  //             horizontal: 16.w,
+  //           ),
+  //           onChanged: (val) =>
+  //               val != null ? _genderBloc.add(Select(value: val)) : null,
+  //           isEnabled: isEnabled,
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   Widget _buildProvinceDropdown() {
     return BlocBuilder<CustomerBloc, CustomerState>(
@@ -755,14 +755,14 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
   }
 
   void _createNewCustomer() {
-    String birthday = "";
-    if (_birthDayCon.text.trim().isNotEmpty) {
-      birthday = DateFormat(
-        'yyyy-MM-dd',
-      ).format(DateFormat('dd/MM/yyyy').parse(_birthDayCon.text.trim()));
-    }
+    // String birthday = "";
+    // if (_birthDayCon.text.trim().isNotEmpty) {
+    //   birthday = DateFormat(
+    //     'yyyy-MM-dd',
+    //   ).format(DateFormat('dd/MM/yyyy').parse(_birthDayCon.text.trim()));
+    // }
 
-    final genderValue = _genderBloc.state.value! + 1;
+    // final genderValue = _genderBloc.state.value! + 1;
     final cleanedPhone = _phoneCon.text.replaceAll(RegExp(r'\D'), '');
 
     final selectedCategories = _customerCategoriesBloc.state.value ?? [];
@@ -770,8 +770,8 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     _customerBloc.add(
       AddNewCustomer(
         fullname: _nameCon.text.trim(),
-        birthday: birthday,
-        gender: genderValue,
+        // birthday: birthday,
+        // gender: genderValue,
         phone: cleanedPhone.trim(),
         email: _emailCon.text.trim(),
         position: _positionCon.text.trim(),
@@ -790,7 +790,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
 
   bool _validateRequiredFields(BuildContext context) {
     final requiredBlocs = {
-      'giới tính': _genderBloc.state.value,
+      // 'giới tính': _genderBloc.state.value,
       'trường học': _schoolBloc.state.value,
       'khu vực': _areaBloc.state.value,
       'thành phố': _cityBloc.state.value,
@@ -836,13 +836,13 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
       _phoneCon.text = _formatPhone(customer.phone!);
     }
 
-    if (customer.birthday != null && customer.birthday!.isNotEmpty) {
-      _birthDayCon.text = customer.birthday!;
-    }
+    // if (customer.birthday != null && customer.birthday!.isNotEmpty) {
+    //   _birthDayCon.text = customer.birthday!;
+    // }
 
-    if (customer.gender != null) {
-      _genderBloc.add(Select(value: customer.gender! - 1));
-    }
+    // if (customer.gender != null) {
+    //   _genderBloc.add(Select(value: customer.gender! - 1));
+    // }
 
     if (customer.customerCategoryEntity != null) {
       _customerCategoriesBloc.add(
@@ -890,7 +890,7 @@ class _AddNewCustomerModelState extends State<AddNewCustomerModel> {
     _nameCon.clear();
     _emailCon.clear();
     _unitCodeCon.clear();
-    _birthDayCon.clear();
+    // _birthDayCon.clear();
     _positionCon.clear();
     _cusRequestCon.clear();
     _noteCon.clear();

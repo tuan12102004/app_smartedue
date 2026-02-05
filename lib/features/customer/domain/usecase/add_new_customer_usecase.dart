@@ -9,8 +9,8 @@ import '../reps/customer_repository.dart';
 
 class AddNewCustomerParam {
   final String fullname;
-  final String birthday;
-  final int gender;
+  // final String birthday;
+  // final int gender;
   final String phone;
   final String email;
   final List<int> customerCategories;
@@ -26,8 +26,8 @@ class AddNewCustomerParam {
 
   const AddNewCustomerParam({
     required this.fullname,
-    required this.birthday,
-    required this.gender,
+    // required this.birthday,
+    // required this.gender,
     required this.unitCode,
     required this.phone,
     required this.email,
@@ -53,8 +53,8 @@ class AddNewCustomerUsecase implements Usecase<int, AddNewCustomerParam> {
   Future<Either<Failure, int>> call(AddNewCustomerParam param) async {
     return await customerRepository.addNewCustomer(
       fullname: param.fullname,
-      birthday: param.birthday,
-      gender: param.gender,
+      // birthday: param.birthday,
+      // gender: param.gender,
       unitCode: param.unitCode,
       phone: param.phone,
       email: param.email,
